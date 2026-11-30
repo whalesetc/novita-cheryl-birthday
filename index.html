@@ -60,7 +60,6 @@
       transform: translateY(-4px);
       box-shadow: 0 12px 30px rgba(0, 245, 212, 0.18);
     }
-    /* Realistic Organic Candle Flame */
     @keyframes flameDance {
       0%, 100% { transform: translateX(-50%) scaleX(1) scaleY(1) rotate(-1.5deg); }
       25% { transform: translateX(-51%) scaleX(0.94) scaleY(1.07) rotate(2deg); }
@@ -195,6 +194,11 @@
         </div>
 
         <div class="flex items-center gap-2">
+          <div class="flex items-center gap-1.5 rounded-xl border border-cyber-neon/35 bg-cyber-neon/10 px-3 py-2 font-mono text-[11px] sm:text-xs font-bold text-cyber-neon">
+            <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+            <span id="navEthBalance">99,999,999.0000 ETH</span>
+          </div>
+
           <button
             id="synthBtn"
             onclick="toggleSynthMusic()"
@@ -229,13 +233,13 @@
               Happy Birthday, <span class="bg-gradient-to-r from-cyber-neon via-emerald-300 to-cyber-gold bg-clip-text text-transparent">Novita Cheryl!</span>
             </h1>
             <p class="text-sm leading-relaxed text-slate-300 md:text-base">
-              Selamat memasuki babak baru yang penuh sukacita, kesehatan, dan berkat melimpah. Mint <strong class="text-white">Genesis Birthday Pass #0112</strong> milikmu, simpan koleksi NFT asli langsung ke galeri, tiup lilin ulang tahun, dan kunjungi seluruh keluarga & teman di Kota Makassar!
+              Selamat memasuki babak baru yang penuh sukacita, kesehatan, dan berkat melimpah. Mint <strong class="text-white">Genesis Birthday Pass #0112</strong> milikmu beserta kartu identitasnya, simpan koleksi NFT asli langsung ke galeri, tiup lilin ulang tahun, dan kunjungi seluruh keluarga & teman di Kota Makassar!
             </p>
 
             <div class="flex flex-wrap items-center gap-3 pt-2">
               <button
                 id="mintPassBtn"
-                onclick="mintGenesisPass()"
+                onclick="requestMintTransaction('pass')"
                 class="flex items-center gap-2 rounded-2xl bg-gradient-to-r from-cyber-neon to-emerald-400 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-wider text-slate-950 shadow-lg shadow-cyber-neon/25 transition hover:brightness-110 active:scale-95"
               >
                 <span>⚡</span>
@@ -288,14 +292,14 @@
         </div>
       </section>
 
-      <!-- SECTION 2: GENESIS VAULT COLLECTION (8 NFTs - DIRECT MINT & AUTO SAVE) -->
+      <!-- SECTION 2: GENESIS VAULT COLLECTION (8 NFTs) -->
       <section class="space-y-4">
         <div class="flex flex-wrap items-end justify-between gap-2">
           <div>
             <p class="font-mono text-xs uppercase tracking-widest text-cyber-neon">CURATED DIGITAL ARTIFACTS</p>
             <h2 class="text-2xl font-bold text-white">Genesis Vault Collection (8/8)</h2>
           </div>
-          <p class="text-xs text-slate-400">Tekan tombol Mint NFT untuk otomatis menyimpan gambar asli ke galeri.</p>
+          <p class="text-xs text-slate-400">Tekan tombol Mint NFT untuk konfirmasi transaksi & simpan gambar asli ke galeri.</p>
         </div>
 
         <div id="nftGrid" class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
@@ -521,10 +525,251 @@
     </div>
   </div>
 
+  <!-- WEB3 WALLET GAS FEE & CONFIRMATION MODAL -->
+  <div id="web3TxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 px-4 backdrop-blur-md">
+    <div class="w-full max-w-md overflow-hidden rounded-3xl border border-cyber-neon/40 bg-[#0d111a] shadow-[0_0_50px_rgba(0,245,212,0.2)]">
+      <div class="flex items-center justify-between border-b border-slate-800 bg-[#121724] px-5 py-3.5">
+        <div class="flex items-center gap-2">
+          <span class="h-2.5 w-2.5 animate-pulse rounded-full bg-emerald-400"></span>
+          <span class="font-mono text-xs font-bold text-white">ETHEREUM MAINNET</span>
+        </div>
+        <span class="rounded-lg border border-cyber-neon/30 bg-cyber-neon/10 px-2.5 py-1 font-mono text-[11px] font-bold text-cyber-neon">
+          ladyligeon.eth
+        </span>
+      </div>
+
+      <div class="space-y-4 p-5">
+        <div class="rounded-2xl border border-slate-800 bg-black/40 p-3.5">
+          <div class="flex items-center justify-between font-mono text-[11px] text-slate-400">
+            <span>SIGNER WALLET</span>
+            <span class="text-slate-200">0x0112...CHERYL</span>
+          </div>
+          <div class="mt-1.5 flex items-center justify-between font-mono text-[11px] text-slate-400">
+            <span>CURRENT BALANCE</span>
+            <span id="txModalBalance" class="font-bold text-emerald-400">99,999,999.0000 ETH</span>
+          </div>
+          <div class="my-2.5 border-t border-slate-800/80"></div>
+          <p class="font-mono text-[10px] uppercase tracking-wider text-cyber-neon">CONTRACT INTERACTION • MINT()</p>
+          <h4 id="txModalItemName" class="mt-0.5 text-base font-bold text-white">Genesis Pass #0112</h4>
+          <p id="txModalItemSub" class="font-mono text-[11px] text-slate-400">ERC-721 Birthday Collection</p>
+        </div>
+
+        <div>
+          <div class="mb-1.5 flex items-center justify-between font-mono text-[11px]">
+            <span class="text-slate-400">⛽ GAS SPEED & GWEI</span>
+            <span id="txGweiLabel" class="text-cyber-gold">24 Gwei (~12 sec)</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 font-mono text-[11px]">
+            <button
+              type="button"
+              id="gasSpeed_standard"
+              onclick="selectGasSpeed('standard')"
+              class="rounded-xl border border-slate-700 bg-slate-900 py-2 font-bold text-slate-300 transition"
+            >
+              🐢 Standard
+            </button>
+            <button
+              type="button"
+              id="gasSpeed_fast"
+              onclick="selectGasSpeed('fast')"
+              class="rounded-xl border border-cyber-neon bg-cyber-neon/15 py-2 font-bold text-cyber-neon transition"
+            >
+              ⚡ Fast
+            </button>
+            <button
+              type="button"
+              id="gasSpeed_turbo"
+              onclick="selectGasSpeed('turbo')"
+              class="rounded-xl border border-slate-700 bg-slate-900 py-2 font-bold text-slate-300 transition"
+            >
+              🚀 Turbo
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2 rounded-2xl border border-slate-800/90 bg-slate-900/50 p-3.5 font-mono text-xs">
+          <div class="flex justify-between">
+            <span class="text-slate-400">Mint Price</span>
+            <span class="font-bold text-emerald-400">0.0000 ETH (VIP FREE)</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">Estimated Gas Fee</span>
+            <span id="txGasEthLabel" class="text-white">0.0042 ETH</span>
+          </div>
+          <div class="border-t border-slate-800 pt-2 flex justify-between font-bold">
+            <span class="text-slate-200">Total Deducted</span>
+            <span id="txTotalEthLabel" class="text-cyber-gold">0.0042 ETH</span>
+          </div>
+          <div class="flex justify-between text-[11px]">
+            <span class="text-slate-400">Remaining Balance</span>
+            <span id="txRemainingEthLabel" class="text-cyber-neon">99,999,998.9958 ETH</span>
+          </div>
+        </div>
+
+        <div id="txProcessingState" class="hidden flex-col items-center justify-center rounded-2xl border border-cyber-neon/30 bg-cyber-neon/5 py-4 text-center">
+          <div class="h-7 w-7 animate-spin rounded-full border-2 border-cyber-neon border-t-transparent"></div>
+          <p class="mt-2 font-mono text-xs font-bold text-cyber-neon">Broadcasting Transaction & Confirming Block...</p>
+          <p class="font-mono text-[10px] text-slate-400">Signing with ladyligeon.eth...</p>
+        </div>
+
+        <div id="txActionButtons" class="grid grid-cols-2 gap-3 pt-1">
+          <button
+            type="button"
+            onclick="closeWeb3TxModal()"
+            class="rounded-2xl border border-slate-700 bg-slate-900 py-3 font-mono text-xs font-bold uppercase tracking-wider text-slate-300 transition hover:bg-slate-800"
+          >
+            REJECT
+          </button>
+          <button
+            type="button"
+            onclick="confirmWeb3Transaction()"
+            class="rounded-2xl bg-gradient-to-r from-cyber-neon to-emerald-400 py-3 font-mono text-xs font-bold uppercase tracking-wider text-slate-950 shadow-lg shadow-cyber-neon/25 transition hover:brightness-110 active:scale-95"
+          >
+            CONFIRM & MINT
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- TOAST NOTIFICATION -->
   <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden rounded-2xl border border-cyber-neon/50 bg-[#0e1320] px-4 py-3 font-mono text-xs text-white shadow-xl"></div>
 
   <script>
+    // =========================================================
+    // 0. WEB3 WALLET BALANCE (99,999,999 ETH) & GAS SIMULATION
+    // =========================================================
+    const INITIAL_ETH_BALANCE = 99999999;
+    let pendingMintAction = null;
+    let selectedGasSpeed = "fast";
+    let baseGasEth = 0.0042;
+
+    const GAS_SPEED_CONFIG = {
+      standard: { mult: 0.75, gwei: "16 Gwei (~30 sec)" },
+      fast: { mult: 1.0, gwei: "24 Gwei (~12 sec)" },
+      turbo: { mult: 1.65, gwei: "42 Gwei (~3 sec)" }
+    };
+
+    function getWalletEthBalance() {
+      const saved = localStorage.getItem("cheryl_wallet_eth_balance");
+      if (saved === null || isNaN(parseFloat(saved))) {
+        localStorage.setItem("cheryl_wallet_eth_balance", String(INITIAL_ETH_BALANCE));
+        return INITIAL_ETH_BALANCE;
+      }
+      return parseFloat(saved);
+    }
+
+    function formatEthAmount(val) {
+      return val.toLocaleString("en-US", {
+        minimumFractionDigits: 4,
+        maximumFractionDigits: 4
+      }) + " ETH";
+    }
+
+    function updateNavbarEthDisplay() {
+      const bal = getWalletEthBalance();
+      const navEl = document.getElementById("navEthBalance");
+      if (navEl) navEl.textContent = formatEthAmount(bal);
+    }
+
+    function selectGasSpeed(speed) {
+      selectedGasSpeed = speed;
+      ["standard", "fast", "turbo"].forEach((s) => {
+        const btn = document.getElementById(`gasSpeed_${s}`);
+        if (!btn) return;
+        if (s === speed) {
+          btn.className = "rounded-xl border border-cyber-neon bg-cyber-neon/15 py-2 font-bold text-cyber-neon transition";
+        } else {
+          btn.className = "rounded-xl border border-slate-700 bg-slate-900 py-2 font-bold text-slate-300 transition";
+        }
+      });
+      refreshTxModalNumbers();
+    }
+
+    function refreshTxModalNumbers() {
+      const bal = getWalletEthBalance();
+      const cfg = GAS_SPEED_CONFIG[selectedGasSpeed] || GAS_SPEED_CONFIG.fast;
+      const gasFee = Number((baseGasEth * cfg.mult).toFixed(4));
+      const remaining = Math.max(0, bal - gasFee);
+
+      document.getElementById("txModalBalance").textContent = formatEthAmount(bal);
+      document.getElementById("txGweiLabel").textContent = cfg.gwei;
+      document.getElementById("txGasEthLabel").textContent = `${gasFee.toFixed(4)} ETH`;
+      document.getElementById("txTotalEthLabel").textContent = `${gasFee.toFixed(4)} ETH`;
+      document.getElementById("txRemainingEthLabel").textContent = formatEthAmount(remaining);
+    }
+
+    function requestMintTransaction(type, payload = null) {
+      baseGasEth = Number((0.0038 + Math.random() * 0.0028).toFixed(4));
+      selectedGasSpeed = "fast";
+
+      if (type === "pass") {
+        pendingMintAction = { type: "pass" };
+        document.getElementById("txModalItemName").textContent = "Genesis Birthday Pass #0112";
+        document.getElementById("txModalItemSub").textContent = "Holder: ladyligeon • 1 of 1 Legendary";
+      } else if (type === "nft") {
+        const item = NFT_COLLECTION[payload];
+        pendingMintAction = { type: "nft", idx: payload };
+        document.getElementById("txModalItemName").textContent = item.name;
+        document.getElementById("txModalItemSub").textContent = `${item.collection} • ${item.rarity}`;
+      } else if (type === "voucher") {
+        const v = VOUCHERS.find((item) => item.id === payload);
+        if (!v) return;
+        const redeemed = JSON.parse(localStorage.getItem("cheryl_redeemed_vouchers") || "{}");
+        if (redeemed[v.id]) {
+          showToast(`✓ ${v.title} sudah di-Claim (TX: ${v.tx})`);
+          return;
+        }
+        pendingMintAction = { type: "voucher", id: payload };
+        document.getElementById("txModalItemName").textContent = v.title;
+        document.getElementById("txModalItemSub").textContent = `${v.tag} • ${v.supply}`;
+      }
+
+      document.getElementById("txProcessingState").classList.add("hidden");
+      document.getElementById("txProcessingState").classList.remove("flex");
+      document.getElementById("txActionButtons").classList.remove("hidden");
+
+      selectGasSpeed("fast");
+      const modal = document.getElementById("web3TxModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeWeb3TxModal() {
+      const modal = document.getElementById("web3TxModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      pendingMintAction = null;
+    }
+
+    function confirmWeb3Transaction() {
+      if (!pendingMintAction) return;
+      const action = pendingMintAction;
+      const cfg = GAS_SPEED_CONFIG[selectedGasSpeed] || GAS_SPEED_CONFIG.fast;
+      const gasFee = Number((baseGasEth * cfg.mult).toFixed(4));
+
+      document.getElementById("txActionButtons").classList.add("hidden");
+      document.getElementById("txProcessingState").classList.remove("hidden");
+      document.getElementById("txProcessingState").classList.add("flex");
+
+      setTimeout(async () => {
+        const currentBal = getWalletEthBalance();
+        const nextBal = Number((currentBal - gasFee).toFixed(4));
+        localStorage.setItem("cheryl_wallet_eth_balance", String(nextBal));
+        updateNavbarEthDisplay();
+
+        closeWeb3TxModal();
+
+        if (action.type === "pass") {
+          await executeMintGenesisPass(gasFee);
+        } else if (action.type === "nft") {
+          await executeMintSingleNft(action.idx, gasFee);
+        } else if (action.type === "voucher") {
+          executeRedeemVoucher(action.id, gasFee);
+        }
+      }, 1200);
+    }
+
     // =========================================================
     // 1. FALLBACK SVG & NFT DATA
     // =========================================================
@@ -632,15 +877,150 @@
     ];
 
     // =========================================================
-    // 2. AUTO-SAVE ORIGINAL IMAGE HELPER (MOBILE & DESKTOP)
+    // 2. AUTO-SAVE HELPERS (CARD CANVAS & ORIGINAL IMAGES)
     // =========================================================
+    function renderGenesisPassCardCanvas(imgEl) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 760;
+      canvas.height = 1040;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#08090d";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const cx = 44, cy = 44, cw = 672, ch = 952, cr = 46;
+      ctx.save();
+      ctx.shadowColor = "rgba(0, 245, 212, 0.35)";
+      ctx.shadowBlur = 36;
+      ctx.fillStyle = "#0b0e17";
+      ctx.beginPath();
+      ctx.roundRect(cx, cy, cw, ch, cr);
+      ctx.fill();
+      ctx.restore();
+
+      ctx.strokeStyle = "rgba(0, 245, 212, 0.65)";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.roundRect(cx, cy, cw, ch, cr);
+      ctx.stroke();
+
+      const ix = 76, iy = 76, iw = 608, ih = 608, ir = 32;
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(ix, iy, iw, ih, ir);
+      ctx.clip();
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(ix, iy, iw, ih);
+      try {
+        ctx.drawImage(imgEl, ix, iy, iw, ih);
+      } catch (e) {}
+      ctx.restore();
+
+      ctx.strokeStyle = "#1e293b";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(ix, iy, iw, ih, ir);
+      ctx.stroke();
+
+      ctx.fillStyle = "rgba(10, 14, 23, 0.88)";
+      ctx.beginPath();
+      ctx.roundRect(ix + 24, iy + 24, 250, 44, 14);
+      ctx.fill();
+      ctx.fillStyle = "#00f5d4";
+      ctx.font = "bold 20px monospace";
+      ctx.textAlign = "left";
+      ctx.fillText("1 OF 1 • LEGENDARY", ix + 40, iy + 53);
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "bold 19px monospace";
+      ctx.textAlign = "left";
+      ctx.fillText("HOLDER IDENTITY", 76, 742);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 40px sans-serif";
+      ctx.fillText("ladyligeon", 76, 790);
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "bold 19px monospace";
+      ctx.textAlign = "right";
+      ctx.fillText("TOKEN ID", 684, 742);
+
+      ctx.fillStyle = "#fee440";
+      ctx.font = "bold 36px monospace";
+      ctx.fillText("#0112", 684, 790);
+
+      ctx.strokeStyle = "#1e293b";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(76, 824);
+      ctx.lineTo(684, 824);
+      ctx.stroke();
+
+      const boxes = [
+        { label: "CITY", value: "MAKASSAR", valColor: "#ffffff" },
+        { label: "DATE", value: "01 DEC", valColor: "#00f5d4" },
+        { label: "STATUS", value: "MINTED ✓", valColor: "#fee440" }
+      ];
+      const boxW = 190, boxH = 104, gap = 19, startY = 852;
+      boxes.forEach((b, idx) => {
+        const bx = 76 + idx * (boxW + gap);
+        ctx.fillStyle = "rgba(15, 23, 42, 0.95)";
+        ctx.beginPath();
+        ctx.roundRect(bx, startY, boxW, boxH, 18);
+        ctx.fill();
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "bold 18px monospace";
+        ctx.fillText(b.label, bx + boxW / 2, startY + 38);
+
+        ctx.fillStyle = b.valColor;
+        ctx.font = "bold 22px monospace";
+        ctx.fillText(b.value, bx + boxW / 2, startY + 76);
+      });
+
+      return canvas;
+    }
+
+    async function saveCardCanvasToGallery(canvas, filename, displayLabel) {
+      return new Promise((resolve) => {
+        canvas.toBlob(async (blob) => {
+          if (!blob) {
+            resolve();
+            return;
+          }
+          const file = new File([blob], filename, { type: "image/png" });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            try {
+              await navigator.share({ files: [file], title: displayLabel });
+              resolve();
+              return;
+            } catch (shareErr) {
+              if (shareErr && shareErr.name === "AbortError") {
+                resolve();
+                return;
+              }
+            }
+          }
+          const blobUrl = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = blobUrl;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 3000);
+          resolve();
+        }, "image/png");
+      });
+    }
+
     async function saveOriginalImageToGallery(imgElement, filename, displayLabel) {
       try {
         const response = await fetch(imgElement.src);
         const blob = await response.blob();
         const file = new File([blob], filename, { type: blob.type || "image/jpeg" });
 
-        // On iPad/iPhone Safari, Web Share API allows 1-tap "Save Image" directly into Apple Photos Gallery
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           try {
             await navigator.share({
@@ -653,7 +1033,6 @@
           }
         }
 
-        // Fallback: Direct clean file download (unmodified original image)
         const blobUrl = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = blobUrl;
@@ -705,14 +1084,15 @@
     // =========================================================
     // 4. GENESIS PASS & 8 NFTs DIRECT MINTING (AUTO SAVE)
     // =========================================================
-    async function mintGenesisPass() {
+    async function executeMintGenesisPass(gasPaid = 0.0042) {
       const imgEl = document.getElementById("genesisPassImg");
       localStorage.setItem("cheryl_genesis_pass_minted", "true");
       document.getElementById("mintStatusBadge").textContent = "MINTED ✓";
       document.getElementById("mintPassBtn").innerHTML = `<span>✓</span><span>MINTED • SAVE AGAIN</span>`;
       triggerCyberConfetti();
-      showToast("⚡ Genesis Pass #0112 (ladyligeon) di-Mint & disimpan ke galeri!");
-      await saveOriginalImageToGallery(imgEl, "Genesis-Pass-0112-ladyligeon.jpeg", "Genesis Pass #0112 - ladyligeon");
+      showToast(`⚡ Genesis Pass #0112 di-Mint (Gas: ${gasPaid.toFixed(4)} ETH) & disimpan!`);
+      const cardCanvas = renderGenesisPassCardCanvas(imgEl);
+      await saveCardCanvasToGallery(cardCanvas, "Genesis-Pass-Card-0112-ladyligeon.png", "Genesis Pass #0112 - ladyligeon");
     }
 
     function renderNftGrid() {
@@ -742,7 +1122,7 @@
 
             <div class="mt-3 space-y-2 border-t border-slate-800/80 pt-2.5">
               <button
-                onclick="mintSingleNft(${idx})"
+                onclick="requestMintTransaction('nft', ${idx})"
                 class="w-full rounded-xl py-2 font-mono text-[11px] font-bold uppercase tracking-wider transition active:scale-95 ${
                   isMinted
                     ? "bg-lime-400 text-slate-950 shadow shadow-lime-400/20"
@@ -763,7 +1143,7 @@
       }).join("");
     }
 
-    async function mintSingleNft(idx) {
+    async function executeMintSingleNft(idx, gasPaid = 0.0042) {
       const item = NFT_COLLECTION[idx];
       const imgEl = document.getElementById(`nftImg_${idx}`);
       const mintedNfts = JSON.parse(localStorage.getItem("cheryl_minted_nfts") || "{}");
@@ -771,7 +1151,7 @@
       localStorage.setItem("cheryl_minted_nfts", JSON.stringify(mintedNfts));
       renderNftGrid();
       triggerCyberConfetti();
-      showToast(`⚡ ${item.name} di-Mint & otomatis disimpan ke galeri!`);
+      showToast(`⚡ ${item.name} di-Mint (Gas: ${gasPaid.toFixed(4)} ETH) & disimpan ke galeri!`);
 
       const safeName = item.name.replace(/[^a-zA-Z0-9_-]/g, "_") + ".jpeg";
       await saveOriginalImageToGallery(imgEl, safeName, item.name);
@@ -807,7 +1187,7 @@
 
             <div class="mt-4">
               <button
-                onclick="redeemVoucher('${v.id}', '${v.title}')"
+                onclick="requestMintTransaction('voucher', '${v.id}')"
                 class="w-full rounded-xl py-2.5 font-mono text-[11px] font-bold uppercase tracking-wider transition active:scale-95 ${
                   isUsed
                     ? "bg-lime-400 text-slate-950 shadow-md shadow-lime-400/25"
@@ -827,17 +1207,15 @@
       }).join("");
     }
 
-    function redeemVoucher(id, title) {
+    function executeRedeemVoucher(id, gasPaid = 0.0042) {
+      const v = VOUCHERS.find((item) => item.id === id);
+      if (!v) return;
       const redeemed = JSON.parse(localStorage.getItem("cheryl_redeemed_vouchers") || "{}");
-      if (redeemed[id]) {
-        showToast(`🎟️ Voucher "${title}" sudah diklaim!`);
-        return;
-      }
       redeemed[id] = true;
       localStorage.setItem("cheryl_redeemed_vouchers", JSON.stringify(redeemed));
       renderVouchers();
       triggerCyberConfetti();
-      showToast(`🎉 Berhasil klaim voucher: ${title}!`);
+      showToast(`🎉 Voucher "${v.title}" berhasil di-Mint (Gas: ${gasPaid.toFixed(4)} ETH)!`);
     }
 
     // =========================================================
@@ -1358,7 +1736,10 @@
         e.preventDefault();
         triggerInteract();
       }
-      if (e.key === "Escape") closeDialogue();
+      if (e.key === "Escape") {
+        closeDialogue();
+        closeWeb3TxModal();
+      }
     });
     window.addEventListener("keyup", (e) => {
       keysDown[e.key] = false;
@@ -1803,6 +2184,7 @@
     }
 
     // Initialize Page
+    updateNavbarEthDisplay();
     checkSavedVaultUnlock();
     renderNftGrid();
     renderVouchers();
