@@ -195,7 +195,6 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <!-- WALLET ETH BALANCE BADGE -->
           <div class="flex items-center gap-1.5 rounded-xl border border-emerald-400/35 bg-emerald-500/10 px-3 py-2 font-mono text-xs font-bold text-emerald-300">
             <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
             <span id="navEthBalance">99,999,999.0000 ETH</span>
@@ -257,7 +256,6 @@
             </div>
           </div>
 
-          <!-- GENESIS PASS CARD PREVIEW -->
           <div class="md:col-span-5">
             <div class="mx-auto max-w-xs rounded-3xl border-2 border-cyber-neon/50 bg-[#0b0e17] p-4 shadow-[0_0_40px_rgba(0,245,212,0.2)]">
               <div class="relative aspect-square w-full overflow-hidden rounded-2xl border border-slate-800 bg-white">
@@ -301,7 +299,7 @@
         </div>
       </section>
 
-      <!-- SECTION 2: GENESIS VAULT COLLECTION (8 NFTs - 999 QUOTA EACH) -->
+      <!-- SECTION 2: GENESIS VAULT COLLECTION -->
       <section class="space-y-4">
         <div class="flex flex-wrap items-end justify-between gap-2">
           <div>
@@ -311,14 +309,11 @@
           <p class="font-mono text-xs text-slate-400">Maksimal 999 mint per item • Konfirmasi Gas Fee via Wallet ETH</p>
         </div>
 
-        <div id="nftGrid" class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-          <!-- Populated by JS -->
-        </div>
+        <div id="nftGrid" class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4"></div>
       </section>
 
       <!-- SECTION 3: INTERACTIVE BIRTHDAY CAKE & CLAIM FREE VOUCHER -->
       <section class="grid gap-6 md:grid-cols-12">
-        <!-- CAKE -->
         <div class="flex flex-col items-center justify-between rounded-3xl border border-cyber-pink/30 bg-cyber-card p-6 text-center md:col-span-5">
           <div>
             <p class="font-mono text-xs uppercase tracking-widest text-cyber-pink">MAKE A WISH</p>
@@ -369,7 +364,6 @@
           </div>
         </div>
 
-        <!-- CLAIM FREE VOUCHER -->
         <div class="flex flex-col justify-between space-y-5 rounded-3xl border border-cyber-border bg-cyber-card p-6 md:col-span-7">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -381,9 +375,7 @@
             </span>
           </div>
 
-          <div id="voucherList" class="grid gap-3.5 sm:grid-cols-2">
-            <!-- Populated by JS -->
-          </div>
+          <div id="voucherList" class="grid gap-3.5 sm:grid-cols-2"></div>
         </div>
       </section>
 
@@ -397,7 +389,7 @@
             </div>
             <h2 class="text-2xl font-bold text-white md:text-3xl">Cheryl & Friends: Kota Makassar</h2>
             <p class="max-w-2xl text-sm text-slate-300">
-              Jelajahi 16 lokasi di Kota Makassar bersama <strong class="text-white">Cheryl</strong>, kunjungi rumah keluarga & sahabat (Cong & Katniss, Ce Pauline, Ce Myl, Toko Soffrona, Kantor Notaris, Gereja IFGF, Mall Trans, Mall MaRI), dan nantikan terbukanya <strong class="text-cyber-gold">Grand Ballroom Ulang Tahun Cheryl</strong> tepat pukul <strong class="text-cyber-neon">00:00 WITA</strong>!
+              Jelajahi lokasi-lokasi di Kota Makassar bersama <strong class="text-white">Cheryl</strong> dan <strong class="text-cyber-gold">Zuko</strong>, kunjungi keluarga, sahabat, kuliner favorit, serta mall di Makassar dan rayakan bersama di <strong class="text-cyber-gold">Grand Ballroom Ulang Tahun Cheryl</strong>!
             </p>
           </div>
           <button
@@ -416,7 +408,6 @@
   <!-- WEB3 WALLET & GAS FEE CONFIRMATION MODAL -->
   <div id="web3TxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-md">
     <div class="w-full max-w-md overflow-hidden rounded-3xl border border-slate-700 bg-[#0d111a] shadow-[0_0_60px_rgba(0,245,212,0.18)]">
-      <!-- Wallet Top Bar -->
       <div class="flex items-center justify-between border-b border-slate-800 bg-[#131926] px-5 py-3.5">
         <div class="flex items-center gap-2.5">
           <span class="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-tr from-cyber-neon to-indigo-500 text-xs font-bold text-black">Ξ</span>
@@ -428,9 +419,7 @@
         <button type="button" onclick="closeWeb3MintModal()" class="rounded-lg bg-slate-800 px-2.5 py-1 font-mono text-xs text-slate-400 hover:text-white">✕</button>
       </div>
 
-      <!-- Modal Body -->
       <div class="space-y-4 p-5">
-        <!-- Item Summary -->
         <div class="flex items-center justify-between rounded-2xl border border-slate-800 bg-black/50 p-3.5">
           <div>
             <p class="font-mono text-[10px] uppercase tracking-wider text-cyber-neon" id="txCategoryLabel">ERC-721 MINT REQUEST</p>
@@ -439,13 +428,11 @@
           <span class="rounded-xl bg-emerald-500/15 px-2.5 py-1 font-mono text-xs font-bold text-emerald-300">0.00 ETH</span>
         </div>
 
-        <!-- Wallet Balance -->
         <div class="flex items-center justify-between rounded-xl border border-emerald-500/25 bg-emerald-950/20 px-3.5 py-2.5 font-mono text-xs">
           <span class="text-slate-400">Saldo Wallet Novita:</span>
           <span class="font-bold text-emerald-300" id="txCurrentBalance">99,999,999.0000 ETH</span>
         </div>
 
-        <!-- Gas Speed Selector -->
         <div>
           <p class="mb-2 font-mono text-[10px] uppercase tracking-wider text-slate-400">PILIH KECEPATAN GAS (NETWORK FEE)</p>
           <div class="grid grid-cols-3 gap-2 font-mono text-xs">
@@ -467,7 +454,6 @@
           </div>
         </div>
 
-        <!-- Fee Breakdown -->
         <div class="space-y-2 rounded-2xl border border-slate-800/90 bg-slate-900/50 p-3.5 font-mono text-xs">
           <div class="flex justify-between text-slate-400">
             <span>Mint Price</span>
@@ -487,13 +473,11 @@
           </div>
         </div>
 
-        <!-- Pending Status Indicator -->
         <div id="txPendingBox" class="hidden rounded-2xl border border-cyber-neon/40 bg-cyber-neon/10 p-3 text-center font-mono text-xs text-cyber-neon">
           <span class="inline-block animate-spin mr-1.5">⏳</span>
           <span id="txPendingText">Broadcasting transaction to Ethereum Mainnet...</span>
         </div>
 
-        <!-- Action Buttons -->
         <div id="txActionButtons" class="grid grid-cols-2 gap-3 pt-1">
           <button
             type="button"
@@ -542,7 +526,7 @@
           onclick="toggleDirectoryDrawer()"
           class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1 font-mono text-xs text-slate-200 hover:border-cyber-neon"
         >
-          🗺️ Direktori (16)
+          🗺️ Direktori
         </button>
         <button
           type="button"
@@ -557,16 +541,14 @@
     <div class="no-callout relative flex flex-1 overflow-hidden">
       <canvas id="simCanvas" class="no-callout h-full w-full block cursor-pointer"></canvas>
 
-      <!-- Directory Drawer -->
       <div id="directoryDrawer" class="hidden absolute right-3 top-3 z-20 max-h-[75vh] w-72 overflow-y-auto rounded-2xl border border-slate-700 bg-[#0d111c]/95 p-3 shadow-2xl backdrop-blur">
         <div class="mb-2 flex items-center justify-between border-b border-slate-800 pb-2">
-          <span class="font-mono text-xs font-bold text-cyber-neon">16 LOKASI MAKASSAR</span>
+          <span class="font-mono text-xs font-bold text-cyber-neon">LOKASI MAKASSAR</span>
           <button type="button" onclick="toggleDirectoryDrawer()" class="text-xs text-slate-400 hover:text-white">✕</button>
         </div>
         <div id="directoryList" class="space-y-1.5 text-xs"></div>
       </div>
 
-      <!-- Dialogue Box -->
       <div id="dialogueBox" class="hidden absolute bottom-24 left-1/2 z-20 w-[92%] max-w-xl -translate-x-1/2 rounded-2xl border-2 border-cyber-neon/60 bg-[#0b0f19]/95 p-4 shadow-2xl backdrop-blur">
         <div class="flex items-center justify-between">
           <span id="dialogueSpeaker" class="font-mono text-xs font-bold uppercase tracking-wider text-cyber-neon">Warga</span>
@@ -575,7 +557,6 @@
         <p id="dialogueText" class="mt-1.5 text-sm leading-relaxed text-white"></p>
       </div>
 
-      <!-- On-Screen SVG D-Pad & Action Controls -->
       <div class="no-callout pointer-events-none absolute bottom-4 left-4 right-4 flex items-end justify-between">
         <div class="no-callout pointer-events-auto grid grid-cols-3 gap-1.5 rounded-2xl bg-black/55 p-2 backdrop-blur-sm" oncontextmenu="return false;">
           <div></div>
@@ -1327,9 +1308,10 @@
     const GRAND_BALLROOM_NPCS = [
       { name: "Cong", role: "husband", hair: "#1e293b", shirt: "#0ea5e9", msg: "Selamat ulang tahun sayangku Novita Cheryl! Semua orang berkumpul di sini merayakan hari spesialmu!" },
       { name: "Katniss", role: "kid", hair: "#451a03", shirt: "#f472b6", msg: "Happy birthday Mommy Cheryl! Katniss sayang Mommy!" },
+      { name: "Zuko", role: "dog", fur: "#d97706", ear: "#78350f", msg: "Guk guk! Zuko ikut merayakan ulang tahun Mommy Cheryl!" },
+      { name: "Siti", role: "woman", hair: "#2b1b17", shirt: "#ec4899", msg: "Selamat ulang tahun Cheryl! Senang banget bisa ikut merayakan bareng teman SD-ku!" },
       { name: "Ceng", role: "woman", hair: "#3f2e3e", shirt: "#a855f7", msg: "Happy birthday Cheryl! Makin bersinar, sehat selalu, dan sukses terus!" },
       { name: "Chelsea", role: "woman", hair: "#1f2937", shirt: "#ec4899", msg: "Selamat ulang tahun Cheryl! Semoga semua impianmu tercapai tahun ini!" },
-      { name: "Tasya", role: "woman", hair: "#4a2c2a", shirt: "#f59e0b", msg: "HBD Cheryl! Panjang umur, sehat selalu, dan bahagia terus ya!" },
       { name: "Juo", role: "man", hair: "#111827", shirt: "#10b981", msg: "Selamat ulang tahun Cheryl! God bless you abundantly!" },
       { name: "Mama Onya", role: "mom", hair: "#334155", shirt: "#e11d48", msg: "Selamat ulang tahun Nak! Mama selalu berdoa supaya Nak Cheryl sehat dan diberkati Tuhan." },
       { name: "Papa Steven", role: "dad", hair: "#475569", shirt: "#2563eb", msg: "Selamat ulang tahun Nak! Papa bangga sekali sama Nak Cheryl." },
@@ -1352,31 +1334,35 @@
       { name: "Iko", role: "man", hair: "#111827", shirt: "#0d9488", msg: "Happy birthday Cece Cheryl! Sehat selalu dan makin sukses!" },
       { name: "Rani", role: "woman", hair: "#3f2e3e", shirt: "#f472b6", msg: "Selamat ulang tahun Cheryl! Bahagia selalu bersama keluarga kecilmu!" },
       { name: "Kaisan", role: "kid", hair: "#1f2937", shirt: "#facc15", msg: "Happy birthday Tante Cheryl!" },
-      { name: "Papa Simon", role: "dad", hair: "#475569", shirt: "#1e40af", msg: "Selamat ulang tahun Nak! Tuhan memberkati Nak Cheryl selalu." },
-      { name: "Mama Fanny", role: "mom", hair: "#3f2e3e", shirt: "#be185d", msg: "Selamat ulang tahun Nak Cheryl! Sehat selalu dan penuh sukacita ya Nak." },
+      { name: "Papa Simon", role: "dad", hair: "#475569", shirt: "#1e40af", msg: "Selamat ulang tahun Nak! Tuhan memberkati keluarga kecil Nak Cheryl selalu." },
+      { name: "Mama Fanny", role: "mom", hair: "#3f2e3e", shirt: "#be185d", msg: "Selamat ulang tahun Nak Cheryl sayang, sehat dan bahagia selalu ya Nak." },
       { name: "Ce Pauline", role: "woman", hair: "#4a2c2a", shirt: "#e879f9", msg: "Happy birthday Cheryl! Makin diberkati dalam keluarga dan pekerjaan!" },
       { name: "Hansen", role: "man", hair: "#1e293b", shirt: "#0284c7", msg: "Selamat ulang tahun Cheryl! Sukses dan sehat selalu!" },
       { name: "Alicia", role: "kid", hair: "#3f2e3e", shirt: "#fb7185", msg: "Happy birthday Tante Cheryl!" },
       { name: "Vale", role: "kid", hair: "#1f2937", shirt: "#60a5fa", msg: "Selamat ulang tahun Tante Cheryl!" },
       { name: "Papa Iwan", role: "dad", hair: "#334155", shirt: "#0f766e", msg: "Selamat ulang tahun Nak! Semoga Nak Cheryl selalu dalam penyertaan Tuhan." },
-      { name: "Mama Muji", role: "mom", hair: "#3f2e3e", shirt: "#9333ea", msg: "Selamat ulang tahun Nak! Sehat dan bahagia terus ya Nak Cheryl." },
+      { name: "Mama Muji", role: "mom", hair: "#3f2e3e", shirt: "#9333ea", msg: "Selamat ulang tahun Nak Cheryl sayang!" },
       { name: "Myshel", role: "woman", hair: "#27272a", shirt: "#f43f5e", msg: "Happy birthday Cece Cheryl! Cece terbaik sedunia!" },
       { name: "Vico", role: "man", hair: "#111827", shirt: "#2563eb", msg: "Happy birthday Cece Cheryl! Panjang umur dan sehat terus Cece!" },
       { name: "Niko", role: "man", hair: "#1e293b", shirt: "#16a34a", msg: "Selamat ulang tahun Cece Cheryl! Sukses terus Cece!" }
     ];
 
     const SIM_BUILDINGS = [
-      { id: "ballroom", name: "🎂 GRAND BALLROOM ULTAH", type: "ballroom", x: 680, y: 120, w: 280, h: 130, roof: "#be123c", wall: "#fff1f2", outdoorNpcs: [], indoorNpcs: GRAND_BALLROOM_NPCS },
+      { id: "ballroom", name: "🎂 GRAND BALLROOM ULTAH", type: "ballroom", x: 760, y: 120, w: 280, h: 130, roof: "#be123c", wall: "#fff1f2", outdoorNpcs: [], indoorNpcs: GRAND_BALLROOM_NPCS },
       {
-        id: "home_cheryl", name: "Rumah Cheryl, Cong & Katniss", type: "house", x: 160, y: 210, w: 170, h: 110, roof: "#0d9488", wall: "#f0fdfa",
-        outdoorNpcs: [{ name: "Katniss", role: "kid", hair: "#451a03", shirt: "#f472b6", msg: "Mommy Cheryl! Ayo masuk ke dalam, Papa Cong sudah menunggu!" }],
+        id: "home_cheryl", name: "Rumah Cheryl, Cong & Katniss", type: "house", x: 160, y: 210, w: 175, h: 110, roof: "#0d9488", wall: "#f0fdfa",
+        outdoorNpcs: [
+          { name: "Katniss", role: "kid", hair: "#451a03", shirt: "#f472b6", msg: "Mommy Cheryl! Ayo masuk ke dalam, Papa Cong sudah menunggu!" },
+          { name: "Zuko", role: "dog", fur: "#d97706", ear: "#78350f", msg: "Guk guk! Zuko lagi jaga depan rumah bareng Katniss!" }
+        ],
         indoorNpcs: [
           { name: "Cong", role: "husband", hair: "#1e293b", shirt: "#0ea5e9", msg: "Selamat datang di rumah sayang! Hari ini seluruh kota Makassar merayakan ulang tahunmu." },
-          { name: "Katniss", role: "kid", hair: "#451a03", shirt: "#f472b6", msg: "Mommy Cheryl adalah Mommy paling hebat!" }
+          { name: "Katniss", role: "kid", hair: "#451a03", shirt: "#f472b6", msg: "Mommy Cheryl adalah Mommy paling hebat!" },
+          { name: "Zuko", role: "dog", fur: "#d97706", ear: "#78350f", msg: "Guk guk! Zuko kibas-kibas ekor lihat Mommy Cheryl pulang!" }
         ]
       },
       {
-        id: "toko_soffrona", name: "Toko Soffrona", type: "shop", x: 410, y: 210, w: 170, h: 110, roof: "#d97706", wall: "#fffbeb",
+        id: "toko_soffrona", name: "Toko Soffrona", type: "shop", x: 400, y: 210, w: 175, h: 110, roof: "#d97706", wall: "#fffbeb",
         outdoorNpcs: [],
         indoorNpcs: [
           { name: "Staff Toko Soffrona", role: "woman", hair: "#1e293b", shirt: "#d97706", msg: "Selamat datang di Toko Soffrona, Kak Cheryl! Silakan lihat-lihat koleksi kami hari ini." },
@@ -1386,16 +1372,23 @@
         ]
       },
       {
-        id: "rumah_ceng", name: "Rumah Ceng, Chelsea & Tasya", type: "house", x: 1050, y: 210, w: 180, h: 110, roof: "#9333ea", wall: "#faf5ff",
-        outdoorNpcs: [{ name: "Tasya", role: "woman", hair: "#4a2c2a", shirt: "#f59e0b", msg: "Hai Cheryl! Ceng dan Chelsea ada di dalam ruang tamu!" }],
+        id: "toko_diamond", name: "Toko Diamond", type: "shop", x: 1120, y: 210, w: 175, h: 110, roof: "#0284c7", wall: "#f0f9ff",
+        outdoorNpcs: [],
         indoorNpcs: [
-          { name: "Ceng", role: "woman", hair: "#3f2e3e", shirt: "#a855f7", msg: "Cheryl! Kita lagi siap-siap buat acara ulang tahunmu nanti malam!" },
-          { name: "Chelsea", role: "woman", hair: "#1f2937", shirt: "#ec4899", msg: "Happy birthday Cheryl! Duduk dulu yuk!" },
-          { name: "Tasya", role: "woman", hair: "#4a2c2a", shirt: "#f59e0b", msg: "Nanti kita semua kumpul di Grand Ballroom jam 00:00 WITA ya!" }
+          { name: "Koko Diamond", role: "man", hair: "#111827", shirt: "#0284c7", msg: "Halo Cheryl! Selamat datang di Toko Diamond. Ada barang spesial yang mau dicari hari ini?" },
+          { name: "Cece Diamond", role: "woman", hair: "#3f2e3e", shirt: "#38bdf8", msg: "Cheryl sayang! Happy birthday ya! Silakan lihat-lihat koleksi di Toko Diamond." }
         ]
       },
       {
-        id: "kantor_notaris", name: "Kantor Notaris", type: "office", x: 1310, y: 210, w: 180, h: 110, roof: "#1d4ed8", wall: "#eff6ff",
+        id: "rumah_ceng", name: "Rumah Ceng & Chelsea", type: "house", x: 1350, y: 210, w: 175, h: 110, roof: "#9333ea", wall: "#faf5ff",
+        outdoorNpcs: [],
+        indoorNpcs: [
+          { name: "Ceng", role: "woman", hair: "#3f2e3e", shirt: "#a855f7", msg: "Cheryl! Kita lagi siap-siap buat acara ulang tahunmu!" },
+          { name: "Chelsea", role: "woman", hair: "#1f2937", shirt: "#ec4899", msg: "Happy birthday Cheryl! Duduk dulu yuk!" }
+        ]
+      },
+      {
+        id: "kantor_notaris", name: "Kantor Notaris", type: "office", x: 1580, y: 210, w: 175, h: 110, roof: "#1d4ed8", wall: "#eff6ff",
         outdoorNpcs: [],
         indoorNpcs: [
           { name: "Pa Maikel", role: "man", hair: "#1f2937", shirt: "#0284c7", msg: "Selamat datang di Kantor Notaris, Cheryl! Semua berkas aman terkendali." },
@@ -1403,12 +1396,12 @@
         ]
       },
       {
-        id: "gereja_ifgf", name: "Gereja IFGF Makassar", type: "church", x: 160, y: 470, w: 190, h: 120, roof: "#4f46e5", wall: "#eef2ff",
+        id: "gereja_ifgf", name: "Gereja IFGF Makassar", type: "church", x: 160, y: 470, w: 185, h: 115, roof: "#4f46e5", wall: "#eef2ff",
         outdoorNpcs: [],
         indoorNpcs: [{ name: "Pastor Jacob", role: "man", hair: "#334155", shirt: "#4f46e5", msg: "Tuhan memberkati Novita Cheryl di usia yang baru, menjadi terang dan berkat bagi banyak orang." }]
       },
       {
-        id: "rumah_papa_steven", name: "Rumah Papa Steven & Mama Onya", type: "house", x: 420, y: 470, w: 180, h: 115, roof: "#e11d48", wall: "#fff1f2",
+        id: "rumah_papa_steven", name: "Rumah Papa Steven & Mama Onya", type: "house", x: 400, y: 470, w: 180, h: 115, roof: "#e11d48", wall: "#fff1f2",
         outdoorNpcs: [{ name: "Stella", role: "woman", hair: "#27272a", shirt: "#fb7185", msg: "Cece Cheryl! Mama Onya dan Papa Steven ada di dalam!" }],
         indoorNpcs: [
           { name: "Mama Onya", role: "mom", hair: "#334155", shirt: "#e11d48", msg: "Selamat ulang tahun Nak! Mama selalu doakan yang terbaik untuk Nak Cheryl." },
@@ -1417,7 +1410,7 @@
         ]
       },
       {
-        id: "rumah_3_oma", name: "Rumah Oma Bau, Grandma & Oma Ca'", type: "house", x: 680, y: 470, w: 190, h: 115, roof: "#7c3aed", wall: "#f5f3ff",
+        id: "rumah_3_oma", name: "Rumah Oma Bau, Grandma & Oma Ca'", type: "house", x: 640, y: 470, w: 185, h: 115, roof: "#7c3aed", wall: "#f5f3ff",
         outdoorNpcs: [],
         indoorNpcs: [
           { name: "Oma Bau", role: "oma", hair: "#e2e8f0", shirt: "#8b5cf6", msg: "Cucu Oma sudah datang! Selamat ulang tahun Cheryl sayang." },
@@ -1426,7 +1419,7 @@
         ]
       },
       {
-        id: "rumah_papa_nono", name: "Rumah Papa Nono & Mama Lili", type: "house", x: 950, y: 470, w: 180, h: 115, roof: "#059669", wall: "#ecfdf5",
+        id: "rumah_papa_nono", name: "Rumah Papa Nono & Mama Lili", type: "house", x: 880, y: 470, w: 180, h: 115, roof: "#059669", wall: "#ecfdf5",
         outdoorNpcs: [{ name: "Nicko", role: "man", hair: "#111827", shirt: "#22c55e", msg: "Hai Cece Cheryl! Mama Lili sama Papa Nono lagi di ruang tamu." }],
         indoorNpcs: [
           { name: "Mama Lili", role: "mom", hair: "#3f2e3e", shirt: "#db2777", msg: "Selamat ulang tahun Nak! Panjang umur dan bahagia selalu ya Nak." },
@@ -1435,7 +1428,7 @@
         ]
       },
       {
-        id: "rumah_papa_iwan", name: "Rumah Papa Iwan & Mama Muji", type: "house", x: 1220, y: 470, w: 190, h: 115, roof: "#0284c7", wall: "#f0f9ff",
+        id: "rumah_papa_iwan", name: "Rumah Papa Iwan & Mama Muji", type: "house", x: 1210, y: 470, w: 185, h: 115, roof: "#0284c7", wall: "#f0f9ff",
         outdoorNpcs: [{ name: "Vico", role: "man", hair: "#111827", shirt: "#2563eb", msg: "Cece Cheryl datang! Myshel sama Niko juga ada di dalam!" }],
         indoorNpcs: [
           { name: "Papa Iwan", role: "dad", hair: "#334155", shirt: "#0f766e", msg: "Selamat ulang tahun Nak! Sukses dan sehat selalu Nak Cheryl." },
@@ -1446,7 +1439,60 @@
         ]
       },
       {
-        id: "rumah_ce_myl", name: "Rumah Ce Myl & Wici", type: "house", x: 160, y: 740, w: 180, h: 110, roof: "#c026d3", wall: "#fdf4ff",
+        id: "kios_irtim", name: "Kios Irtim (Chinese Food)", type: "shop", x: 1450, y: 470, w: 190, h: 115, roof: "#dc2626", wall: "#fef2f2",
+        outdoorNpcs: [],
+        indoorNpcs: [
+          { name: "Ai Irtim", role: "woman", hair: "#1e293b", shirt: "#dc2626", msg: "Halo Novita Cheryl! Mie kwantong panggang dan ayam mentega kesukaanmu baru saja dimasak panas-panas!" },
+          { name: "Staff Kios Irtim 1", role: "man", hair: "#111827", shirt: "#f97316", msg: "Siap melayani Kak Cheryl! Mie kwantong panggang porsi spesial sudah siap disajikan." },
+          { name: "Staff Kios Irtim 2", role: "woman", hair: "#3f2e3e", shirt: "#ef4444", msg: "Selamat datang di Kios Irtim, Kak Cheryl! Ayam menteganya gurih banget hari ini." }
+        ]
+      },
+      {
+        id: "rm_nyuknyang_yunus", name: "RM Nyuknyang Yunus", type: "shop", x: 1690, y: 470, w: 195, h: 115, roof: "#b91c1c", wall: "#fff7ed",
+        outdoorNpcs: [],
+        indoorNpcs: [
+          { name: "Staff Nyuknyang 1", role: "man", hair: "#1e293b", shirt: "#b91c1c", msg: "Selamat datang di RM Nyuknyang Yunus, Kak Cheryl! Menu nyuknyang hitam, putih, goreng bulat, dan goreng pangsit favoritmu siap!" },
+          { name: "Staff Nyuknyang 2", role: "woman", hair: "#3f2e3e", shirt: "#f59e0b", msg: "Halo Kak Cheryl! Mau pesan nyuknyang hitam atau putih plus goreng bulat & goreng pangsit hari ini?" },
+          { name: "Staff Nyuknyang 3", role: "man", hair: "#111827", shirt: "#d97706", msg: "Kuah hangat nyuknyang Yunus dan gorengan pangsitnya baru diangkat buat Kak Cheryl!" }
+        ]
+      },
+      {
+        id: "gado_gado_juwita", name: "Gado-Gado Juwita", type: "shop", x: 160, y: 740, w: 185, h: 110, roof: "#16a34a", wall: "#f0fdf4",
+        outdoorNpcs: [],
+        indoorNpcs: [
+          { name: "Staff Juwita 1", role: "woman", hair: "#1e293b", shirt: "#16a34a", msg: "Selamat datang di Gado-Gado Juwita, Kak Cheryl! Tersedia gado-gado porsi kecil dan gado-gado porsi besar kesukaanmu." },
+          { name: "Staff Juwita 2", role: "woman", hair: "#4a2c2a", shirt: "#22c55e", msg: "Bumbu kacang Gado-Gado Juwita baru diulek segar nih Kak Cheryl, mau porsi kecil atau besar?" },
+          { name: "Staff Juwita 3", role: "man", hair: "#111827", shirt: "#15803d", msg: "Siap Kak Cheryl! Lontong, sayur, tahu tempe, dan kerupuk gado-gado Juwita siap diracik." }
+        ]
+      },
+      {
+        id: "rumah_siti", name: "Rumah Siti", type: "house", x: 380, y: 740, w: 170, h: 110, roof: "#ec4899", wall: "#fdf2f8",
+        outdoorNpcs: [],
+        indoorNpcs: [
+          { name: "Siti", role: "woman", hair: "#2b1b17", shirt: "#ec4899", msg: "Cheryl!! Teman baik SD-mu di sini! Selamat ulang tahun ya Cheryl, kangen banget cerita masa SD!" },
+          { name: "Ibu Siti", role: "mom", hair: "#334155", shirt: "#db2777", msg: "Selamat ulang tahun Nak Cheryl! Ibu ikut senang lihat persahabatanmu dan Siti awet sampai sekarang." }
+        ]
+      },
+      {
+        id: "rumah_tane", name: "Rumah Tane, Gege & Elora", type: "house", x: 585, y: 740, w: 185, h: 110, roof: "#8b5cf6", wall: "#f5f3ff",
+        outdoorNpcs: [],
+        indoorNpcs: [
+          { name: "Tane", role: "woman", hair: "#3f2e3e", shirt: "#8b5cf6", msg: "Cheryl! Sahabat SMA-ku datang! Happy birthday ya, banyak banget kenangan SMA kita!" },
+          { name: "Gege", role: "man", hair: "#1e293b", shirt: "#6366f1", msg: "Selamat ulang tahun Cheryl! Semoga selalu sehat, bahagia, dan sukses terus." },
+          { name: "Elora", role: "kid", hair: "#2b1b17", shirt: "#f472b6", msg: "Happy birthday Tante Cheryl! Elora main sama Tante Cheryl yuk!" }
+        ]
+      },
+      {
+        id: "rumah_taiwan", name: "Rumah Taiwan (Audrey, James & Devin)", type: "house", x: 805, y: 740, w: 205, h: 110, roof: "#0ea5e9", wall: "#f0f9ff",
+        outdoorNpcs: [],
+        indoorNpcs: [
+          { name: "Audrey", role: "woman", hair: "#27272a", shirt: "#0ea5e9", msg: "Cheryl!! Happy birthday! Masih ingat banget masa-masa sekolah kita di Taiwan!" },
+          { name: "Devin", role: "man", hair: "#111827", shirt: "#0284c7", msg: "Happy birthday Cheryl! Aku sama Audrey ikut mendoakan yang terbaik buatmu." },
+          { name: "James", role: "man", hair: "#1e293b", shirt: "#38bdf8", msg: "Selamat ulang tahun Cheryl! Seru banget kenangan kita waktu di Taiwan dulu." }
+        ]
+      },
+      {
+        id: "rumah_ce_myl", name: "Rumah Ce Myl & Wici", type: "house", x: 1045, y: 740, w: 175, h: 110, roof: "#c026d3", wall: "#fdf4ff",
         outdoorNpcs: [],
         indoorNpcs: [
           { name: "Ce Myl", role: "woman", hair: "#4a2c2a", shirt: "#c084fc", msg: "Cheryl! Selamat ulang tahun ya, ayo main sama Leya dan Kay!" },
@@ -1457,7 +1503,7 @@
         ]
       },
       {
-        id: "rumah_iko", name: "Rumah Iko & Rani", type: "house", x: 410, y: 740, w: 170, h: 110, roof: "#0d9488", wall: "#f0fdfa",
+        id: "rumah_iko", name: "Rumah Iko & Rani", type: "house", x: 1250, y: 740, w: 165, h: 110, roof: "#0d9488", wall: "#f0fdfa",
         outdoorNpcs: [],
         indoorNpcs: [
           { name: "Iko", role: "man", hair: "#111827", shirt: "#0d9488", msg: "Happy birthday Cece Cheryl! Kaisan senang sekali dikunjungi Cece." },
@@ -1466,7 +1512,7 @@
         ]
       },
       {
-        id: "rumah_papa_simon", name: "Rumah Papa Simon & Mama Fanny", type: "house", x: 650, y: 740, w: 180, h: 110, roof: "#1e40af", wall: "#eff6ff",
+        id: "rumah_papa_simon", name: "Rumah Papa Simon & Mama Fanny", type: "house", x: 1445, y: 740, w: 180, h: 110, roof: "#1e40af", wall: "#eff6ff",
         outdoorNpcs: [],
         indoorNpcs: [
           { name: "Papa Simon", role: "dad", hair: "#475569", shirt: "#1e40af", msg: "Selamat ulang tahun Nak! Tuhan memberkati keluarga kecil Nak Cheryl selalu." },
@@ -1474,7 +1520,7 @@
         ]
       },
       {
-        id: "rumah_ce_pauline", name: "Rumah Ce Pauline & Hansen", type: "house", x: 900, y: 740, w: 180, h: 110, roof: "#db2777", wall: "#fdf2f8",
+        id: "rumah_ce_pauline", name: "Rumah Ce Pauline & Hansen", type: "house", x: 1655, y: 740, w: 180, h: 110, roof: "#db2777", wall: "#fdf2f8",
         outdoorNpcs: [],
         indoorNpcs: [
           { name: "Ce Pauline", role: "woman", hair: "#4a2c2a", shirt: "#e879f9", msg: "Happy birthday Cheryl! Alicia dan Vale sudah menunggu dari tadi!" },
@@ -1484,22 +1530,22 @@
         ]
       },
       {
-        id: "mall_trans", name: "Mall Trans Studio (TSM)", type: "mall", x: 1150, y: 720, w: 210, h: 135, roof: "#0369a1", wall: "#e0f2fe",
+        id: "mall_trans", name: "Mall Trans Studio (TSM)", type: "mall", x: 1220, y: 920, w: 220, h: 135, roof: "#0369a1", wall: "#e0f2fe",
         outdoorNpcs: [
-          { name: "Pengunjung TSM", role: "woman", hair: "#1f2937", shirt: "#38bdf8", msg: "Ramai sekali suasana di luar Trans Studio Mall hari ini." },
-          { name: "Pejalan Kaki", role: "man", hair: "#111827", shirt: "#f59e0b", msg: "Baru selesai belanja di TSM Makassar nih." }
+          { name: "Mbak Sephora", role: "woman", hair: "#27272a", shirt: "#ec4899", msg: "Halo Kak Cheryl! Mbak Sephora selalu standby di area Mall Trans Studio Makassar." },
+          { name: "Mbak Zara", role: "woman", hair: "#1e293b", shirt: "#38bdf8", msg: "Hai Kak Cheryl! Mbak Zara selalu ada di Mall Trans Studio buat sapa Kak Cheryl." }
         ],
         indoorNpcs: [
+          { name: "Mbak Sephora", role: "woman", hair: "#27272a", shirt: "#ec4899", msg: "Selamat datang di Mall Trans Studio, Kak Cheryl! Mbak Sephora selalu ada di sini." },
+          { name: "Mbak Zara", role: "woman", hair: "#1e293b", shirt: "#38bdf8", msg: "Halo Kak Cheryl! Mbak Zara selalu ada di Mall Trans Studio, happy birthday ya Kak!" },
+          { name: "Mbak Metro", role: "woman", hair: "#3f2e3e", shirt: "#a855f7", msg: "Selamat datang Kak Cheryl! Mbak Metro selalu ada di Mall Trans Studio setiap hari." },
           { name: "Staff Concierge TSM", role: "woman", hair: "#1e293b", shirt: "#0284c7", msg: "Selamat datang di Trans Studio Mall Makassar, Kak Cheryl! Selamat berbelanja." },
           { name: "Pengunjung Mall", role: "man", hair: "#1e293b", shirt: "#10b981", msg: "Lagi jalan-jalan santai lihat pameran di atrium TSM." },
-          { name: "Pembeli", role: "woman", hair: "#4a2c2a", shirt: "#a855f7", msg: "Lagi antre minuman dulu sebelum lanjut keliling mall." },
-          { name: "Pengunjung Arcade", role: "man", hair: "#111827", shirt: "#ef4444", msg: "Habis main game di lantai atas seru juga." },
-          { name: "Ibu Pengunjung", role: "mom", hair: "#334155", shirt: "#14b8a6", msg: "Lagi menemani anak jalan-jalan sore di mall." },
-          { name: "Anak Kecil", role: "kid", hair: "#1f2937", shirt: "#facc15", msg: "Asyik jalan-jalan di mall!" }
+          { name: "Pembeli", role: "woman", hair: "#4a2c2a", shirt: "#f59e0b", msg: "Lagi antre minuman dulu sebelum lanjut keliling mall." }
         ]
       },
       {
-        id: "mall_mari", name: "Mall Ratu Indah (MaRI)", type: "mall", x: 1410, y: 720, w: 210, h: 135, roof: "#047857", wall: "#d1fae5",
+        id: "mall_mari", name: "Mall Ratu Indah (MaRI)", type: "mall", x: 1480, y: 920, w: 220, h: 135, roof: "#047857", wall: "#d1fae5",
         outdoorNpcs: [
           { name: "Pengunjung MaRI", role: "woman", hair: "#3f2e3e", shirt: "#34d399", msg: "Sore-sore enak banget nongkrong di area luar Mall MaRI." },
           { name: "Pejalan Kaki", role: "man", hair: "#111827", shirt: "#6366f1", msg: "Mau masuk cari kopi di dalam MaRI dulu." }
@@ -1512,11 +1558,24 @@
           { name: "Pengunjung", role: "mom", hair: "#334155", shirt: "#e11d48", msg: "Lagi belanja kebutuhan bulanan di supermarket bawah." },
           { name: "Anak Kecil", role: "kid", hair: "#1f2937", shirt: "#38bdf8", msg: "Es krim di sini enak sekali!" }
         ]
+      },
+      {
+        id: "mall_pipo", name: "Mall PIPO (Pet Care & Stores)", type: "mall", x: 1740, y: 920, w: 230, h: 135, roof: "#7c3aed", wall: "#ede9fe",
+        outdoorNpcs: [
+          { name: "Zuko", role: "dog", fur: "#d97706", ear: "#78350f", msg: "Guk guk! Zuko lagi main di area penitipan anjing Mall PIPO!" },
+          { name: "Petugas Penitipan Anjing", role: "man", hair: "#1e293b", shirt: "#7c3aed", msg: "Halo Kak Cheryl! Zuko dirawat dan dijaga dengan baik di tempat penitipan anjing Mall PIPO." }
+        ],
+        indoorNpcs: [
+          { name: "Zuko", role: "dog", fur: "#d97706", ear: "#78350f", msg: "Guk guk! Zuko senang dititipkan di Mall PIPO sambil Mommy Cheryl jalan-jalan ke store lain!" },
+          { name: "Staff Penitipan Anjing PIPO", role: "woman", hair: "#3f2e3e", shirt: "#8b5cf6", msg: "Selamat datang di Mall PIPO, Kak Cheryl! Zuko aman dan nyaman di area pet care kami." },
+          { name: "Staff Store PIPO", role: "woman", hair: "#1e293b", shirt: "#0ea5e9", msg: "Halo Kak Cheryl! Silakan mampir ke store-store di Mall PIPO ya." },
+          { name: "Pengunjung Mall PIPO", role: "man", hair: "#111827", shirt: "#10b981", msg: "Lagi keliling store di Mall PIPO sambil lihat-lihat." }
+        ]
       }
     ];
 
-    const WORLD_W = 1740;
-    const WORLD_H = 1000;
+    const WORLD_W = 2060;
+    const WORLD_H = 1220;
     const ROOM_W = 900;
     const ROOM_H = 600;
 
@@ -1532,30 +1591,16 @@
       { x: 100, y: 392, speed: 2.2, color: "#ef4444", dir: 1 },
       { x: 1200, y: 416, speed: -2.5, color: "#38bdf8", dir: -1 },
       { x: 500, y: 652, speed: 2.0, color: "#facc15", dir: 1 },
-      { x: 1400, y: 676, speed: -2.3, color: "#a855f7", dir: -1 }
+      { x: 1400, y: 676, speed: -2.3, color: "#a855f7", dir: -1 },
+      { x: 1300, y: 882, speed: 2.1, color: "#f97316", dir: 1 }
     ];
 
-    function getWitaStatus() {
+    function getWitaClockStr() {
       const now = new Date();
       const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
       const wita = new Date(utcMs + 8 * 3600000);
-      const target = new Date(Date.UTC(2026, 11, 1, 0, 0, 0));
-      const witaShifted = new Date(Date.UTC(
-        wita.getFullYear(), wita.getMonth(), wita.getDate(),
-        wita.getHours(), wita.getMinutes(), wita.getSeconds()
-      ));
-      const diff = target.getTime() - witaShifted.getTime();
-      const isUnlocked = diff <= 0;
       const pad = (n) => String(n).padStart(2, "0");
-      const timeStr = `${pad(wita.getHours())}:${pad(wita.getMinutes())}:${pad(wita.getSeconds())} WITA`;
-      let countdownStr = "TERBUKA SEKARANG!";
-      if (!isUnlocked) {
-        const hrs = Math.floor(diff / 3600000);
-        const mins = Math.floor((diff % 3600000) / 60000);
-        const secs = Math.floor((diff % 60000) / 1000);
-        countdownStr = `${pad(hrs)}j ${pad(mins)}m ${pad(secs)}d`;
-      }
-      return { isUnlocked, timeStr, countdownStr };
+      return `${pad(wita.getHours())}:${pad(wita.getMinutes())}:${pad(wita.getSeconds())} WITA`;
     }
 
     function openCityGameModal() {
@@ -1611,7 +1656,7 @@
         (b.outdoorNpcs || []).forEach((npc, idx) => {
           activeNpcs.push({
             ...npc,
-            x: b.x + 35 + idx * 45,
+            x: b.x + 35 + idx * 55,
             y: b.y + b.h + 24,
             minX: b.x,
             maxX: b.x + b.w,
@@ -1626,17 +1671,6 @@
     }
 
     function enterBuilding(b) {
-      if (b.id === "ballroom") {
-        const wita = getWitaStatus();
-        if (!wita.isUnlocked) {
-          openDialogue(
-            "Penjaga Grand Ballroom",
-            `Pintu Grand Ballroom Perayaan Ulang Tahun Novita Cheryl masih terkunci! Pintu akan terbuka otomatis tepat pada 01 Desember pukul 00:00 WITA (Sisa waktu: ${wita.countdownStr}).`
-          );
-          return;
-        }
-      }
-
       currentScene = b.id;
       player.x = ROOM_W / 2;
       player.y = ROOM_H - 75;
@@ -1731,7 +1765,7 @@
           class="w-full rounded-xl border border-slate-800 bg-slate-900/90 px-3 py-2 text-left transition hover:border-cyber-neon"
         >
           <div class="font-bold text-white">${b.name}</div>
-          <div class="text-[10px] text-slate-400">${(b.indoorNpcs || []).length} orang di dalam</div>
+          <div class="text-[10px] text-slate-400">${(b.indoorNpcs || []).length} karakter di dalam</div>
         </button>
       `).join("");
     }
@@ -1749,7 +1783,63 @@
       showToast(`📍 Menuju depan ${b.name}`);
     }
 
+    function drawDogCharacter(ctx, c) {
+      const wag = Math.sin(c.walkFrame * 1.8) * 3;
+      ctx.save();
+      ctx.translate(c.x, c.y);
+
+      ctx.fillStyle = "rgba(0,0,0,0.28)";
+      ctx.beginPath();
+      ctx.ellipse(0, 12, 12, 4.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = c.fur || "#d97706";
+      ctx.lineWidth = 3;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(-9, 1);
+      ctx.quadraticCurveTo(-15, -6 + wag, -13, -11 + wag);
+      ctx.stroke();
+
+      ctx.fillStyle = c.fur || "#d97706";
+      ctx.beginPath();
+      ctx.roundRect(-9, -4, 18, 10, 4);
+      ctx.fill();
+
+      ctx.fillStyle = c.ear || "#78350f";
+      ctx.fillRect(-7, 5, 3, 6);
+      ctx.fillRect(4, 5, 3, 6);
+
+      ctx.beginPath();
+      ctx.roundRect(3, -12, 11, 10, 4);
+      ctx.fill();
+
+      ctx.fillStyle = c.ear || "#78350f";
+      ctx.fillRect(4, -12, 3, 7);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(10, -10, 2, 2);
+
+      ctx.font = "bold 10px sans-serif";
+      const tw = ctx.measureText(c.name).width;
+      ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
+      ctx.beginPath();
+      ctx.roundRect(-tw / 2 - 5, -34, tw + 10, 14, 5);
+      ctx.fill();
+
+      ctx.fillStyle = "#fde047";
+      ctx.textAlign = "center";
+      ctx.fillText(c.name, 0, -24);
+
+      ctx.restore();
+    }
+
     function drawHumanCharacter(ctx, c, isPlayer = false) {
+      if (c.role === "dog") {
+        drawDogCharacter(ctx, c);
+        return;
+      }
+
       const swing = Math.sin(c.walkFrame) * 4;
       ctx.save();
       ctx.translate(c.x, c.y);
@@ -1808,7 +1898,7 @@
       ctx.restore();
     }
 
-    function drawBuilding25D(ctx, b, wita) {
+    function drawBuilding25D(ctx, b) {
       ctx.save();
       ctx.fillStyle = "rgba(0,0,0,0.22)";
       ctx.fillRect(b.x + 8, b.y + 10, b.w, b.h);
@@ -1830,7 +1920,7 @@
 
       const doorX = b.x + b.w / 2 - 16;
       const doorY = b.y + b.h - 38;
-      ctx.fillStyle = b.id === "ballroom" && !wita.isUnlocked ? "#991b1b" : "#78350f";
+      ctx.fillStyle = "#78350f";
       ctx.fillRect(doorX, doorY, 32, 38);
 
       ctx.fillStyle = "#bae6fd";
@@ -1846,16 +1936,6 @@
       ctx.font = "bold 11px sans-serif";
       ctx.textAlign = "center";
       ctx.fillText(b.name, b.x + b.w / 2, b.y + 23);
-
-      if (b.id === "ballroom" && !wita.isUnlocked) {
-        ctx.fillStyle = "#dc2626";
-        ctx.beginPath();
-        ctx.roundRect(b.x + b.w / 2 - 75, b.y + b.h - 22, 150, 20, 6);
-        ctx.fill();
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "bold 10px monospace";
-        ctx.fillText(`🔒 BUKA 00:00 (${wita.countdownStr})`, b.x + b.w / 2, b.y + b.h - 8);
-      }
 
       ctx.restore();
     }
@@ -1915,9 +1995,8 @@
 
     function simLoop() {
       if (!simCtx || !simCanvas) return;
-      const wita = getWitaStatus();
       document.getElementById("witaClockHud").textContent =
-        `🕒 ${wita.timeStr} • Ballroom 00:00 WITA: ${wita.countdownStr}`;
+        `🕒 ${getWitaClockStr()} • Grand Ballroom Terbuka!`;
 
       let dx = 0;
       let dy = 0;
@@ -1962,8 +2041,9 @@
         simCtx.fillStyle = "#334155";
         simCtx.fillRect(0, 380, WORLD_W, 56);
         simCtx.fillRect(0, 640, WORLD_W, 56);
-        simCtx.fillRect(615, 250, 56, 700);
-        simCtx.fillRect(1085, 250, 56, 700);
+        simCtx.fillRect(0, 870, WORLD_W, 40);
+        simCtx.fillRect(615, 250, 56, 920);
+        simCtx.fillRect(1085, 250, 56, 920);
 
         simCtx.strokeStyle = "#facc15";
         simCtx.setLineDash([18, 14]);
@@ -1972,6 +2052,8 @@
         simCtx.lineTo(WORLD_W, 408);
         simCtx.moveTo(0, 668);
         simCtx.lineTo(WORLD_W, 668);
+        simCtx.moveTo(0, 890);
+        simCtx.lineTo(WORLD_W, 890);
         simCtx.stroke();
         simCtx.setLineDash([]);
 
@@ -1985,7 +2067,7 @@
           simCtx.fill();
         });
 
-        SIM_BUILDINGS.forEach((b) => drawBuilding25D(simCtx, b, wita));
+        SIM_BUILDINGS.forEach((b) => drawBuilding25D(simCtx, b));
       } else {
         const offsetX = Math.max(0, (simCanvas.width - ROOM_W) / 2);
         const offsetY = Math.max(0, (simCanvas.height - ROOM_H) / 2);
