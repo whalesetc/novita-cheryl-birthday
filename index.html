@@ -31,6 +31,9 @@
     }
   </script>
   <style>
+    html, body {
+      touch-action: manipulation;
+    }
     body {
       background-color: #08090d;
       color: #f1f5f9;
@@ -38,26 +41,14 @@
         radial-gradient(circle at 15% 15%, rgba(155, 93, 229, 0.12), transparent 35%),
         radial-gradient(circle at 85% 80%, rgba(0, 245, 212, 0.1), transparent 35%);
       overflow-x: hidden;
+    }
+    .no-callout {
       -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
       user-select: none;
       -webkit-touch-callout: none;
-      touch-action: manipulation;
-    }
-    button, a, label {
-      -webkit-user-select: none;
-      user-select: none;
-      -webkit-touch-callout: none;
-      touch-action: manipulation;
-    }
-    input {
-      -webkit-user-select: text;
-      user-select: text;
-    }
-    #cityGameModal, #simCanvas, .dpad-btn, .game-action-btn {
-      touch-action: none !important;
-      -webkit-user-select: none !important;
-      user-select: none !important;
-      -webkit-touch-callout: none !important;
+      touch-action: none;
     }
     .holo-card {
       background: linear-gradient(135deg, rgba(25, 30, 48, 0.9), rgba(14, 17, 26, 0.95));
@@ -184,7 +175,7 @@
     </div>
   </div>
 
-  <!-- MAIN CONTENT (HIDDEN UNTIL UNLOCKED) -->
+  <!-- MAIN CONTENT -->
   <div id="mainVault" class="hidden">
 
     <!-- TOP STICKY NAVBAR -->
@@ -238,29 +229,18 @@
               Happy Birthday, <span class="bg-gradient-to-r from-cyber-neon via-emerald-300 to-cyber-gold bg-clip-text text-transparent">Novita Cheryl!</span>
             </h1>
             <p class="text-sm leading-relaxed text-slate-300 md:text-base">
-              Selamat memasuki babak baru yang penuh sukacita, kesehatan, dan berkat melimpah. Klaim <strong class="text-white">Genesis Birthday Pass #0112</strong> milikmu, mint seluruh koleksi NFT asli tanpa edit, tiup lilin ulang tahun, dan kunjungi seluruh keluarga & teman di Kota Makassar!
+              Selamat memasuki babak baru yang penuh sukacita, kesehatan, dan berkat melimpah. Mint <strong class="text-white">Genesis Birthday Pass #0112</strong> milikmu, simpan koleksi NFT asli langsung ke galeri, tiup lilin ulang tahun, dan kunjungi seluruh keluarga & teman di Kota Makassar!
             </p>
 
             <div class="flex flex-wrap items-center gap-3 pt-2">
               <button
+                id="mintPassBtn"
                 onclick="mintGenesisPass()"
                 class="flex items-center gap-2 rounded-2xl bg-gradient-to-r from-cyber-neon to-emerald-400 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-wider text-slate-950 shadow-lg shadow-cyber-neon/25 transition hover:brightness-110 active:scale-95"
               >
                 <span>⚡</span>
                 <span>MINT GENESIS PASS</span>
               </button>
-
-              <label class="cursor-pointer rounded-2xl border border-slate-700 bg-slate-900/80 px-4 py-3.5 font-mono text-xs font-semibold text-slate-200 transition hover:border-cyber-neon">
-                <span>🖼️ Ganti Foto Pass</span>
-                <input type="file" accept="image/*" class="hidden" onchange="updateGenesisPassPhoto(event)" />
-              </label>
-
-              <a
-                id="downloadPassLink"
-                class="hidden rounded-2xl border border-cyber-gold/50 bg-cyber-gold/15 px-4 py-3.5 font-mono text-xs font-bold text-cyber-gold transition hover:bg-cyber-gold/25"
-              >
-                ⬇️ Unduh Kartu PNG
-              </a>
             </div>
           </div>
 
@@ -308,14 +288,14 @@
         </div>
       </section>
 
-      <!-- SECTION 2: GENESIS VAULT COLLECTION (8 NFTs) -->
+      <!-- SECTION 2: GENESIS VAULT COLLECTION (8 NFTs - DIRECT MINT & AUTO SAVE) -->
       <section class="space-y-4">
         <div class="flex flex-wrap items-end justify-between gap-2">
           <div>
             <p class="font-mono text-xs uppercase tracking-widest text-cyber-neon">CURATED DIGITAL ARTIFACTS</p>
             <h2 class="text-2xl font-bold text-white">Genesis Vault Collection (8/8)</h2>
           </div>
-          <p class="text-xs text-slate-400">Klik tombol Mint NFT untuk mengunduh foto asli secara langsung tanpa diedit.</p>
+          <p class="text-xs text-slate-400">Tekan tombol Mint NFT untuk otomatis menyimpan gambar asli ke galeri.</p>
         </div>
 
         <div id="nftGrid" class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
@@ -335,13 +315,9 @@
             </p>
           </div>
 
-          <!-- CSS CAKE WITH REALISTIC FLAME -->
           <div class="relative my-10 flex flex-col items-center">
-            <!-- Candle -->
             <div class="relative h-14 w-3.5 rounded-t-md bg-gradient-to-b from-rose-300 via-pink-400 to-rose-600 shadow">
-              <!-- Wick -->
               <div class="mx-auto -mt-2 h-2.5 w-0.5 bg-slate-900"></div>
-              <!-- Halo + Flame -->
               <div id="candleHalo" class="candle-halo"></div>
               <div id="candleFlame" class="candle-flame-outer">
                 <div class="candle-flame-core"></div>
@@ -349,11 +325,8 @@
               </div>
               <div id="candleSmoke" class="candle-smoke hidden"></div>
             </div>
-            <!-- Top Tier -->
             <div class="h-12 w-36 rounded-t-2xl border-b-4 border-pink-300 bg-gradient-to-r from-pink-500 via-rose-400 to-pink-500 shadow-lg"></div>
-            <!-- Bottom Tier -->
             <div class="h-14 w-48 rounded-t-2xl border-b-4 border-amber-200 bg-gradient-to-r from-purple-600 via-indigo-500 to-purple-600 shadow-xl"></div>
-            <!-- Plate -->
             <div class="h-3 w-56 rounded-full bg-slate-300 shadow"></div>
           </div>
 
@@ -380,19 +353,19 @@
           </div>
         </div>
 
-        <!-- CLAIM FREE VOUCHER UTILITY CARDS -->
-        <div class="flex flex-col justify-between space-y-4 rounded-3xl border border-cyber-border bg-[#0b0e16] p-6 md:col-span-7">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
+        <!-- CLAIM FREE VOUCHER -->
+        <div class="flex flex-col justify-between space-y-5 rounded-3xl border border-cyber-border bg-cyber-card p-6 md:col-span-7">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span class="font-mono text-[11px] uppercase tracking-widest text-lime-400">01 • GENESIS.BDAY UTILITY</span>
-              <h3 class="mt-0.5 text-xl font-bold text-white">CLAIM FREE VOUCHER</h3>
+              <span class="font-mono text-xs uppercase tracking-widest text-lime-400">ON-CHAIN BIRTHDAY REWARDS</span>
+              <h3 class="mt-1 text-2xl font-bold text-white">CLAIM FREE VOUCHER 🎟️</h3>
             </div>
             <span class="rounded-full border border-lime-400/30 bg-lime-400/10 px-3 py-1 font-mono text-[11px] font-bold text-lime-300">
-              0x0112...CHERYL
+              SUPPLY: 1/1 • 100% COVERED
             </span>
           </div>
 
-          <div id="voucherList" class="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+          <div id="voucherList" class="grid gap-3.5 sm:grid-cols-2">
             <!-- Populated by JS -->
           </div>
         </div>
@@ -424,7 +397,7 @@
   </div>
 
   <!-- FULLSCREEN MODAL: CHERYL & FRIENDS CITY SIMULATION GAME -->
-  <div id="cityGameModal" class="fixed inset-0 z-50 hidden flex-col bg-[#07090f]" oncontextmenu="return false;">
+  <div id="cityGameModal" class="no-callout fixed inset-0 z-50 hidden flex-col bg-[#07090f]" oncontextmenu="return false;">
     <!-- Top Game HUD -->
     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 bg-[#0d111c] px-4 py-2.5">
       <div class="flex items-center gap-3">
@@ -462,8 +435,8 @@
     </div>
 
     <!-- Main Game Viewport -->
-    <div class="relative flex flex-1 overflow-hidden">
-      <canvas id="simCanvas" class="h-full w-full block cursor-pointer"></canvas>
+    <div class="no-callout relative flex flex-1 overflow-hidden">
+      <canvas id="simCanvas" class="no-callout h-full w-full block cursor-pointer"></canvas>
 
       <!-- Directory Drawer -->
       <div id="directoryDrawer" class="hidden absolute right-3 top-3 z-20 max-h-[75vh] w-72 overflow-y-auto rounded-2xl border border-slate-700 bg-[#0d111c]/95 p-3 shadow-2xl backdrop-blur">
@@ -483,59 +456,65 @@
         <p id="dialogueText" class="mt-1.5 text-sm leading-relaxed text-white"></p>
       </div>
 
-      <!-- On-Screen D-Pad & Action Controls for Mobile/iPad (SVG Arrows + Anti-Callout/Zoom) -->
-      <div class="pointer-events-none absolute bottom-4 left-4 right-4 flex items-end justify-between">
-        <div
-          id="dpadContainer"
-          oncontextmenu="return false;"
-          class="pointer-events-auto grid grid-cols-3 gap-2 rounded-2xl border border-slate-700/70 bg-black/60 p-2.5 backdrop-blur-sm"
-        >
+      <!-- On-Screen SVG D-Pad & Action Controls -->
+      <div class="no-callout pointer-events-none absolute bottom-4 left-4 right-4 flex items-end justify-between">
+        <div class="no-callout pointer-events-auto grid grid-cols-3 gap-1.5 rounded-2xl bg-black/55 p-2 backdrop-blur-sm" oncontextmenu="return false;">
           <div></div>
           <button
             type="button"
-            data-key="ArrowUp"
-            aria-label="Atas"
-            class="dpad-btn flex h-12 w-12 items-center justify-center rounded-xl bg-slate-800/95 text-white shadow active:bg-cyber-neon active:text-black"
+            oncontextmenu="return false;"
+            onpointerdown="event.preventDefault(); setKey('ArrowUp',true)"
+            onpointerup="event.preventDefault(); setKey('ArrowUp',false)"
+            onpointerleave="setKey('ArrowUp',false)"
+            onpointercancel="setKey('ArrowUp',false)"
+            class="no-callout flex h-12 w-12 items-center justify-center rounded-xl bg-slate-800/95 text-white active:bg-cyber-neon active:text-black"
           >
-            <svg class="pointer-events-none h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5l8 12H4z"/></svg>
+            <svg class="pointer-events-none h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5l8 12H4z"/></svg>
           </button>
           <div></div>
-
           <button
             type="button"
-            data-key="ArrowLeft"
-            aria-label="Kiri"
-            class="dpad-btn flex h-12 w-12 items-center justify-center rounded-xl bg-slate-800/95 text-white shadow active:bg-cyber-neon active:text-black"
+            oncontextmenu="return false;"
+            onpointerdown="event.preventDefault(); setKey('ArrowLeft',true)"
+            onpointerup="event.preventDefault(); setKey('ArrowLeft',false)"
+            onpointerleave="setKey('ArrowLeft',false)"
+            onpointercancel="setKey('ArrowLeft',false)"
+            class="no-callout flex h-12 w-12 items-center justify-center rounded-xl bg-slate-800/95 text-white active:bg-cyber-neon active:text-black"
           >
-            <svg class="pointer-events-none h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M5 12l12-8v16z"/></svg>
+            <svg class="pointer-events-none h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M5 12l12-8v16z"/></svg>
           </button>
           <button
             type="button"
-            data-key="ArrowDown"
-            aria-label="Bawah"
-            class="dpad-btn flex h-12 w-12 items-center justify-center rounded-xl bg-slate-800/95 text-white shadow active:bg-cyber-neon active:text-black"
+            oncontextmenu="return false;"
+            onpointerdown="event.preventDefault(); setKey('ArrowDown',true)"
+            onpointerup="event.preventDefault(); setKey('ArrowDown',false)"
+            onpointerleave="setKey('ArrowDown',false)"
+            onpointercancel="setKey('ArrowDown',false)"
+            class="no-callout flex h-12 w-12 items-center justify-center rounded-xl bg-slate-800/95 text-white active:bg-cyber-neon active:text-black"
           >
-            <svg class="pointer-events-none h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 19L4 7h16z"/></svg>
+            <svg class="pointer-events-none h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 19L4 7h16z"/></svg>
           </button>
           <button
             type="button"
-            data-key="ArrowRight"
-            aria-label="Kanan"
-            class="dpad-btn flex h-12 w-12 items-center justify-center rounded-xl bg-slate-800/95 text-white shadow active:bg-cyber-neon active:text-black"
+            oncontextmenu="return false;"
+            onpointerdown="event.preventDefault(); setKey('ArrowRight',true)"
+            onpointerup="event.preventDefault(); setKey('ArrowRight',false)"
+            onpointerleave="setKey('ArrowRight',false)"
+            onpointercancel="setKey('ArrowRight',false)"
+            class="no-callout flex h-12 w-12 items-center justify-center rounded-xl bg-slate-800/95 text-white active:bg-cyber-neon active:text-black"
           >
-            <svg class="pointer-events-none h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M19 12L7 4v16z"/></svg>
+            <svg class="pointer-events-none h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M19 12L7 4v16z"/></svg>
           </button>
         </div>
 
-        <div class="pointer-events-auto flex flex-col gap-2">
+        <div class="no-callout pointer-events-auto flex flex-col gap-2">
           <button
             type="button"
-            id="interactTouchBtn"
             oncontextmenu="return false;"
-            class="game-action-btn flex items-center gap-2 rounded-2xl bg-gradient-to-r from-cyber-neon to-emerald-400 px-5 py-3.5 font-mono text-xs font-bold text-slate-950 shadow-lg active:scale-95"
+            onclick="triggerInteract()"
+            class="no-callout rounded-2xl bg-gradient-to-r from-cyber-neon to-emerald-400 px-5 py-3.5 font-mono text-xs font-bold text-slate-950 shadow-lg active:scale-95"
           >
-            <svg class="pointer-events-none h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
-            <span class="pointer-events-none">SAPA / MASUK</span>
+            💬 SAPA / MASUK
           </button>
         </div>
       </div>
@@ -547,7 +526,7 @@
 
   <script>
     // =========================================================
-    // 1. FALLBACK SVG & NFT DATA (MATCHING USER'S COLLECTION)
+    // 1. FALLBACK SVG & NFT DATA
     // =========================================================
     const DEFAULT_NERO_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
@@ -585,75 +564,116 @@
     }
 
     const NFT_COLLECTION = [
-      { id: 1, name: "Furball #2342", collection: "Furballs.com Official", rarity: "RARE", img: "IMG_3240.jpeg", bg: "#0f766e", accent: "#14b8a6" },
-      { id: 2, name: "Furball #2349", collection: "Furballs.com Official", rarity: "EPIC", img: "IMG_3241.jpeg", bg: "#be123c", accent: "#fb7185" },
-      { id: 3, name: "Crypto Champions #4614", collection: "Crypto Champions", rarity: "LEGENDARY", img: "IMG_3242.jpeg", bg: "#92400e", accent: "#f59e0b" },
-      { id: 4, name: "HAPE #4262", collection: "HAPE", rarity: "MYTHIC", img: "IMG_3243.jpeg", bg: "#4338ca", accent: "#818cf8" },
-      { id: 5, name: "Tsuki #1785", collection: "Tsuki", rarity: "SPIRIT", img: "IMG_3245.jpeg", bg: "#065f46", accent: "#34d399" },
-      { id: 6, name: "Tsuki #1786", collection: "Tsuki", rarity: "SPIRIT", img: "IMG_3244.jpeg", bg: "#581c87", accent: "#c084fc" },
-      { id: 7, name: "DAPE: Genesis #139", collection: "DAPE: Genesis", rarity: "GENESIS", img: "IMG_3246.jpeg", bg: "#b45309", accent: "#fbbf24" },
-      { id: 8, name: "Cool Cat #2137", collection: "Cool Cats", rarity: "OG BLUE", img: "IMG_3247.jpeg", bg: "#1d4ed8", accent: "#60a5fa" }
+      { id: 1, name: "Furball #2342", collection: "Furballs.com Official", rarity: "RARE", img: "IMG_3240.jpeg", tx: "0x91a4...2342", bg: "#0f766e", accent: "#14b8a6" },
+      { id: 2, name: "Furball #2349", collection: "Furballs.com Official", rarity: "EPIC", img: "IMG_3241.jpeg", tx: "0x72c8...2349", bg: "#be123c", accent: "#fb7185" },
+      { id: 3, name: "Crypto Champions #4614", collection: "Crypto Champions", rarity: "LEGENDARY", img: "IMG_3242.jpeg", tx: "0x46b1...4614", bg: "#92400e", accent: "#f59e0b" },
+      { id: 4, name: "HAPE #4262", collection: "HAPE", rarity: "MYTHIC", img: "IMG_3243.jpeg", tx: "0x88f4...4262", bg: "#4338ca", accent: "#818cf8" },
+      { id: 5, name: "Tsuki #1785", collection: "Tsuki", rarity: "SPIRIT", img: "IMG_3245.jpeg", tx: "0x31d9...1785", bg: "#065f46", accent: "#34d399" },
+      { id: 6, name: "Tsuki #1786", collection: "Tsuki", rarity: "SPIRIT", img: "IMG_3244.jpeg", tx: "0x54e2...1786", bg: "#581c87", accent: "#c084fc" },
+      { id: 7, name: "DAPE: Genesis #139", collection: "DAPE: Genesis", rarity: "GENESIS", img: "IMG_3246.jpeg", tx: "0x19a7...0139", bg: "#b45309", accent: "#fbbf24" },
+      { id: 8, name: "Cool Cat #2137", collection: "Cool Cats", rarity: "OG BLUE", img: "IMG_3247.jpeg", tx: "0x63f0...2137", bg: "#1d4ed8", accent: "#60a5fa" }
     ];
 
     const VOUCHERS = [
       {
-        id: "v_siomay",
-        utilityCode: "UTILITY #01",
+        id: "v1",
+        tag: "UTILITY #01",
         supply: "SUPPLY: 1/1",
         icon: "🥟",
         title: "Free Siomay Ingus",
-        desc: "Bebas jajan Siomay Ingus favoritmu sepuasnya. 100% ditanggung penuh untuk ulang tahun Novita Cheryl!",
+        desc: "Bebas jajan Siomay Ingus favoritmu sepuasnya! 100% ditanggung penuh oleh pengirim NFT ini.",
         tx: "0x88f4...c91a"
       },
       {
-        id: "v_teazi",
-        utilityCode: "UTILITY #02",
+        id: "v2",
+        tag: "UTILITY #02",
         supply: "SUPPLY: 1/1",
         icon: "🧋",
         title: "Free Teazi",
-        desc: "Voucher minuman segar Teazi pilihanmu kapan saja. Tinggal pesan atau mampir bareng!",
-        tx: "0x31a9...e74b"
+        desc: "Traktiran minuman segar Teazi varian apa saja pilihan Novita Cheryl kapan pun kamu mau.",
+        tx: "0x34b2...7e19"
       },
       {
-        id: "v_gepuk",
-        utilityCode: "UTILITY #03",
+        id: "v3",
+        tag: "UTILITY #03",
         supply: "SUPPLY: 1/1",
         icon: "🍖",
         title: "Free Gepuk",
-        desc: "Nikmati seporsi Gepuk gurih dan nikmat gratis khusus perayaan hari spesialmu.",
-        tx: "0x54d2...b18f"
+        desc: "Voucher makan gepuk spesial empuk & gurih siap diantar atau makan langsung di tempat!",
+        tx: "0x59d1...4a82"
       },
       {
-        id: "v_bakso",
-        utilityCode: "UTILITY #04",
+        id: "v4",
+        tag: "UTILITY #04",
         supply: "SUPPLY: 1/1",
         icon: "🍜",
         title: "Free Bakso Marthen",
-        desc: "Traktiran semangkuk hangat Bakso Marthen favorit di Makassar tanpa batas minimal.",
-        tx: "0x92c7...4d0e"
+        desc: "Paket lengkap semangkuk Bakso Marthen hangat spesial di hari ulang tahunmu.",
+        tx: "0x71e8...90f3"
       },
       {
-        id: "v_hangout",
-        utilityCode: "UTILITY #05",
+        id: "v5",
+        tag: "UTILITY #05",
         supply: "SUPPLY: 1/1",
         icon: "🚗",
         title: "No-Questions-Asked Hangout",
         desc: "Tiket VIP buat nongkrong dadakan, curhat sesi malam, atau jalan-jalan santai tanpa banyak alasan. Tinggal kabari!",
-        tx: "0x76e1...9a5c"
+        tx: "0x92c4...11b7"
       },
       {
-        id: "v_vibes",
-        utilityCode: "UTILITY #06",
+        id: "v6",
+        tag: "UTILITY #06",
         supply: "SUPPLY: ∞",
         icon: "✨",
         title: "Good Vibes & Best Wishes",
         desc: "Doa dan dukungan penuh untuk semua project, rencana besar, dan langkah baru yang akan kamu jalani di tahun yang baru ini.",
-        tx: "0x0112...f0r3"
+        tx: "0x0112...love"
       }
     ];
 
     // =========================================================
-    // 2. VAULT UNLOCK & PERSISTENCE (PIN: 0112)
+    // 2. AUTO-SAVE ORIGINAL IMAGE HELPER (MOBILE & DESKTOP)
+    // =========================================================
+    async function saveOriginalImageToGallery(imgElement, filename, displayLabel) {
+      try {
+        const response = await fetch(imgElement.src);
+        const blob = await response.blob();
+        const file = new File([blob], filename, { type: blob.type || "image/jpeg" });
+
+        // On iPad/iPhone Safari, Web Share API allows 1-tap "Save Image" directly into Apple Photos Gallery
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              files: [file],
+              title: displayLabel
+            });
+            return;
+          } catch (shareErr) {
+            if (shareErr && shareErr.name === "AbortError") return;
+          }
+        }
+
+        // Fallback: Direct clean file download (unmodified original image)
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = blobUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 3000);
+      } catch (err) {
+        const a = document.createElement("a");
+        a.href = imgElement.src;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+    }
+
+    // =========================================================
+    // 3. VAULT UNLOCK & PERSISTENCE (PIN: 0112)
     // =========================================================
     function handleUnlock() {
       const val = document.getElementById("pinInput").value.trim();
@@ -675,256 +695,154 @@
         document.getElementById("lockScreen").classList.add("hidden");
         document.getElementById("mainVault").classList.remove("hidden");
       }
-    }
-
-    function getMintedNftsMap() {
-      try {
-        return JSON.parse(localStorage.getItem("cheryl_minted_nfts_map") || "{}");
-      } catch (e) {
-        return {};
+      if (localStorage.getItem("cheryl_genesis_pass_minted") === "true") {
+        document.getElementById("mintStatusBadge").textContent = "MINTED ✓";
+        const btn = document.getElementById("mintPassBtn");
+        if (btn) btn.innerHTML = `<span>✓</span><span>MINTED • SAVE AGAIN</span>`;
       }
     }
 
-    function renderNftGrid() {
-      const grid = document.getElementById("nftGrid");
-      const mintedMap = getMintedNftsMap();
+    // =========================================================
+    // 4. GENESIS PASS & 8 NFTs DIRECT MINTING (AUTO SAVE)
+    // =========================================================
+    async function mintGenesisPass() {
+      const imgEl = document.getElementById("genesisPassImg");
+      localStorage.setItem("cheryl_genesis_pass_minted", "true");
+      document.getElementById("mintStatusBadge").textContent = "MINTED ✓";
+      document.getElementById("mintPassBtn").innerHTML = `<span>✓</span><span>MINTED • SAVE AGAIN</span>`;
+      triggerCyberConfetti();
+      showToast("⚡ Genesis Pass #0112 (ladyligeon) di-Mint & disimpan ke galeri!");
+      await saveOriginalImageToGallery(imgEl, "Genesis-Pass-0112-ladyligeon.jpeg", "Genesis Pass #0112 - ladyligeon");
+    }
 
+    function renderNftGrid() {
+      const mintedNfts = JSON.parse(localStorage.getItem("cheryl_minted_nfts") || "{}");
+      const grid = document.getElementById("nftGrid");
       grid.innerHTML = NFT_COLLECTION.map((item, idx) => {
         const fallback = makeNftFallbackSvg(item.name, item.bg, item.accent);
-        const mintedInfo = mintedMap[item.id];
+        const isMinted = !!mintedNfts[item.id];
         return `
-          <div class="holo-card rounded-2xl p-3 flex flex-col justify-between gap-2.5">
+          <div class="holo-card rounded-2xl p-3 flex flex-col justify-between">
             <div>
-              <div class="group relative aspect-square w-full overflow-hidden rounded-xl bg-slate-900">
+              <div class="relative aspect-square w-full overflow-hidden rounded-xl bg-slate-900">
                 <img
                   id="nftImg_${idx}"
                   src="${item.img}"
                   onerror="this.onerror=null; this.src='${fallback}';"
                   alt="${item.name}"
-                  class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                  class="h-full w-full object-cover"
                 />
                 <span class="absolute left-2 top-2 rounded-md bg-black/75 px-2 py-0.5 font-mono text-[9px] font-bold text-cyber-neon">
                   ${item.rarity}
                 </span>
-                <label class="absolute bottom-2 right-2 cursor-pointer rounded-lg bg-black/80 px-2 py-1 font-mono text-[9px] font-semibold text-slate-200 opacity-85 transition hover:bg-cyber-neon hover:text-black">
-                  📷 Ganti Foto
-                  <input type="file" accept="image/*" class="hidden" onchange="replaceNftPhoto(event, ${idx})" />
-                </label>
               </div>
               <p class="mt-2.5 font-mono text-[10px] text-slate-400 truncate">${item.collection}</p>
               <h4 class="text-sm font-bold text-white truncate">${item.name}</h4>
             </div>
 
-            <div class="space-y-1.5 border-t border-slate-800/80 pt-2">
-              <div class="flex items-center justify-between font-mono text-[10px]">
-                <span class="text-slate-400">ERC-721</span>
-                <span id="nftBadge_${idx}" class="${mintedInfo ? "text-lime-400 font-bold" : "text-emerald-400"}">
-                  ${mintedInfo ? "✓ MINTED" : "● READY TO MINT"}
-                </span>
-              </div>
-
+            <div class="mt-3 space-y-2 border-t border-slate-800/80 pt-2.5">
               <button
                 onclick="mintSingleNft(${idx})"
                 class="w-full rounded-xl py-2 font-mono text-[11px] font-bold uppercase tracking-wider transition active:scale-95 ${
-                  mintedInfo
-                    ? "border border-lime-400/50 bg-lime-400/15 text-lime-300 hover:bg-lime-400/25"
+                  isMinted
+                    ? "bg-lime-400 text-slate-950 shadow shadow-lime-400/20"
                     : "bg-gradient-to-r from-cyber-neon to-emerald-400 text-slate-950 hover:brightness-110"
                 }"
               >
-                ${mintedInfo ? "⚡ MINT / UNDUH LAGI" : "⚡ MINT NFT"}
+                ${isMinted ? "✓ MINTED (SAVE)" : "⚡ MINT NFT"}
               </button>
-
-              <p id="nftTx_${idx}" class="truncate font-mono text-[9px] text-slate-400 ${mintedInfo ? "" : "hidden"}">
-                ${mintedInfo ? `TX: ${mintedInfo.tx}` : ""}
-              </p>
+              <div class="flex items-center justify-between font-mono text-[9px] text-slate-400">
+                <span>${item.tx}</span>
+                <span class="${isMinted ? "text-lime-400" : "text-emerald-400"}">
+                  ${isMinted ? "SAVED ✓" : "READY"}
+                </span>
+              </div>
             </div>
           </div>
         `;
       }).join("");
     }
 
-    function mintSingleNft(idx) {
+    async function mintSingleNft(idx) {
       const item = NFT_COLLECTION[idx];
       const imgEl = document.getElementById(`nftImg_${idx}`);
-      const mintedMap = getMintedNftsMap();
-      const txHash = mintedMap[item.id]?.tx || (
-        "0x" +
-        Array.from({ length: 4 }, () => Math.floor(Math.random() * 16).toString(16)).join("") +
-        "..." +
-        Array.from({ length: 4 }, () => Math.floor(Math.random() * 16).toString(16)).join("")
-      );
-
-      mintedMap[item.id] = { tx: txHash, mintedAt: Date.now() };
-      localStorage.setItem("cheryl_minted_nfts_map", JSON.stringify(mintedMap));
-
-      // Export / download the raw original image directly without editing or altering the photo
-      const safeFileName = item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".jpeg";
-      const srcUrl = imgEl ? imgEl.currentSrc || imgEl.src : item.img;
-      const dlLink = document.createElement("a");
-      dlLink.href = srcUrl;
-      dlLink.download = safeFileName;
-      document.body.appendChild(dlLink);
-      dlLink.click();
-      dlLink.remove();
-
-      const badgeEl = document.getElementById(`nftBadge_${idx}`);
-      const txEl = document.getElementById(`nftTx_${idx}`);
-      if (badgeEl) {
-        badgeEl.className = "text-lime-400 font-bold";
-        badgeEl.textContent = "✓ MINTED";
-      }
-      if (txEl) {
-        txEl.classList.remove("hidden");
-        txEl.textContent = `TX: ${txHash}`;
-      }
-
+      const mintedNfts = JSON.parse(localStorage.getItem("cheryl_minted_nfts") || "{}");
+      mintedNfts[item.id] = true;
+      localStorage.setItem("cheryl_minted_nfts", JSON.stringify(mintedNfts));
+      renderNftGrid();
       triggerCyberConfetti();
-      showToast(`⚡ ${item.name} berhasil di-Mint (foto asli tanpa edit)! TX: ${txHash}`);
-    }
+      showToast(`⚡ ${item.name} di-Mint & otomatis disimpan ke galeri!`);
 
-    function replaceNftPhoto(e, idx) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        document.getElementById(`nftImg_${idx}`).src = ev.target.result;
-        showToast(`🖼️ Foto ${NFT_COLLECTION[idx].name} diperbarui!`);
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function updateGenesisPassPhoto(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        document.getElementById("genesisPassImg").src = ev.target.result;
-        showToast("🖼️ Foto Genesis Pass ladyligeon diperbarui!");
-      };
-      reader.readAsDataURL(file);
+      const safeName = item.name.replace(/[^a-zA-Z0-9_-]/g, "_") + ".jpeg";
+      await saveOriginalImageToGallery(imgEl, safeName, item.name);
     }
 
     // =========================================================
-    // 3. MINT GENESIS PASS PNG GENERATOR
-    // =========================================================
-    function mintGenesisPass() {
-      const imgEl = document.getElementById("genesisPassImg");
-      const canvas = document.createElement("canvas");
-      canvas.width = 720;
-      canvas.height = 960;
-      const ctx = canvas.getContext("2d");
-
-      const grad = ctx.createLinearGradient(0, 0, 720, 960);
-      grad.addColorStop(0, "#0b101d");
-      grad.addColorStop(1, "#1b1035");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 720, 960);
-
-      ctx.strokeStyle = "#00f5d4";
-      ctx.lineWidth = 8;
-      ctx.strokeRect(24, 24, 672, 912);
-
-      ctx.fillStyle = "#00f5d4";
-      ctx.font = "bold 22px monospace";
-      ctx.fillText("GENESIS BIRTHDAY PASS • ERC-721", 60, 78);
-
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(60, 105, 600, 600);
-      try {
-        ctx.drawImage(imgEl, 60, 105, 600, 600);
-      } catch (err) {}
-
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 42px sans-serif";
-      ctx.fillText("ladyligeon", 60, 770);
-
-      ctx.fillStyle = "#fee440";
-      ctx.font = "bold 34px monospace";
-      ctx.fillText("TOKEN #0112", 460, 770);
-
-      ctx.fillStyle = "#94a3b8";
-      ctx.font = "22px monospace";
-      ctx.fillText("HOLDER: NOVITA CHERYL • MAKASSAR", 60, 825);
-      ctx.fillText("ISSUED: 01 DECEMBER 2026", 60, 865);
-
-      document.getElementById("mintStatusBadge").textContent = "MINTED ✓";
-      triggerCyberConfetti();
-      showToast("⚡ Genesis Pass #0112 (ladyligeon) berhasil di-Mint!");
-
-      try {
-        const dataUrl = canvas.toDataURL("image/png");
-        const link = document.getElementById("downloadPassLink");
-        link.href = dataUrl;
-        link.download = "Genesis-Pass-0112-ladyligeon.png";
-        link.classList.remove("hidden");
-      } catch (e) {}
-    }
-
-    // =========================================================
-    // 4. VOUCHERS & CANDLE BLOW MECHANICS
+    // 5. CLAIM FREE VOUCHERS
     // =========================================================
     function renderVouchers() {
       const redeemed = JSON.parse(localStorage.getItem("cheryl_redeemed_vouchers") || "{}");
       const list = document.getElementById("voucherList");
-      list.innerHTML = VOUCHERS.map((v) => {
+      list.innerHTML = VOUCHERS.map(v => {
         const isUsed = !!redeemed[v.id];
         return `
           <div
             class="flex flex-col justify-between rounded-2xl border p-4 transition ${
               isUsed
-                ? "border-lime-400/70 bg-[#131a12] shadow-[0_0_24px_rgba(163,230,53,0.14)]"
-                : "border-slate-800 bg-[#101420] hover:border-slate-700"
+                ? "border-lime-400/70 bg-[#121914] shadow-[0_0_24px_rgba(163,230,53,0.12)]"
+                : "border-slate-800 bg-[#0d1018] hover:border-slate-700"
             }"
           >
             <div>
-              <div class="flex items-center justify-between gap-1 font-mono text-[10px]">
-                <span class="rounded bg-slate-800/90 px-2 py-0.5 font-bold text-cyber-neon">${v.utilityCode}</span>
+              <div class="flex items-center justify-between font-mono text-[10px]">
+                <span class="rounded bg-amber-500/15 px-2 py-0.5 font-bold text-amber-300">${v.tag}</span>
                 <span class="text-slate-400">${v.supply}</span>
               </div>
-
-              <div class="mt-3 flex h-9 w-9 items-center justify-center rounded-xl border border-slate-700/80 bg-slate-900 text-lg">
+              <div class="mt-3 flex h-10 w-10 items-center justify-center rounded-xl border border-slate-700/80 bg-slate-900 text-lg">
                 ${v.icon}
               </div>
-
-              <h4 class="mt-3 text-sm font-bold leading-snug text-white">${v.title}</h4>
-              <p class="mt-1.5 text-xs leading-relaxed text-slate-400">${v.desc}</p>
+              <h4 class="mt-3 text-base font-bold text-white">${v.title}</h4>
+              <p class="mt-1 text-xs leading-relaxed text-slate-400">${v.desc}</p>
             </div>
 
-            <div class="mt-4 pt-2">
+            <div class="mt-4">
               <button
-                onclick="redeemVoucher('${v.id}')"
+                onclick="redeemVoucher('${v.id}', '${v.title}')"
                 class="w-full rounded-xl py-2.5 font-mono text-[11px] font-bold uppercase tracking-wider transition active:scale-95 ${
                   isUsed
                     ? "bg-lime-400 text-slate-950 shadow-md shadow-lime-400/25"
-                    : "border border-slate-700 bg-slate-900/90 text-slate-200 hover:border-lime-400 hover:text-lime-300"
+                    : "border border-slate-700 bg-slate-800/90 text-slate-200 hover:border-lime-400 hover:text-white"
                 }"
               >
-                ${isUsed ? "MINTED ✓ (CLAIMED)" : "✦ MINT VOUCHER"}
+                ${isUsed ? "✓ MINTED ✓ (CLAIMED)" : "✦ MINT VOUCHER"}
               </button>
-              <p class="mt-1.5 text-center font-mono text-[10px] ${isUsed ? "text-lime-300/90" : "text-slate-500"}">
-                TX HASH: ${v.tx}
-              </p>
+              ${
+                isUsed
+                  ? `<p class="mt-2 text-center font-mono text-[10px] text-lime-400/90">TX HASH: ${v.tx}</p>`
+                  : ""
+              }
             </div>
           </div>
         `;
       }).join("");
     }
 
-    function redeemVoucher(id) {
-      const voucher = VOUCHERS.find((item) => item.id === id);
-      if (!voucher) return;
+    function redeemVoucher(id, title) {
       const redeemed = JSON.parse(localStorage.getItem("cheryl_redeemed_vouchers") || "{}");
       if (redeemed[id]) {
-        showToast(`✓ ${voucher.title} sudah di-Claim (TX: ${voucher.tx})`);
+        showToast(`🎟️ Voucher "${title}" sudah diklaim!`);
         return;
       }
       redeemed[id] = true;
       localStorage.setItem("cheryl_redeemed_vouchers", JSON.stringify(redeemed));
       renderVouchers();
       triggerCyberConfetti();
-      showToast(`🎉 Berhasil Claim: ${voucher.title} (TX: ${voucher.tx})`);
+      showToast(`🎉 Berhasil klaim voucher: ${title}!`);
     }
 
+    // =========================================================
+    // 6. CANDLE BLOW MECHANICS
+    // =========================================================
     let micStream = null;
     let candleLit = true;
 
@@ -986,7 +904,7 @@
     }
 
     // =========================================================
-    // 5. CLEAN SYNTHWAVE BIRTHDAY AUDIO ENGINE
+    // 7. CLEAN SYNTHWAVE BIRTHDAY AUDIO ENGINE
     // =========================================================
     let synthPlaying = false;
     let synthCtx = null;
@@ -1069,7 +987,7 @@
     }
 
     // =========================================================
-    // 6. CHERYL & FRIENDS: KOTA MAKASSAR (HARVEST EDITION)
+    // 8. CHERYL & FRIENDS: KOTA MAKASSAR (HARVEST EDITION)
     // =========================================================
     const GRAND_BALLROOM_NPCS = [
       { name: "Cong", role: "husband", hair: "#1e293b", shirt: "#0ea5e9", msg: "Selamat ulang tahun sayangku Novita Cheryl! Semua orang berkumpul di sini merayakan hari spesialmu!" },
@@ -1144,11 +1062,10 @@
         roof: "#d97706", wall: "#fffbeb",
         outdoorNpcs: [],
         indoorNpcs: [
-          { name: "Staff Toko Soffrona", role: "woman", hair: "#1e293b", shirt: "#d97706", msg: "Selamat datang di Toko Soffrona, Kak Cheryl! Silakan lihat-lihat koleksi kami, ada yang bisa dibantu?" },
-          { name: "Kasir Toko Soffrona", role: "woman", hair: "#3f2e3e", shirt: "#b45309", msg: "Selamat datang di Toko Soffrona, Kak Cheryl! Silakan lihat-lihat koleksi kami." },
-          { name: "Pembeli (Lia)", role: "woman", hair: "#4a2c2a", shirt: "#38bdf8", msg: "Lagi lihat-lihat koleksi terbaru di Toko Soffrona, modelnya bagus-bagus!" },
-          { name: "Pengunjung (Rian)", role: "man", hair: "#111827", shirt: "#10b981", msg: "Wah barang di Toko Soffrona lengkap banget, bingung pilih yang mana." },
-          { name: "Pembeli (Tari)", role: "woman", hair: "#27272a", shirt: "#f472b6", msg: "Cuma lagi jalan-jalan santai sambil cuci mata di toko ini." }
+          { name: "Staff Toko Soffrona", role: "woman", hair: "#1e293b", shirt: "#d97706", msg: "Selamat datang di Toko Soffrona, Kak Cheryl! Silakan lihat-lihat koleksi kami hari ini." },
+          { name: "Kasir Toko Soffrona", role: "woman", hair: "#3f2e3e", shirt: "#f59e0b", msg: "Halo Kak Cheryl! Kalau ada produk yang cocok, langsung kabari saya di meja kasir ya." },
+          { name: "Pengunjung Toko", role: "woman", hair: "#4a2c2a", shirt: "#38bdf8", msg: "Permisi, lagi lihat-lihat model terbaru di rak sebelah sini." },
+          { name: "Pembeli", role: "man", hair: "#111827", shirt: "#10b981", msg: "Lagi pilih-pilih barang belanjaan dulu nih, koleksinya bagus-bagus." }
         ]
       },
       {
@@ -1310,16 +1227,16 @@
         x: 1150, y: 720, w: 210, h: 135,
         roof: "#0369a1", wall: "#e0f2fe",
         outdoorNpcs: [
-          { name: "Rina", role: "woman", hair: "#1f2937", shirt: "#38bdf8", msg: "Ramai sekali pengunjung di Mall Trans Makassar hari ini!" },
-          { name: "Andi", role: "man", hair: "#111827", shirt: "#f59e0b", msg: "Selamat jalan-jalan di Trans Studio Mall Makassar!" }
+          { name: "Pengunjung TSM", role: "woman", hair: "#1f2937", shirt: "#38bdf8", msg: "Ramai sekali suasana di luar Trans Studio Mall hari ini." },
+          { name: "Pejalan Kaki", role: "man", hair: "#111827", shirt: "#f59e0b", msg: "Baru selesai belanja di TSM Makassar nih." }
         ],
         indoorNpcs: [
-          { name: "Siska", role: "woman", hair: "#3f2e3e", shirt: "#ec4899", msg: "Lagi antre minuman boba di atrium TSM nih!" },
-          { name: "Budi", role: "man", hair: "#1e293b", shirt: "#10b981", msg: "Wah suasana Mall Trans meriah sekali!" },
-          { name: "Dina", role: "woman", hair: "#4a2c2a", shirt: "#a855f7", msg: "Banyak promo ulang tahun di gerai fashion TSM!" },
-          { name: "Fajar", role: "man", hair: "#111827", shirt: "#ef4444", msg: "Habis main di area arcade TSM seru banget!" },
-          { name: "Ibu Maya", role: "mom", hair: "#334155", shirt: "#14b8a6", msg: "Selamat berbelanja di Trans Studio Mall Makassar!" },
-          { name: "Rafi", role: "kid", hair: "#1f2937", shirt: "#facc15", msg: "Asyik jalan-jalan ke mall!" }
+          { name: "Staff Concierge TSM", role: "woman", hair: "#1e293b", shirt: "#0284c7", msg: "Selamat datang di Trans Studio Mall Makassar, Kak Cheryl! Selamat berbelanja." },
+          { name: "Pengunjung Mall", role: "man", hair: "#1e293b", shirt: "#10b981", msg: "Lagi jalan-jalan santai lihat pameran di atrium TSM." },
+          { name: "Pembeli", role: "woman", hair: "#4a2c2a", shirt: "#a855f7", msg: "Lagi antre minuman dulu sebelum lanjut keliling mall." },
+          { name: "Pengunjung Arcade", role: "man", hair: "#111827", shirt: "#ef4444", msg: "Habis main game di lantai atas seru juga." },
+          { name: "Ibu Pengunjung", role: "mom", hair: "#334155", shirt: "#14b8a6", msg: "Lagi menemani anak jalan-jalan sore di mall." },
+          { name: "Anak Kecil", role: "kid", hair: "#1f2937", shirt: "#facc15", msg: "Asyik jalan-jalan di mall!" }
         ]
       },
       {
@@ -1329,16 +1246,16 @@
         x: 1410, y: 720, w: 210, h: 135,
         roof: "#047857", wall: "#d1fae5",
         outdoorNpcs: [
-          { name: "Nadia", role: "woman", hair: "#3f2e3e", shirt: "#34d399", msg: "Mall MaRI selalu jadi tempat nongkrong favorit warga Makassar!" },
-          { name: "Reza", role: "man", hair: "#111827", shirt: "#6366f1", msg: "Halo! Selamat datang di Mall Ratu Indah!" }
+          { name: "Pengunjung MaRI", role: "woman", hair: "#3f2e3e", shirt: "#34d399", msg: "Sore-sore enak banget nongkrong di area luar Mall MaRI." },
+          { name: "Pejalan Kaki", role: "man", hair: "#111827", shirt: "#6366f1", msg: "Mau masuk cari kopi di dalam MaRI dulu." }
         ],
         indoorNpcs: [
-          { name: "Putri", role: "woman", hair: "#4a2c2a", shirt: "#f472b6", msg: "Lagi ngopi santai di atrium Mall MaRI!" },
-          { name: "Hendra", role: "man", hair: "#1e293b", shirt: "#0ea5e9", msg: "Suasana Mall MaRI sore ini ramai dan nyaman." },
-          { name: "Clara", role: "woman", hair: "#27272a", shirt: "#f59e0b", msg: "Banyak pengunjung mampir ke kafe dan butik MaRI!" },
-          { name: "Dimas", role: "man", hair: "#111827", shirt: "#22c55e", msg: "Selamat berbelanja di MaRI Makassar!" },
-          { name: "Tante Melly", role: "mom", hair: "#334155", shirt: "#e11d48", msg: "Selamat ulang tahun ya kalau lagi merayakan hari spesial!" },
-          { name: "Kenzo", role: "kid", hair: "#1f2937", shirt: "#38bdf8", msg: "Es krim di MaRI enak!" }
+          { name: "Staff Layanan MaRI", role: "woman", hair: "#1e293b", shirt: "#059669", msg: "Selamat datang di Mall Ratu Indah Makassar, Kak Cheryl! Ada yang bisa kami bantu?" },
+          { name: "Pengunjung Kafe", role: "man", hair: "#1e293b", shirt: "#0ea5e9", msg: "Lagi santai ngopi di atrium MaRI." },
+          { name: "Pembeli Butik", role: "woman", hair: "#27272a", shirt: "#f59e0b", msg: "Lagi lihat-lihat baju baru di tenant sebelah." },
+          { name: "Pengunjung", role: "man", hair: "#111827", shirt: "#22c55e", msg: "Suasana MaRI selalu nyaman buat jalan-jalan." },
+          { name: "Pengunjung", role: "mom", hair: "#334155", shirt: "#e11d48", msg: "Lagi belanja kebutuhan bulanan di supermarket bawah." },
+          { name: "Anak Kecil", role: "kid", hair: "#1f2937", shirt: "#38bdf8", msg: "Es krim di sini enak sekali!" }
         ]
       }
     ];
@@ -1432,59 +1349,9 @@
       keysDown[k] = state;
     }
 
-    function clearAllKeys() {
-      keysDown = {};
-    }
+    window.addEventListener("pointerup", () => { keysDown = {}; });
+    window.addEventListener("pointercancel", () => { keysDown = {}; });
 
-    // Bind robust pointer & touch listeners on D-Pad and action buttons to prevent Safari callout & zoom
-    function setupTouchControls() {
-      const dpadButtons = document.querySelectorAll(".dpad-btn");
-      dpadButtons.forEach((btn) => {
-        const keyName = btn.getAttribute("data-key");
-
-        const press = (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          setKey(keyName, true);
-        };
-        const release = (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          setKey(keyName, false);
-        };
-
-        btn.addEventListener("pointerdown", press, { passive: false });
-        btn.addEventListener("pointerup", release, { passive: false });
-        btn.addEventListener("pointercancel", release, { passive: false });
-        btn.addEventListener("pointerleave", release, { passive: false });
-
-        btn.addEventListener("touchstart", press, { passive: false });
-        btn.addEventListener("touchend", release, { passive: false });
-        btn.addEventListener("touchcancel", release, { passive: false });
-        btn.addEventListener("contextmenu", (e) => e.preventDefault());
-      });
-
-      const interactBtn = document.getElementById("interactTouchBtn");
-      if (interactBtn) {
-        const handleTap = (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          triggerInteract();
-        };
-        interactBtn.addEventListener("pointerdown", handleTap, { passive: false });
-        interactBtn.addEventListener("touchend", (e) => e.preventDefault(), { passive: false });
-        interactBtn.addEventListener("contextmenu", (e) => e.preventDefault());
-      }
-
-      const modal = document.getElementById("cityGameModal");
-      if (modal) {
-        modal.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
-        modal.addEventListener("gesturechange", (e) => e.preventDefault(), { passive: false });
-        modal.addEventListener("gestureend", (e) => e.preventDefault(), { passive: false });
-      }
-    }
-
-    window.addEventListener("blur", clearAllKeys);
     window.addEventListener("keydown", (e) => {
       keysDown[e.key] = true;
       if (e.key === " " && !document.getElementById("cityGameModal").classList.contains("hidden")) {
@@ -1556,7 +1423,12 @@
         };
       });
 
-      openDialogue(b.name, `Kamu memasuki ${b.name}. Dekati warga dan tekan SAPA / MASUK untuk mengobrol!`);
+      const greeter = list[0];
+      if (greeter) {
+        openDialogue(greeter.name, greeter.msg);
+      } else {
+        openDialogue(b.name, `Kamu memasuki ${b.name}.`);
+      }
     }
 
     function exitBuilding() {
@@ -1619,7 +1491,7 @@
           class="w-full rounded-xl border border-slate-800 bg-slate-900/90 px-3 py-2 text-left transition hover:border-cyber-neon"
         >
           <div class="font-bold text-white">${b.name}</div>
-          <div class="text-[10px] text-slate-400">${(b.indoorNpcs || []).length} warga di dalam</div>
+          <div class="text-[10px] text-slate-400">${(b.indoorNpcs || []).length} orang di dalam</div>
         </button>
       `).join("");
     }
@@ -1637,6 +1509,9 @@
       showToast(`📍 Menuju depan ${b.name}`);
     }
 
+    // =========================================================
+    // 9. HARVEST-STYLE 2.5D RENDERING & ANIMATION LOOP
+    // =========================================================
     function drawHumanCharacter(ctx, c, isPlayer = false) {
       const swing = Math.sin(c.walkFrame) * 4;
       ctx.save();
@@ -1894,7 +1769,7 @@
     }
 
     // =========================================================
-    // 8. CONFETTI & TOAST HELPERS
+    // 10. CONFETTI & TOAST HELPERS
     // =========================================================
     function showToast(msg) {
       const box = document.getElementById("toastBox");
@@ -1927,10 +1802,10 @@
       }
     }
 
+    // Initialize Page
     checkSavedVaultUnlock();
     renderNftGrid();
     renderVouchers();
-    setupTouchControls();
   </script>
 </body>
 </html>
