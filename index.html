@@ -49,7 +49,6 @@
       transform: translateY(-4px);
       box-shadow: 0 12px 30px rgba(0, 245, 212, 0.18);
     }
-    /* Realistic Organic Candle Flame */
     @keyframes flameDance {
       0%, 100% { transform: translateX(-50%) scaleX(1) scaleY(1) rotate(-1.5deg); }
       25% { transform: translateX(-51%) scaleX(0.94) scaleY(1.07) rotate(2deg); }
@@ -120,7 +119,6 @@
       animation: smokeRise 1.8s forwards ease-out;
       pointer-events: none;
     }
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #08090d; }
     ::-webkit-scrollbar-thumb { background: #23293a; border-radius: 999px; }
@@ -219,7 +217,7 @@
               Happy Birthday, <span class="bg-gradient-to-r from-cyber-neon via-emerald-300 to-cyber-gold bg-clip-text text-transparent">Novita Cheryl!</span>
             </h1>
             <p class="text-sm leading-relaxed text-slate-300 md:text-base">
-              Selamat memasuki babak baru yang penuh sukacita, kesehatan, dan berkat melimpah. Klaim <strong class="text-white">Genesis Birthday Pass #0112</strong> milikmu, buka seluruh koleksi NFT eksklusif, tiup lilin ulang tahun, dan kunjungi seluruh keluarga & teman di Kota Makassar!
+              Selamat memasuki babak baru yang penuh sukacita, kesehatan, dan berkat melimpah. Klaim <strong class="text-white">Genesis Birthday Pass #0112</strong> milikmu, mint seluruh koleksi NFT asli tanpa edit, tiup lilin ulang tahun, dan kunjungi seluruh keluarga & teman di Kota Makassar!
             </p>
 
             <div class="flex flex-wrap items-center gap-3 pt-2">
@@ -296,7 +294,7 @@
             <p class="font-mono text-xs uppercase tracking-widest text-cyber-neon">CURATED DIGITAL ARTIFACTS</p>
             <h2 class="text-2xl font-bold text-white">Genesis Vault Collection (8/8)</h2>
           </div>
-          <p class="text-xs text-slate-400">Klik foto pada kartu jika ingin memuat ulang gambar dari galeri.</p>
+          <p class="text-xs text-slate-400">Klik tombol Mint NFT untuk mengunduh foto asli secara langsung tanpa diedit.</p>
         </div>
 
         <div id="nftGrid" class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
@@ -304,7 +302,7 @@
         </div>
       </section>
 
-      <!-- SECTION 3: INTERACTIVE BIRTHDAY CAKE & LOVE LETTER -->
+      <!-- SECTION 3: INTERACTIVE BIRTHDAY CAKE & CLAIM FREE VOUCHER -->
       <section class="grid gap-6 md:grid-cols-12">
         <!-- CAKE -->
         <div class="flex flex-col items-center justify-between rounded-3xl border border-cyber-pink/30 bg-cyber-card p-6 text-center md:col-span-5">
@@ -361,26 +359,20 @@
           </div>
         </div>
 
-        <!-- BIRTHDAY LETTER & REDEEMABLE VOUCHERS -->
-        <div class="flex flex-col justify-between space-y-6 rounded-3xl border border-cyber-border bg-cyber-card p-6 md:col-span-7">
-          <div>
-            <div class="flex items-center justify-between">
-              <span class="font-mono text-xs uppercase tracking-widest text-cyber-gold">ENCRYPTED MESSAGE • DECRYPTED</span>
-              <span class="font-mono text-xs text-slate-400">01.12.2026</span>
+        <!-- CLAIM FREE VOUCHER UTILITY CARDS -->
+        <div class="flex flex-col justify-between space-y-4 rounded-3xl border border-cyber-border bg-[#0b0e16] p-6 md:col-span-7">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-widest text-lime-400">01 • GENESIS.BDAY UTILITY</span>
+              <h3 class="mt-0.5 text-xl font-bold text-white">CLAIM FREE VOUCHER</h3>
             </div>
-            <h3 class="mt-2 text-2xl font-bold text-white">Untuk Novita Cheryl Tersayang ✨</h3>
-            <p class="mt-3 text-sm leading-relaxed text-slate-300">
-              Selamat ulang tahun! Terima kasih sudah menjadi pribadi yang hangat, penuh kasih, dan selalu membawa keceriaan bagi Cong, Katniss, serta seluruh keluarga dan sahabat di Makassar. Semoga di usia yang baru ini setiap langkahmu dimudahkan, impianmu tercapai, dan kebahagiaan selalu menyertai setiap harimu.
-            </p>
+            <span class="rounded-full border border-lime-400/30 bg-lime-400/10 px-3 py-1 font-mono text-[11px] font-bold text-lime-300">
+              0x0112...CHERYL
+            </span>
           </div>
 
-          <div>
-            <p class="mb-3 font-mono text-xs font-bold uppercase tracking-wider text-cyber-neon">
-              🎟️ SMART CONTRACT BIRTHDAY VOUCHERS (KLIK UNTUK REDEEM)
-            </p>
-            <div id="voucherList" class="grid gap-3 sm:grid-cols-2">
-              <!-- Populated by JS -->
-            </div>
+          <div id="voucherList" class="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+            <!-- Populated by JS -->
           </div>
         </div>
       </section>
@@ -547,10 +539,60 @@
     ];
 
     const VOUCHERS = [
-      { id: "v1", title: "Fine Dining & Dessert Date", desc: "Traktiran makan malam spesial pilihan Novita Cheryl", code: "CHERYL-DINE-01" },
-      { id: "v2", title: "Shopping Spree Pass", desc: "Voucher belanja bebas di Mall Trans / Mall MaRI", code: "CHERYL-SHOP-02" },
-      { id: "v3", title: "Staycation & Spa Day", desc: "Seharian penuh relaksasi & pijat refleksi VIP", code: "CHERYL-RELAX-03" },
-      { id: "v4", title: "Midnight Wish Fulfillment", desc: "1 permintaan khusus yang wajib dikabulkan!", code: "CHERYL-WISH-04" }
+      {
+        id: "v_siomay",
+        utilityCode: "UTILITY #01",
+        supply: "SUPPLY: 1/1",
+        icon: "🥟",
+        title: "Free Siomay Ingus",
+        desc: "Bebas jajan Siomay Ingus favoritmu sepuasnya. 100% ditanggung penuh untuk ulang tahun Novita Cheryl!",
+        tx: "0x88f4...c91a"
+      },
+      {
+        id: "v_teazi",
+        utilityCode: "UTILITY #02",
+        supply: "SUPPLY: 1/1",
+        icon: "🧋",
+        title: "Free Teazi",
+        desc: "Voucher minuman segar Teazi pilihanmu kapan saja. Tinggal pesan atau mampir bareng!",
+        tx: "0x31a9...e74b"
+      },
+      {
+        id: "v_gepuk",
+        utilityCode: "UTILITY #03",
+        supply: "SUPPLY: 1/1",
+        icon: "🍖",
+        title: "Free Gepuk",
+        desc: "Nikmati seporsi Gepuk gurih dan nikmat gratis khusus perayaan hari spesialmu.",
+        tx: "0x54d2...b18f"
+      },
+      {
+        id: "v_bakso",
+        utilityCode: "UTILITY #04",
+        supply: "SUPPLY: 1/1",
+        icon: "🍜",
+        title: "Free Bakso Marthen",
+        desc: "Traktiran semangkuk hangat Bakso Marthen favorit di Makassar tanpa batas minimal.",
+        tx: "0x92c7...4d0e"
+      },
+      {
+        id: "v_hangout",
+        utilityCode: "UTILITY #05",
+        supply: "SUPPLY: 1/1",
+        icon: "🚗",
+        title: "No-Questions-Asked Hangout",
+        desc: "Tiket VIP buat nongkrong dadakan, curhat sesi malam, atau jalan-jalan santai tanpa banyak alasan. Tinggal kabari!",
+        tx: "0x76e1...9a5c"
+      },
+      {
+        id: "v_vibes",
+        utilityCode: "UTILITY #06",
+        supply: "SUPPLY: ∞",
+        icon: "✨",
+        title: "Good Vibes & Best Wishes",
+        desc: "Doa dan dukungan penuh untuk semua project, rencana besar, dan langkah baru yang akan kamu jalani di tahun yang baru ini.",
+        tx: "0x0112...f0r3"
+      }
     ];
 
     // =========================================================
@@ -578,14 +620,25 @@
       }
     }
 
+    function getMintedNftsMap() {
+      try {
+        return JSON.parse(localStorage.getItem("cheryl_minted_nfts_map") || "{}");
+      } catch (e) {
+        return {};
+      }
+    }
+
     function renderNftGrid() {
       const grid = document.getElementById("nftGrid");
+      const mintedMap = getMintedNftsMap();
+
       grid.innerHTML = NFT_COLLECTION.map((item, idx) => {
         const fallback = makeNftFallbackSvg(item.name, item.bg, item.accent);
+        const mintedInfo = mintedMap[item.id];
         return `
-          <div class="holo-card rounded-2xl p-3 flex flex-col justify-between">
+          <div class="holo-card rounded-2xl p-3 flex flex-col justify-between gap-2.5">
             <div>
-              <label class="group relative block aspect-square w-full cursor-pointer overflow-hidden rounded-xl bg-slate-900">
+              <div class="group relative aspect-square w-full overflow-hidden rounded-xl bg-slate-900">
                 <img
                   id="nftImg_${idx}"
                   src="${item.img}"
@@ -596,21 +649,80 @@
                 <span class="absolute left-2 top-2 rounded-md bg-black/75 px-2 py-0.5 font-mono text-[9px] font-bold text-cyber-neon">
                   ${item.rarity}
                 </span>
-                <span class="absolute inset-0 flex items-center justify-center bg-black/60 opacity-0 transition group-hover:opacity-100 font-mono text-[10px] text-white">
+                <label class="absolute bottom-2 right-2 cursor-pointer rounded-lg bg-black/80 px-2 py-1 font-mono text-[9px] font-semibold text-slate-200 opacity-85 transition hover:bg-cyber-neon hover:text-black">
                   📷 Ganti Foto
-                </span>
-                <input type="file" accept="image/*" class="hidden" onchange="replaceNftPhoto(event, ${idx})" />
-              </label>
+                  <input type="file" accept="image/*" class="hidden" onchange="replaceNftPhoto(event, ${idx})" />
+                </label>
+              </div>
               <p class="mt-2.5 font-mono text-[10px] text-slate-400 truncate">${item.collection}</p>
               <h4 class="text-sm font-bold text-white truncate">${item.name}</h4>
             </div>
-            <div class="mt-2 flex items-center justify-between border-t border-slate-800/80 pt-2 font-mono text-[10px]">
-              <span class="text-slate-400">ERC-721</span>
-              <span class="text-emerald-400">● OWNED</span>
+
+            <div class="space-y-1.5 border-t border-slate-800/80 pt-2">
+              <div class="flex items-center justify-between font-mono text-[10px]">
+                <span class="text-slate-400">ERC-721</span>
+                <span id="nftBadge_${idx}" class="${mintedInfo ? "text-lime-400 font-bold" : "text-emerald-400"}">
+                  ${mintedInfo ? "✓ MINTED" : "● READY TO MINT"}
+                </span>
+              </div>
+
+              <button
+                onclick="mintSingleNft(${idx})"
+                class="w-full rounded-xl py-2 font-mono text-[11px] font-bold uppercase tracking-wider transition active:scale-95 ${
+                  mintedInfo
+                    ? "border border-lime-400/50 bg-lime-400/15 text-lime-300 hover:bg-lime-400/25"
+                    : "bg-gradient-to-r from-cyber-neon to-emerald-400 text-slate-950 hover:brightness-110"
+                }"
+              >
+                ${mintedInfo ? "⚡ MINT / UNDUH LAGI" : "⚡ MINT NFT"}
+              </button>
+
+              <p id="nftTx_${idx}" class="truncate font-mono text-[9px] text-slate-400 ${mintedInfo ? "" : "hidden"}">
+                ${mintedInfo ? `TX: ${mintedInfo.tx}` : ""}
+              </p>
             </div>
           </div>
         `;
       }).join("");
+    }
+
+    function mintSingleNft(idx) {
+      const item = NFT_COLLECTION[idx];
+      const imgEl = document.getElementById(`nftImg_${idx}`);
+      const mintedMap = getMintedNftsMap();
+      const txHash = mintedMap[item.id]?.tx || (
+        "0x" +
+        Array.from({ length: 4 }, () => Math.floor(Math.random() * 16).toString(16)).join("") +
+        "..." +
+        Array.from({ length: 4 }, () => Math.floor(Math.random() * 16).toString(16)).join("")
+      );
+
+      mintedMap[item.id] = { tx: txHash, mintedAt: Date.now() };
+      localStorage.setItem("cheryl_minted_nfts_map", JSON.stringify(mintedMap));
+
+      // Export / download the raw original image directly without editing or altering the photo
+      const safeFileName = item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".jpeg";
+      const srcUrl = imgEl ? imgEl.currentSrc || imgEl.src : item.img;
+      const dlLink = document.createElement("a");
+      dlLink.href = srcUrl;
+      dlLink.download = safeFileName;
+      document.body.appendChild(dlLink);
+      dlLink.click();
+      dlLink.remove();
+
+      const badgeEl = document.getElementById(`nftBadge_${idx}`);
+      const txEl = document.getElementById(`nftTx_${idx}`);
+      if (badgeEl) {
+        badgeEl.className = "text-lime-400 font-bold";
+        badgeEl.textContent = "✓ MINTED";
+      }
+      if (txEl) {
+        txEl.classList.remove("hidden");
+        txEl.textContent = `TX: ${txHash}`;
+      }
+
+      triggerCyberConfetti();
+      showToast(`⚡ ${item.name} berhasil di-Mint (foto asli tanpa edit)! TX: ${txHash}`);
     }
 
     function replaceNftPhoto(e, idx) {
@@ -645,31 +757,26 @@
       canvas.height = 960;
       const ctx = canvas.getContext("2d");
 
-      // Background
       const grad = ctx.createLinearGradient(0, 0, 720, 960);
       grad.addColorStop(0, "#0b101d");
       grad.addColorStop(1, "#1b1035");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, 720, 960);
 
-      // Border
       ctx.strokeStyle = "#00f5d4";
       ctx.lineWidth = 8;
       ctx.strokeRect(24, 24, 672, 912);
 
-      // Header
       ctx.fillStyle = "#00f5d4";
       ctx.font = "bold 22px monospace";
       ctx.fillText("GENESIS BIRTHDAY PASS • ERC-721", 60, 78);
 
-      // Image Box
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(60, 105, 600, 600);
       try {
         ctx.drawImage(imgEl, 60, 105, 600, 600);
       } catch (err) {}
 
-      // Footer Details
       ctx.fillStyle = "#ffffff";
       ctx.font = "bold 42px sans-serif";
       ctx.fillText("ladyligeon", 60, 770);
@@ -702,43 +809,63 @@
     function renderVouchers() {
       const redeemed = JSON.parse(localStorage.getItem("cheryl_redeemed_vouchers") || "{}");
       const list = document.getElementById("voucherList");
-      list.innerHTML = VOUCHERS.map(v => {
+      list.innerHTML = VOUCHERS.map((v) => {
         const isUsed = !!redeemed[v.id];
         return `
           <div
-            onclick="redeemVoucher('${v.id}', '${v.title}')"
-            class="cursor-pointer rounded-2xl border p-3.5 transition ${
+            class="flex flex-col justify-between rounded-2xl border p-4 transition ${
               isUsed
-                ? "border-emerald-500/40 bg-emerald-950/25 opacity-80"
-                : "border-cyber-gold/40 bg-black/40 hover:border-cyber-gold"
+                ? "border-lime-400/70 bg-[#131a12] shadow-[0_0_24px_rgba(163,230,53,0.14)]"
+                : "border-slate-800 bg-[#101420] hover:border-slate-700"
             }"
           >
-            <div class="flex items-center justify-between">
-              <span class="font-mono text-[10px] text-cyber-gold">${v.code}</span>
-              <span class="rounded px-1.5 py-0.5 font-mono text-[10px] font-bold ${
-                isUsed ? "bg-emerald-500/20 text-emerald-300" : "bg-cyber-gold/20 text-cyber-gold"
-              }">
-                ${isUsed ? "REDEEMED ✓" : "CLAIM"}
-              </span>
+            <div>
+              <div class="flex items-center justify-between gap-1 font-mono text-[10px]">
+                <span class="rounded bg-slate-800/90 px-2 py-0.5 font-bold text-cyber-neon">${v.utilityCode}</span>
+                <span class="text-slate-400">${v.supply}</span>
+              </div>
+
+              <div class="mt-3 flex h-9 w-9 items-center justify-center rounded-xl border border-slate-700/80 bg-slate-900 text-lg">
+                ${v.icon}
+              </div>
+
+              <h4 class="mt-3 text-sm font-bold leading-snug text-white">${v.title}</h4>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-400">${v.desc}</p>
             </div>
-            <h4 class="mt-1 text-sm font-bold text-white">${v.title}</h4>
-            <p class="mt-0.5 text-xs text-slate-400">${v.desc}</p>
+
+            <div class="mt-4 pt-2">
+              <button
+                onclick="redeemVoucher('${v.id}')"
+                class="w-full rounded-xl py-2.5 font-mono text-[11px] font-bold uppercase tracking-wider transition active:scale-95 ${
+                  isUsed
+                    ? "bg-lime-400 text-slate-950 shadow-md shadow-lime-400/25"
+                    : "border border-slate-700 bg-slate-900/90 text-slate-200 hover:border-lime-400 hover:text-lime-300"
+                }"
+              >
+                ${isUsed ? "✓ MINTED (CLAIMED)" : "✦ MINT VOUCHER"}
+              </button>
+              <p class="mt-1.5 text-center font-mono text-[10px] ${isUsed ? "text-lime-300/90" : "text-slate-500"}">
+                TX HASH: ${v.tx}
+              </p>
+            </div>
           </div>
         `;
       }).join("");
     }
 
-    function redeemVoucher(id, title) {
+    function redeemVoucher(id) {
+      const voucher = VOUCHERS.find((item) => item.id === id);
+      if (!voucher) return;
       const redeemed = JSON.parse(localStorage.getItem("cheryl_redeemed_vouchers") || "{}");
       if (redeemed[id]) {
-        showToast(`🎟️ Voucher "${title}" sudah diklaim!`);
+        showToast(`✓ ${voucher.title} sudah di-Claim (TX: ${voucher.tx})`);
         return;
       }
       redeemed[id] = true;
       localStorage.setItem("cheryl_redeemed_vouchers", JSON.stringify(redeemed));
       renderVouchers();
       triggerCyberConfetti();
-      showToast(`🎉 Berhasil klaim: ${title}!`);
+      showToast(`🎉 Berhasil Claim: ${voucher.title} (TX: ${voucher.tx})`);
     }
 
     let micStream = null;
@@ -830,7 +957,6 @@
       compressor.ratio.value = 4;
       compressor.connect(synthCtx.destination);
 
-      // Happy Birthday melody in F Major (frequencies in Hz)
       const notes = [
         261.63, 261.63, 293.66, 261.63, 349.23, 329.63, 0,
         261.63, 261.63, 293.66, 261.63, 392.00, 349.23, 0,
@@ -1157,7 +1283,6 @@
       }
     ];
 
-    // Simulation Runtime State
     const WORLD_W = 1740;
     const WORLD_H = 1000;
     const ROOM_W = 900;
@@ -1166,7 +1291,7 @@
     let simCanvas = null;
     let simCtx = null;
     let simAnimId = null;
-    let currentScene = "city"; // "city" or building id
+    let currentScene = "city";
     let activeNpcs = [];
     let keysDown = {};
 
@@ -1192,7 +1317,7 @@
       const now = new Date();
       const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
       const wita = new Date(utcMs + 8 * 3600000);
-      const target = new Date(Date.UTC(2026, 11, 1, 0, 0, 0)); // Dec 1, 2026 00:00 WITA (represented in shifted frame)
+      const target = new Date(Date.UTC(2026, 11, 1, 0, 0, 0));
       const witaShifted = new Date(Date.UTC(
         wita.getFullYear(), wita.getMonth(), wita.getDate(),
         wita.getHours(), wita.getMinutes(), wita.getSeconds()
@@ -1334,7 +1459,6 @@
     }
 
     function triggerInteract() {
-      // 1. Check nearby NPC
       for (const npc of activeNpcs) {
         const dist = Math.hypot(player.x - npc.x, player.y - npc.y);
         if (dist < 56) {
@@ -1343,7 +1467,6 @@
         }
       }
 
-      // 2. If in city, check nearby building door
       if (currentScene === "city") {
         for (const b of SIM_BUILDINGS) {
           const doorX = b.x + b.w / 2;
@@ -1354,7 +1477,6 @@
           }
         }
       } else {
-        // 3. If inside building and near bottom exit door
         if (Math.hypot(player.x - ROOM_W / 2, player.y - (ROOM_H - 40)) < 65) {
           exitBuilding();
         }
@@ -1401,43 +1523,34 @@
       showToast(`📍 Menuju depan ${b.name}`);
     }
 
-    // =========================================================
-    // 7. HARVEST-STYLE 2.5D RENDERING & ANIMATION LOOP
-    // =========================================================
     function drawHumanCharacter(ctx, c, isPlayer = false) {
       const swing = Math.sin(c.walkFrame) * 4;
       ctx.save();
       ctx.translate(c.x, c.y);
 
-      // Ground Shadow
       ctx.fillStyle = "rgba(0,0,0,0.28)";
       ctx.beginPath();
       ctx.ellipse(0, 14, 11, 5, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Legs
       ctx.fillStyle = "#1e293b";
       ctx.fillRect(-6, 4 + swing * 0.5, 4.5, 10);
       ctx.fillRect(1.5, 4 - swing * 0.5, 4.5, 10);
 
-      // Torso / Shirt
       ctx.fillStyle = c.shirt || "#38bdf8";
       ctx.beginPath();
       ctx.roundRect(-8, -8, 16, 14, 4);
       ctx.fill();
 
-      // Arms
       ctx.fillStyle = "#fed7aa";
       ctx.fillRect(-11, -6 - swing * 0.5, 3.5, 9);
       ctx.fillRect(7.5, -6 + swing * 0.5, 3.5, 9);
 
-      // Head
       ctx.fillStyle = "#ffedd5";
       ctx.beginPath();
       ctx.arc(0, -16, 9.5, 0, Math.PI * 2);
       ctx.fill();
 
-      // Hair & Oma Bun
       ctx.fillStyle = c.hair || "#1e293b";
       ctx.beginPath();
       ctx.arc(0, -18, 10, Math.PI, 0);
@@ -1451,12 +1564,10 @@
         ctx.fillRect(6.5, -18, 3.5, 11);
       }
 
-      // Eyes
       ctx.fillStyle = "#0f172a";
       ctx.fillRect(-4, -17, 2, 2.5);
       ctx.fillRect(2, -17, 2, 2.5);
 
-      // Name Tag Pill
       ctx.font = "bold 10px sans-serif";
       const tw = ctx.measureText(c.name).width;
       ctx.fillStyle = isPlayer ? "rgba(0, 245, 212, 0.92)" : "rgba(15, 23, 42, 0.82)";
@@ -1473,18 +1584,15 @@
 
     function drawBuilding25D(ctx, b, wita) {
       ctx.save();
-      // Shadow
       ctx.fillStyle = "rgba(0,0,0,0.22)";
       ctx.fillRect(b.x + 8, b.y + 10, b.w, b.h);
 
-      // Wall
       ctx.fillStyle = b.wall;
       ctx.fillRect(b.x, b.y + 34, b.w, b.h - 34);
       ctx.strokeStyle = "#334155";
       ctx.lineWidth = 2;
       ctx.strokeRect(b.x, b.y + 34, b.w, b.h - 34);
 
-      // Pitched Roof
       ctx.fillStyle = b.roof;
       ctx.beginPath();
       ctx.moveTo(b.x - 8, b.y + 38);
@@ -1494,18 +1602,15 @@
       ctx.closePath();
       ctx.fill();
 
-      // Door
       const doorX = b.x + b.w / 2 - 16;
       const doorY = b.y + b.h - 38;
       ctx.fillStyle = b.id === "ballroom" && !wita.isUnlocked ? "#991b1b" : "#78350f";
       ctx.fillRect(doorX, doorY, 32, 38);
 
-      // Windows
       ctx.fillStyle = "#bae6fd";
       ctx.fillRect(b.x + 22, b.y + 52, 26, 22);
       ctx.fillRect(b.x + b.w - 48, b.y + 52, 26, 22);
 
-      // Signboard
       ctx.fillStyle = "rgba(15, 23, 42, 0.9)";
       ctx.beginPath();
       ctx.roundRect(b.x + 10, b.y + 8, b.w - 20, 22, 6);
@@ -1516,7 +1621,6 @@
       ctx.textAlign = "center";
       ctx.fillText(b.name, b.x + b.w / 2, b.y + 23);
 
-      // Lock Badge on Grand Ballroom before 00:00 WITA
       if (b.id === "ballroom" && !wita.isUnlocked) {
         ctx.fillStyle = "#dc2626";
         ctx.beginPath();
@@ -1531,20 +1635,16 @@
     }
 
     function drawRoomInterior(ctx, b) {
-      // Wooden / Marble Floor
       ctx.fillStyle = b.id === "ballroom" ? "#fdf2f8" : b.type === "mall" ? "#f1f5f9" : "#fef3c7";
       ctx.fillRect(40, 60, ROOM_W - 80, ROOM_H - 100);
 
-      // Walls
       ctx.fillStyle = b.roof;
       ctx.fillRect(40, 40, ROOM_W - 80, 45);
       ctx.strokeStyle = "#1e293b";
       ctx.lineWidth = 4;
       ctx.strokeRect(40, 40, ROOM_W - 80, ROOM_H - 80);
 
-      // Props by building type
       if (b.id === "ballroom") {
-        // Red Carpet & Birthday Stage
         ctx.fillStyle = "#e11d48";
         ctx.fillRect(ROOM_W / 2 - 45, 95, 90, ROOM_H - 150);
         ctx.fillStyle = "#fde047";
@@ -1554,7 +1654,6 @@
         ctx.textAlign = "center";
         ctx.fillText("🎂 HAPPY BIRTHDAY NOVITA CHERYL 🎂", ROOM_W / 2, 115);
       } else if (b.type === "mall") {
-        // Store booths & Fountain
         ctx.fillStyle = "#0284c7";
         ctx.fillRect(80, 95, 180, 45);
         ctx.fillStyle = "#db2777";
@@ -1564,26 +1663,22 @@
         ctx.arc(ROOM_W / 2, ROOM_H / 2, 42, 0, Math.PI * 2);
         ctx.fill();
       } else if (b.type === "church") {
-        // Altar & Cross
         ctx.fillStyle = "#78350f";
         ctx.fillRect(ROOM_W / 2 - 60, 95, 120, 35);
         ctx.fillStyle = "#facc15";
         ctx.fillRect(ROOM_W / 2 - 4, 52, 8, 28);
         ctx.fillRect(ROOM_W / 2 - 12, 60, 24, 7);
       } else if (b.type === "office" || b.type === "shop") {
-        // Desks & Shelves
         ctx.fillStyle = "#92400e";
         ctx.fillRect(100, 105, 160, 36);
         ctx.fillRect(ROOM_W - 260, 105, 160, 36);
       } else {
-        // House Sofa, Carpet, Bed
         ctx.fillStyle = "#fda4af";
         ctx.fillRect(100, 110, 110, 55);
         ctx.fillStyle = "#6366f1";
         ctx.fillRect(ROOM_W - 220, 110, 120, 45);
       }
 
-      // Exit Mat
       ctx.fillStyle = "#f59e0b";
       ctx.fillRect(ROOM_W / 2 - 40, ROOM_H - 52, 80, 14);
       ctx.fillStyle = "#000000";
@@ -1598,7 +1693,6 @@
       document.getElementById("witaClockHud").textContent =
         `🕒 ${wita.timeStr} • Ballroom 00:00 WITA: ${wita.countdownStr}`;
 
-      // Update Player Movement
       let dx = 0;
       let dy = 0;
       if (keysDown["ArrowUp"] || keysDown["w"] || keysDown["W"]) dy -= player.speed;
@@ -1619,7 +1713,6 @@
       player.x = Math.max(minX, Math.min(maxW, player.x));
       player.y = Math.max(minY, Math.min(maxH, player.y));
 
-      // Update NPCs
       activeNpcs.forEach((npc) => {
         npc.x += npc.vx;
         npc.y += npc.vy;
@@ -1628,29 +1721,24 @@
         if (npc.y < npc.minY || npc.y > npc.maxY) npc.vy *= -1;
       });
 
-      // Clear Screen
       simCtx.fillStyle = currentScene === "city" ? "#4ade80" : "#0f172a";
       simCtx.fillRect(0, 0, simCanvas.width, simCanvas.height);
 
       simCtx.save();
       if (currentScene === "city") {
-        // Camera follow player
         const camX = Math.max(0, Math.min(WORLD_W - simCanvas.width, player.x - simCanvas.width / 2));
         const camY = Math.max(0, Math.min(WORLD_H - simCanvas.height, player.y - simCanvas.height / 2));
         simCtx.translate(-camX, -camY);
 
-        // Grass Base
         simCtx.fillStyle = "#65a30d";
         simCtx.fillRect(0, 0, WORLD_W, WORLD_H);
 
-        // Asphalt Roads
         simCtx.fillStyle = "#334155";
         simCtx.fillRect(0, 380, WORLD_W, 56);
         simCtx.fillRect(0, 640, WORLD_W, 56);
         simCtx.fillRect(615, 250, 56, 700);
         simCtx.fillRect(1085, 250, 56, 700);
 
-        // Road Markings
         simCtx.strokeStyle = "#facc15";
         simCtx.setLineDash([18, 14]);
         simCtx.beginPath();
@@ -1661,7 +1749,6 @@
         simCtx.stroke();
         simCtx.setLineDash([]);
 
-        // Cars
         cars.forEach((car) => {
           car.x += car.speed;
           if (car.x > WORLD_W + 60) car.x = -60;
@@ -1672,7 +1759,6 @@
           simCtx.fill();
         });
 
-        // Buildings
         SIM_BUILDINGS.forEach((b) => drawBuilding25D(simCtx, b, wita));
       } else {
         const offsetX = Math.max(0, (simCanvas.width - ROOM_W) / 2);
@@ -1682,7 +1768,6 @@
         if (b) drawRoomInterior(simCtx, b);
       }
 
-      // Draw Y-Sorted Characters
       const entities = [
         ...activeNpcs.map((n) => ({ ...n, isPlayer: false })),
         { ...player, isPlayer: true }
@@ -1728,7 +1813,6 @@
       }
     }
 
-    // Initialize Page
     checkSavedVaultUnlock();
     renderNftGrid();
     renderVouchers();
