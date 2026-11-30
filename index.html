@@ -1,1 +1,1737 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Novita Cheryl • Genesis Birthday Drop #0112</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            cyber: {
+              bg: '#08090d',
+              card: '#11141d',
+              border: '#23293a',
+              neon: '#00f5d4',
+              pink: '#ff2a85',
+              purple: '#9b5de5',
+              gold: '#fee440'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #08090d;
+      color: #f1f5f9;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(155, 93, 229, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(0, 245, 212, 0.1), transparent 35%);
+      overflow-x: hidden;
+    }
+    .holo-card {
+      background: linear-gradient(135deg, rgba(25, 30, 48, 0.9), rgba(14, 17, 26, 0.95));
+      border: 1px solid rgba(0, 245, 212, 0.25);
+      box-shadow: 0 0 25px rgba(0, 245, 212, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .holo-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(0, 245, 212, 0.18);
+    }
+    /* Realistic Organic Candle Flame */
+    @keyframes flameDance {
+      0%, 100% { transform: translateX(-50%) scaleX(1) scaleY(1) rotate(-1.5deg); }
+      25% { transform: translateX(-51%) scaleX(0.94) scaleY(1.07) rotate(2deg); }
+      50% { transform: translateX(-49%) scaleX(1.05) scaleY(0.95) rotate(-2.5deg); }
+      75% { transform: translateX(-50%) scaleX(0.96) scaleY(1.04) rotate(1.5deg); }
+    }
+    @keyframes haloPulse {
+      0%, 100% { opacity: 0.75; transform: translateX(-50%) scale(1); }
+      50% { opacity: 1; transform: translateX(-50%) scale(1.16); }
+    }
+    .candle-flame-outer {
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      width: 22px;
+      height: 36px;
+      background: radial-gradient(ellipse at 50% 75%, #fff9db 0%, #ffd43b 35%, #ff7b00 72%, rgba(255, 69, 0, 0) 100%);
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      transform-origin: bottom center;
+      animation: flameDance 1.4s infinite ease-in-out;
+      filter: drop-shadow(0 0 12px rgba(255, 165, 0, 0.9));
+      transition: opacity 0.4s ease, transform 0.15s ease;
+    }
+    .candle-flame-core {
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 18px;
+      background: radial-gradient(ellipse at 50% 70%, #ffffff 20%, #fff3bf 70%, transparent 100%);
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+    }
+    .candle-flame-blue {
+      position: absolute;
+      bottom: 1px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 7px;
+      background: rgba(56, 189, 248, 0.75);
+      border-radius: 50%;
+      filter: blur(1px);
+    }
+    .candle-halo {
+      position: absolute;
+      bottom: 92%;
+      left: 50%;
+      width: 68px;
+      height: 68px;
+      background: radial-gradient(circle, rgba(255, 200, 80, 0.42) 0%, rgba(255, 120, 0, 0.12) 55%, transparent 75%);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: haloPulse 1.6s infinite ease-in-out;
+    }
+    @keyframes smokeRise {
+      0% { opacity: 0.7; transform: translate(-50%, 0) scale(0.8); }
+      100% { opacity: 0; transform: translate(-42%, -38px) scale(2); }
+    }
+    .candle-smoke {
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      width: 12px;
+      height: 24px;
+      background: radial-gradient(circle, rgba(226, 232, 240, 0.65), transparent 70%);
+      border-radius: 50%;
+      animation: smokeRise 1.8s forwards ease-out;
+      pointer-events: none;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #08090d; }
+    ::-webkit-scrollbar-thumb { background: #23293a; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #00f5d4; }
+  </style>
+</head>
+<body class="min-h-screen font-sans antialiased selection:bg-cyber-neon selection:text-black">
 
+  <!-- LOCK SCREEN OVERLAY -->
+  <div id="lockScreen" class="fixed inset-0 z-50 flex items-center justify-center bg-[#06070a]/95 backdrop-blur-xl px-4">
+    <div class="w-full max-w-md rounded-3xl border border-cyber-neon/30 bg-cyber-card/90 p-8 text-center shadow-[0_0_50px_rgba(0,245,212,0.15)]">
+      <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-cyber-neon/40 bg-cyber-neon/10 text-3xl">
+        🔐
+      </div>
+      <p class="font-mono text-xs uppercase tracking-[0.25em] text-cyber-neon">ERC-721 GENESIS VAULT</p>
+      <h1 class="mt-2 text-2xl font-bold tracking-tight text-white">NOVITA CHERYL</h1>
+      <p class="mt-2 text-sm text-slate-400">
+        Clue Passcode: <span class="text-cyber-gold font-semibold">Tanggal & Bulan Spesial Kamu (DDMM)</span>
+      </p>
+
+      <div class="mt-6">
+        <input
+          id="pinInput"
+          type="password"
+          maxlength="4"
+          inputmode="numeric"
+          placeholder="••••"
+          onkeydown="if(event.key==='Enter') handleUnlock()"
+          class="w-full rounded-2xl border border-cyber-border bg-black/60 py-4 text-center font-mono text-3xl tracking-[0.6em] text-cyber-neon outline-none transition focus:border-cyber-neon"
+        />
+        <p id="lockError" class="mt-2 hidden font-mono text-xs text-rose-400">
+          Passcode salah! Coba ingat tanggal & bulan ulang tahunmu (4 digit).
+        </p>
+      </div>
+
+      <button
+        onclick="handleUnlock()"
+        class="mt-6 w-full rounded-2xl bg-gradient-to-r from-cyber-neon to-emerald-400 py-3.5 font-mono text-sm font-bold uppercase tracking-widest text-slate-950 shadow-lg shadow-cyber-neon/25 transition hover:brightness-110 active:scale-[0.98]"
+      >
+        UNLOCK VAULT
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT (HIDDEN UNTIL UNLOCKED) -->
+  <div id="mainVault" class="hidden">
+
+    <!-- TOP STICKY NAVBAR -->
+    <header class="sticky top-0 z-40 border-b border-cyber-border/80 bg-[#08090d]/85 backdrop-blur-md">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+        <div class="flex items-center gap-2.5">
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-cyber-neon to-cyber-purple text-base font-bold text-black">
+            NC
+          </span>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-bold tracking-wide text-white text-sm">CHERYL.ETH</span>
+              <span class="rounded-full bg-cyber-neon/15 px-2 py-0.5 font-mono text-[10px] font-bold text-cyber-neon">VERIFIED</span>
+            </div>
+            <p class="font-mono text-[11px] text-slate-400">Genesis Birthday Edition • Makassar</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="synthBtn"
+            onclick="toggleSynthMusic()"
+            class="flex items-center gap-1.5 rounded-xl border border-cyber-purple/40 bg-cyber-purple/15 px-3 py-2 font-mono text-xs font-bold text-purple-200 transition hover:bg-cyber-purple/30"
+          >
+            <span>🎵</span>
+            <span id="synthBtnText">SYNTH: OFF</span>
+          </button>
+
+          <button
+            onclick="openCityGameModal()"
+            class="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-cyber-pink to-cyber-purple px-3.5 py-2 font-mono text-xs font-bold text-white shadow-md shadow-cyber-pink/25 transition hover:brightness-110"
+          >
+            <span>🎮</span>
+            <span>MINI GAMES</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-6xl space-y-12 px-4 py-8">
+
+      <!-- SECTION 1: HERO GENESIS MINT PASS -->
+      <section class="relative overflow-hidden rounded-3xl border border-cyber-neon/30 bg-gradient-to-br from-[#121726] via-[#0d101b] to-[#170f24] p-6 md:p-10 shadow-2xl">
+        <div class="grid items-center gap-8 md:grid-cols-12">
+          <div class="space-y-4 md:col-span-7">
+            <div class="inline-flex items-center gap-2 rounded-full border border-cyber-neon/30 bg-cyber-neon/10 px-3.5 py-1 font-mono text-xs text-cyber-neon">
+              <span class="h-2 w-2 animate-ping rounded-full bg-cyber-neon"></span>
+              <span>GENESIS PASS #0112 • MINT LIVE</span>
+            </div>
+            <h1 class="text-3xl font-bold leading-tight text-white md:text-5xl">
+              Happy Birthday, <span class="bg-gradient-to-r from-cyber-neon via-emerald-300 to-cyber-gold bg-clip-text text-transparent">Novita Cheryl!</span>
+            </h1>
+            <p class="text-sm leading-relaxed text-slate-300 md:text-base">
+              Selamat memasuki babak baru yang penuh sukacita, kesehatan, dan berkat melimpah. Klaim <strong class="text-white">Genesis Birthday Pass #0112</strong> milikmu, buka seluruh koleksi NFT eksklusif, tiup lilin ulang tahun, dan kunjungi seluruh keluarga & teman di Kota Makassar!
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button
+                onclick="mintGenesisPass()"
+                class="flex items-center gap-2 rounded-2xl bg-gradient-to-r from-cyber-neon to-emerald-400 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-wider text-slate-950 shadow-lg shadow-cyber-neon/25 transition hover:brightness-110 active:scale-95"
+              >
+                <span>⚡</span>
+                <span>MINT GENESIS PASS</span>
+              </button>
+
+              <label class="cursor-pointer rounded-2xl border border-slate-700 bg-slate-900/80 px-4 py-3.5 font-mono text-xs font-semibold text-slate-200 transition hover:border-cyber-neon">
+                <span>🖼️ Ganti Foto Pass</span>
+                <input type="file" accept="image/*" class="hidden" onchange="updateGenesisPassPhoto(event)" />
+              </label>
+
+              <a
+                id="downloadPassLink"
+                class="hidden rounded-2xl border border-cyber-gold/50 bg-cyber-gold/15 px-4 py-3.5 font-mono text-xs font-bold text-cyber-gold transition hover:bg-cyber-gold/25"
+              >
+                ⬇️ Unduh Kartu PNG
+              </a>
+            </div>
+          </div>
+
+          <!-- GENESIS PASS CARD PREVIEW -->
+          <div class="md:col-span-5">
+            <div class="mx-auto max-w-xs rounded-3xl border-2 border-cyber-neon/50 bg-[#0b0e17] p-4 shadow-[0_0_40px_rgba(0,245,212,0.2)]">
+              <div class="relative aspect-square w-full overflow-hidden rounded-2xl border border-slate-800 bg-white">
+                <img
+                  id="genesisPassImg"
+                  src="IMG_3257.jpeg"
+                  onerror="this.onerror=null; this.src=DEFAULT_NERO_SVG;"
+                  alt="ladyligeon"
+                  class="h-full w-full object-contain"
+                />
+                <span class="absolute left-3 top-3 rounded-lg bg-black/80 px-2.5 py-1 font-mono text-[10px] font-bold text-cyber-neon backdrop-blur">
+                  1 OF 1 • LEGENDARY
+                </span>
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <div>
+                  <p class="font-mono text-[10px] uppercase tracking-widest text-slate-400">HOLDER IDENTITY</p>
+                  <h3 id="genesisHolderName" class="text-lg font-bold text-white">ladyligeon</h3>
+                </div>
+                <div class="text-right">
+                  <p class="font-mono text-[10px] text-slate-400">TOKEN ID</p>
+                  <p class="font-mono text-sm font-bold text-cyber-gold">#0112</p>
+                </div>
+              </div>
+              <div class="mt-3 grid grid-cols-3 gap-1.5 border-t border-slate-800 pt-3 text-center font-mono text-[10px]">
+                <div class="rounded-lg bg-slate-900/90 p-1.5">
+                  <span class="block text-slate-400">CITY</span>
+                  <span class="font-bold text-white">MAKASSAR</span>
+                </div>
+                <div class="rounded-lg bg-slate-900/90 p-1.5">
+                  <span class="block text-slate-400">DATE</span>
+                  <span class="font-bold text-cyber-neon">01 DEC</span>
+                </div>
+                <div class="rounded-lg bg-slate-900/90 p-1.5">
+                  <span class="block text-slate-400">STATUS</span>
+                  <span id="mintStatusBadge" class="font-bold text-cyber-gold">READY</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: GENESIS VAULT COLLECTION (8 NFTs) -->
+      <section class="space-y-4">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-cyber-neon">CURATED DIGITAL ARTIFACTS</p>
+            <h2 class="text-2xl font-bold text-white">Genesis Vault Collection (8/8)</h2>
+          </div>
+          <p class="text-xs text-slate-400">Klik foto pada kartu jika ingin memuat ulang gambar dari galeri.</p>
+        </div>
+
+        <div id="nftGrid" class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- SECTION 3: INTERACTIVE BIRTHDAY CAKE & LOVE LETTER -->
+      <section class="grid gap-6 md:grid-cols-12">
+        <!-- CAKE -->
+        <div class="flex flex-col items-center justify-between rounded-3xl border border-cyber-pink/30 bg-cyber-card p-6 text-center md:col-span-5">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-cyber-pink">MAKE A WISH</p>
+            <h3 class="mt-1 text-xl font-bold text-white">Tiup Lilin Ulang Tahun</h3>
+            <p id="candleHint" class="mt-1 text-xs text-slate-400">
+              Aktifkan mikrofon lalu tiup ke arah HP/Laptop, atau klik tombol tiup di bawah.
+            </p>
+          </div>
+
+          <!-- CSS CAKE WITH REALISTIC FLAME -->
+          <div class="relative my-10 flex flex-col items-center">
+            <!-- Candle -->
+            <div class="relative h-14 w-3.5 rounded-t-md bg-gradient-to-b from-rose-300 via-pink-400 to-rose-600 shadow">
+              <!-- Wick -->
+              <div class="mx-auto -mt-2 h-2.5 w-0.5 bg-slate-900"></div>
+              <!-- Halo + Flame -->
+              <div id="candleHalo" class="candle-halo"></div>
+              <div id="candleFlame" class="candle-flame-outer">
+                <div class="candle-flame-core"></div>
+                <div class="candle-flame-blue"></div>
+              </div>
+              <div id="candleSmoke" class="candle-smoke hidden"></div>
+            </div>
+            <!-- Top Tier -->
+            <div class="h-12 w-36 rounded-t-2xl border-b-4 border-pink-300 bg-gradient-to-r from-pink-500 via-rose-400 to-pink-500 shadow-lg"></div>
+            <!-- Bottom Tier -->
+            <div class="h-14 w-48 rounded-t-2xl border-b-4 border-amber-200 bg-gradient-to-r from-purple-600 via-indigo-500 to-purple-600 shadow-xl"></div>
+            <!-- Plate -->
+            <div class="h-3 w-56 rounded-full bg-slate-300 shadow"></div>
+          </div>
+
+          <div class="flex w-full flex-wrap justify-center gap-2">
+            <button
+              onclick="enableMicBlow()"
+              id="micBtn"
+              class="rounded-xl border border-cyber-neon/40 bg-cyber-neon/10 px-3.5 py-2.5 font-mono text-xs font-bold text-cyber-neon transition hover:bg-cyber-neon/20"
+            >
+              🎙️ Tiup Pakai Mic
+            </button>
+            <button
+              onclick="blowOutCandle()"
+              class="rounded-xl bg-gradient-to-r from-cyber-pink to-rose-500 px-4 py-2.5 font-mono text-xs font-bold text-white shadow transition hover:brightness-110"
+            >
+              💨 Tiup Lilin
+            </button>
+            <button
+              onclick="relightCandle()"
+              class="rounded-xl border border-slate-700 bg-slate-800 px-3 py-2.5 font-mono text-xs text-slate-300 hover:text-white"
+            >
+              🔥 Nyalakan
+            </button>
+          </div>
+        </div>
+
+        <!-- BIRTHDAY LETTER & REDEEMABLE VOUCHERS -->
+        <div class="flex flex-col justify-between space-y-6 rounded-3xl border border-cyber-border bg-cyber-card p-6 md:col-span-7">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs uppercase tracking-widest text-cyber-gold">ENCRYPTED MESSAGE • DECRYPTED</span>
+              <span class="font-mono text-xs text-slate-400">01.12.2026</span>
+            </div>
+            <h3 class="mt-2 text-2xl font-bold text-white">Untuk Novita Cheryl Tersayang ✨</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300">
+              Selamat ulang tahun! Terima kasih sudah menjadi pribadi yang hangat, penuh kasih, dan selalu membawa keceriaan bagi Cong, Katniss, serta seluruh keluarga dan sahabat di Makassar. Semoga di usia yang baru ini setiap langkahmu dimudahkan, impianmu tercapai, dan kebahagiaan selalu menyertai setiap harimu.
+            </p>
+          </div>
+
+          <div>
+            <p class="mb-3 font-mono text-xs font-bold uppercase tracking-wider text-cyber-neon">
+              🎟️ SMART CONTRACT BIRTHDAY VOUCHERS (KLIK UNTUK REDEEM)
+            </p>
+            <div id="voucherList" class="grid gap-3 sm:grid-cols-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: DIRECT LAUNCHER TO CHERYL & FRIENDS CITY SIMULATION -->
+      <section class="rounded-3xl border border-cyber-purple/40 bg-gradient-to-r from-[#171229] via-[#121626] to-[#102124] p-6 md:p-8">
+        <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-2 rounded-full bg-cyber-purple/20 px-3 py-1 font-mono text-xs font-bold text-purple-300">
+              <span>🏘️</span>
+              <span>HARVEST LIFE EDITION • KOTA MAKASSAR</span>
+            </div>
+            <h2 class="text-2xl font-bold text-white md:text-3xl">Cheryl & Friends: Kota Makassar</h2>
+            <p class="max-w-2xl text-sm text-slate-300">
+              Jelajahi 16 lokasi di Kota Makassar bersama <strong class="text-white">Cheryl</strong>, kunjungi rumah keluarga & sahabat (Cong & Katniss, Ce Pauline, Ce Myl, Toko Soffrona, Kantor Notaris, Gereja IFGF, Mall Trans, Mall MaRI), dan nantikan terbukanya <strong class="text-cyber-gold">Grand Ballroom Ulang Tahun Cheryl</strong> tepat pukul <strong class="text-cyber-neon">00:00 WITA</strong>!
+            </p>
+          </div>
+          <button
+            onclick="openCityGameModal()"
+            class="shrink-0 rounded-2xl bg-gradient-to-r from-cyber-neon to-cyber-purple px-7 py-4 font-mono text-sm font-bold uppercase tracking-wider text-slate-950 shadow-xl shadow-cyber-neon/20 transition hover:scale-105"
+          >
+            🚀 MAIN SEKARANG
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- FULLSCREEN MODAL: CHERYL & FRIENDS CITY SIMULATION GAME -->
+  <div id="cityGameModal" class="fixed inset-0 z-50 hidden flex-col bg-[#07090f]">
+    <!-- Top Game HUD -->
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 bg-[#0d111c] px-4 py-2.5">
+      <div class="flex items-center gap-3">
+        <span class="text-xl">🏡</span>
+        <div>
+          <h3 class="text-sm font-bold text-white">Cheryl & Friends: Kota Makassar</h3>
+          <p id="witaClockHud" class="font-mono text-[11px] text-cyber-neon">Memuat jam WITA...</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="locationBadge" class="rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 font-mono text-xs font-bold text-emerald-300">
+          📍 Peta Kota Makassar
+        </span>
+        <button
+          id="exitBuildingBtn"
+          onclick="exitBuilding()"
+          class="hidden rounded-lg bg-amber-500 px-3 py-1 font-mono text-xs font-bold text-black hover:bg-amber-400"
+        >
+          🚪 Keluar ke Kota
+        </button>
+        <button
+          onclick="toggleDirectoryDrawer()"
+          class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1 font-mono text-xs text-slate-200 hover:border-cyber-neon"
+        >
+          🗺️ Direktori (16)
+        </button>
+        <button
+          onclick="closeCityGameModal()"
+          class="rounded-lg bg-rose-600 px-3 py-1 font-mono text-xs font-bold text-white hover:bg-rose-500"
+        >
+          ✕ Tutup
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Game Viewport -->
+    <div class="relative flex flex-1 overflow-hidden">
+      <canvas id="simCanvas" class="h-full w-full block cursor-pointer"></canvas>
+
+      <!-- Directory Drawer -->
+      <div id="directoryDrawer" class="hidden absolute right-3 top-3 z-20 max-h-[75vh] w-72 overflow-y-auto rounded-2xl border border-slate-700 bg-[#0d111c]/95 p-3 shadow-2xl backdrop-blur">
+        <div class="mb-2 flex items-center justify-between border-b border-slate-800 pb-2">
+          <span class="font-mono text-xs font-bold text-cyber-neon">16 LOKASI MAKASSAR</span>
+          <button onclick="toggleDirectoryDrawer()" class="text-xs text-slate-400 hover:text-white">✕</button>
+        </div>
+        <div id="directoryList" class="space-y-1.5 text-xs"></div>
+      </div>
+
+      <!-- Dialogue Box -->
+      <div id="dialogueBox" class="hidden absolute bottom-24 left-1/2 z-20 w-[92%] max-w-xl -translate-x-1/2 rounded-2xl border-2 border-cyber-neon/60 bg-[#0b0f19]/95 p-4 shadow-2xl backdrop-blur">
+        <div class="flex items-center justify-between">
+          <span id="dialogueSpeaker" class="font-mono text-xs font-bold uppercase tracking-wider text-cyber-neon">Warga</span>
+          <button onclick="closeDialogue()" class="font-mono text-xs text-slate-400 hover:text-white">[ESC / TUTUP]</button>
+        </div>
+        <p id="dialogueText" class="mt-1.5 text-sm leading-relaxed text-white"></p>
+      </div>
+
+      <!-- On-Screen D-Pad & Action Controls for Mobile/iPad -->
+      <div class="pointer-events-none absolute bottom-4 left-4 right-4 flex items-end justify-between">
+        <div class="pointer-events-auto grid grid-cols-3 gap-1.5 rounded-2xl bg-black/50 p-2 backdrop-blur-sm">
+          <div></div>
+          <button onpointerdown="setKey('ArrowUp',true)" onpointerup="setKey('ArrowUp',false)" onpointerleave="setKey('ArrowUp',false)" class="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-800/90 text-lg active:bg-cyber-neon active:text-black">▲</button>
+          <div></div>
+          <button onpointerdown="setKey('ArrowLeft',true)" onpointerup="setKey('ArrowLeft',false)" onpointerleave="setKey('ArrowLeft',false)" class="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-800/90 text-lg active:bg-cyber-neon active:text-black">◀</button>
+          <button onpointerdown="setKey('ArrowDown',true)" onpointerup="setKey('ArrowDown',false)" onpointerleave="setKey('ArrowDown',false)" class="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-800/90 text-lg active:bg-cyber-neon active:text-black">▼</button>
+          <button onpointerdown="setKey('ArrowRight',true)" onpointerup="setKey('ArrowRight',false)" onpointerleave="setKey('ArrowRight',false)" class="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-800/90 text-lg active:bg-cyber-neon active:text-black">▶</button>
+        </div>
+
+        <div class="pointer-events-auto flex flex-col gap-2">
+          <button
+            onclick="triggerInteract()"
+            class="rounded-2xl bg-gradient-to-r from-cyber-neon to-emerald-400 px-5 py-3.5 font-mono text-xs font-bold text-slate-950 shadow-lg active:scale-95"
+          >
+            💬 SAPA / MASUK (SPACE)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden rounded-2xl border border-cyber-neon/50 bg-[#0e1320] px-4 py-3 font-mono text-xs text-white shadow-xl"></div>
+
+  <script>
+    // =========================================================
+    // 1. FALLBACK SVG & NFT DATA (MATCHING USER'S COLLECTION)
+    // =========================================================
+    const DEFAULT_NERO_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+        <rect width="300" height="300" fill="#ffffff"/>
+        <path d="M148 75 Q140 30 120 15 Q155 30 156 75 Z" fill="#1e2433"/>
+        <path d="M156 78 Q162 42 182 32 Q168 55 162 80 Z" fill="#1e2433"/>
+        <ellipse cx="150" cy="185" rx="92" ry="72" fill="#1e2433"/>
+        <ellipse cx="150" cy="202" rx="76" ry="52" fill="#f8fafc"/>
+        <circle cx="150" cy="128" r="52" fill="#1e2433"/>
+        <ellipse cx="150" cy="134" rx="40" ry="34" fill="#8c3b3b"/>
+        <ellipse cx="128" cy="130" rx="14" ry="10" fill="#ffffff"/>
+        <ellipse cx="172" cy="130" rx="14" ry="10" fill="#ffffff"/>
+        <circle cx="128" cy="131" r="6" fill="#0f172a"/>
+        <circle cx="172" cy="131" r="6" fill="#0f172a"/>
+        <polygon points="150,132 126,148 174,148" fill="#111827"/>
+        <path d="M112 242 L104 256 M112 242 L114 258 M188 242 L184 258 M188 242 L196 256" stroke="#9a7b4f" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    `);
+
+    function makeNftFallbackSvg(label, bg, accent) {
+      return "data:image/svg+xml;utf8," + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${bg}"/>
+              <stop offset="100%" stop-color="${accent}"/>
+            </linearGradient>
+          </defs>
+          <rect width="300" height="300" fill="url(#g)"/>
+          <circle cx="150" cy="130" r="62" fill="rgba(255,255,255,0.18)"/>
+          <text x="150" y="142" font-size="44" text-anchor="middle" fill="#fff">💎</text>
+          <text x="150" y="235" font-family="monospace" font-weight="bold" font-size="18" text-anchor="middle" fill="#ffffff">${label}</text>
+        </svg>
+      `);
+    }
+
+    const NFT_COLLECTION = [
+      { id: 1, name: "Furball #2342", collection: "Furballs.com Official", rarity: "RARE", img: "IMG_3240.jpeg", bg: "#0f766e", accent: "#14b8a6" },
+      { id: 2, name: "Furball #2349", collection: "Furballs.com Official", rarity: "EPIC", img: "IMG_3241.jpeg", bg: "#be123c", accent: "#fb7185" },
+      { id: 3, name: "Crypto Champions #4614", collection: "Crypto Champions", rarity: "LEGENDARY", img: "IMG_3242.jpeg", bg: "#92400e", accent: "#f59e0b" },
+      { id: 4, name: "HAPE #4262", collection: "HAPE", rarity: "MYTHIC", img: "IMG_3243.jpeg", bg: "#4338ca", accent: "#818cf8" },
+      { id: 5, name: "Tsuki #1785", collection: "Tsuki", rarity: "SPIRIT", img: "IMG_3245.jpeg", bg: "#065f46", accent: "#34d399" },
+      { id: 6, name: "Tsuki #1786", collection: "Tsuki", rarity: "SPIRIT", img: "IMG_3244.jpeg", bg: "#581c87", accent: "#c084fc" },
+      { id: 7, name: "DAPE: Genesis #139", collection: "DAPE: Genesis", rarity: "GENESIS", img: "IMG_3246.jpeg", bg: "#b45309", accent: "#fbbf24" },
+      { id: 8, name: "Cool Cat #2137", collection: "Cool Cats", rarity: "OG BLUE", img: "IMG_3247.jpeg", bg: "#1d4ed8", accent: "#60a5fa" }
+    ];
+
+    const VOUCHERS = [
+      { id: "v1", title: "Fine Dining & Dessert Date", desc: "Traktiran makan malam spesial pilihan Novita Cheryl", code: "CHERYL-DINE-01" },
+      { id: "v2", title: "Shopping Spree Pass", desc: "Voucher belanja bebas di Mall Trans / Mall MaRI", code: "CHERYL-SHOP-02" },
+      { id: "v3", title: "Staycation & Spa Day", desc: "Seharian penuh relaksasi & pijat refleksi VIP", code: "CHERYL-RELAX-03" },
+      { id: "v4", title: "Midnight Wish Fulfillment", desc: "1 permintaan khusus yang wajib dikabulkan!", code: "CHERYL-WISH-04" }
+    ];
+
+    // =========================================================
+    // 2. VAULT UNLOCK & PERSISTENCE (PIN: 0112)
+    // =========================================================
+    function handleUnlock() {
+      const val = document.getElementById("pinInput").value.trim();
+      const err = document.getElementById("lockError");
+      if (val === "0112") {
+        localStorage.setItem("cheryl_vault_unlocked_0112", "true");
+        document.getElementById("lockScreen").classList.add("hidden");
+        document.getElementById("mainVault").classList.remove("hidden");
+        err.classList.add("hidden");
+        triggerCyberConfetti();
+        showToast("🔓 Vault Unlocked! Selamat Ulang Tahun Novita Cheryl!");
+      } else {
+        err.classList.remove("hidden");
+      }
+    }
+
+    function checkSavedVaultUnlock() {
+      if (localStorage.getItem("cheryl_vault_unlocked_0112") === "true") {
+        document.getElementById("lockScreen").classList.add("hidden");
+        document.getElementById("mainVault").classList.remove("hidden");
+      }
+    }
+
+    function renderNftGrid() {
+      const grid = document.getElementById("nftGrid");
+      grid.innerHTML = NFT_COLLECTION.map((item, idx) => {
+        const fallback = makeNftFallbackSvg(item.name, item.bg, item.accent);
+        return `
+          <div class="holo-card rounded-2xl p-3 flex flex-col justify-between">
+            <div>
+              <label class="group relative block aspect-square w-full cursor-pointer overflow-hidden rounded-xl bg-slate-900">
+                <img
+                  id="nftImg_${idx}"
+                  src="${item.img}"
+                  onerror="this.onerror=null; this.src='${fallback}';"
+                  alt="${item.name}"
+                  class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                />
+                <span class="absolute left-2 top-2 rounded-md bg-black/75 px-2 py-0.5 font-mono text-[9px] font-bold text-cyber-neon">
+                  ${item.rarity}
+                </span>
+                <span class="absolute inset-0 flex items-center justify-center bg-black/60 opacity-0 transition group-hover:opacity-100 font-mono text-[10px] text-white">
+                  📷 Ganti Foto
+                </span>
+                <input type="file" accept="image/*" class="hidden" onchange="replaceNftPhoto(event, ${idx})" />
+              </label>
+              <p class="mt-2.5 font-mono text-[10px] text-slate-400 truncate">${item.collection}</p>
+              <h4 class="text-sm font-bold text-white truncate">${item.name}</h4>
+            </div>
+            <div class="mt-2 flex items-center justify-between border-t border-slate-800/80 pt-2 font-mono text-[10px]">
+              <span class="text-slate-400">ERC-721</span>
+              <span class="text-emerald-400">● OWNED</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function replaceNftPhoto(e, idx) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.getElementById(`nftImg_${idx}`).src = ev.target.result;
+        showToast(`🖼️ Foto ${NFT_COLLECTION[idx].name} diperbarui!`);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updateGenesisPassPhoto(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.getElementById("genesisPassImg").src = ev.target.result;
+        showToast("🖼️ Foto Genesis Pass ladyligeon diperbarui!");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // =========================================================
+    // 3. MINT GENESIS PASS PNG GENERATOR
+    // =========================================================
+    function mintGenesisPass() {
+      const imgEl = document.getElementById("genesisPassImg");
+      const canvas = document.createElement("canvas");
+      canvas.width = 720;
+      canvas.height = 960;
+      const ctx = canvas.getContext("2d");
+
+      // Background
+      const grad = ctx.createLinearGradient(0, 0, 720, 960);
+      grad.addColorStop(0, "#0b101d");
+      grad.addColorStop(1, "#1b1035");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 720, 960);
+
+      // Border
+      ctx.strokeStyle = "#00f5d4";
+      ctx.lineWidth = 8;
+      ctx.strokeRect(24, 24, 672, 912);
+
+      // Header
+      ctx.fillStyle = "#00f5d4";
+      ctx.font = "bold 22px monospace";
+      ctx.fillText("GENESIS BIRTHDAY PASS • ERC-721", 60, 78);
+
+      // Image Box
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(60, 105, 600, 600);
+      try {
+        ctx.drawImage(imgEl, 60, 105, 600, 600);
+      } catch (err) {}
+
+      // Footer Details
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 42px sans-serif";
+      ctx.fillText("ladyligeon", 60, 770);
+
+      ctx.fillStyle = "#fee440";
+      ctx.font = "bold 34px monospace";
+      ctx.fillText("TOKEN #0112", 460, 770);
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "22px monospace";
+      ctx.fillText("HOLDER: NOVITA CHERYL • MAKASSAR", 60, 825);
+      ctx.fillText("ISSUED: 01 DECEMBER 2026", 60, 865);
+
+      document.getElementById("mintStatusBadge").textContent = "MINTED ✓";
+      triggerCyberConfetti();
+      showToast("⚡ Genesis Pass #0112 (ladyligeon) berhasil di-Mint!");
+
+      try {
+        const dataUrl = canvas.toDataURL("image/png");
+        const link = document.getElementById("downloadPassLink");
+        link.href = dataUrl;
+        link.download = "Genesis-Pass-0112-ladyligeon.png";
+        link.classList.remove("hidden");
+      } catch (e) {}
+    }
+
+    // =========================================================
+    // 4. VOUCHERS & CANDLE BLOW MECHANICS
+    // =========================================================
+    function renderVouchers() {
+      const redeemed = JSON.parse(localStorage.getItem("cheryl_redeemed_vouchers") || "{}");
+      const list = document.getElementById("voucherList");
+      list.innerHTML = VOUCHERS.map(v => {
+        const isUsed = !!redeemed[v.id];
+        return `
+          <div
+            onclick="redeemVoucher('${v.id}', '${v.title}')"
+            class="cursor-pointer rounded-2xl border p-3.5 transition ${
+              isUsed
+                ? "border-emerald-500/40 bg-emerald-950/25 opacity-80"
+                : "border-cyber-gold/40 bg-black/40 hover:border-cyber-gold"
+            }"
+          >
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[10px] text-cyber-gold">${v.code}</span>
+              <span class="rounded px-1.5 py-0.5 font-mono text-[10px] font-bold ${
+                isUsed ? "bg-emerald-500/20 text-emerald-300" : "bg-cyber-gold/20 text-cyber-gold"
+              }">
+                ${isUsed ? "REDEEMED ✓" : "CLAIM"}
+              </span>
+            </div>
+            <h4 class="mt-1 text-sm font-bold text-white">${v.title}</h4>
+            <p class="mt-0.5 text-xs text-slate-400">${v.desc}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function redeemVoucher(id, title) {
+      const redeemed = JSON.parse(localStorage.getItem("cheryl_redeemed_vouchers") || "{}");
+      if (redeemed[id]) {
+        showToast(`🎟️ Voucher "${title}" sudah diklaim!`);
+        return;
+      }
+      redeemed[id] = true;
+      localStorage.setItem("cheryl_redeemed_vouchers", JSON.stringify(redeemed));
+      renderVouchers();
+      triggerCyberConfetti();
+      showToast(`🎉 Berhasil klaim: ${title}!`);
+    }
+
+    let micStream = null;
+    let candleLit = true;
+
+    async function enableMicBlow() {
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const source = audioCtx.createMediaStreamSource(micStream);
+        const analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 256;
+        source.connect(analyser);
+        const data = new Uint8Array(analyser.frequencyBinCount);
+
+        document.getElementById("micBtn").textContent = "🎙️ Mic Aktif (Tiup!)";
+        showToast("🎙️ Mikrofon aktif! Tiup ke arah layar untuk memadamkan lilin.");
+
+        function detectBlow() {
+          if (!candleLit || !micStream) return;
+          analyser.getByteFrequencyData(data);
+          let sum = 0;
+          for (let i = 0; i < data.length; i++) sum += data[i];
+          const avg = sum / data.length;
+          const flame = document.getElementById("candleFlame");
+          if (avg > 18 && flame) {
+            const tilt = Math.min(35, (avg - 18) * 1.4);
+            flame.style.transform = `translateX(-50%) skewX(${tilt}deg) scaleY(0.85)`;
+          }
+          if (avg > 48) {
+            blowOutCandle();
+            return;
+          }
+          requestAnimationFrame(detectBlow);
+        }
+        detectBlow();
+      } catch (err) {
+        showToast("⚠️ Izin mikrofon tidak tersedia, gunakan tombol 'Tiup Lilin'.");
+      }
+    }
+
+    function blowOutCandle() {
+      if (!candleLit) return;
+      candleLit = false;
+      document.getElementById("candleFlame").classList.add("hidden");
+      document.getElementById("candleHalo").classList.add("hidden");
+      const smoke = document.getElementById("candleSmoke");
+      smoke.classList.remove("hidden");
+      document.getElementById("candleHint").textContent = "✨ Yeay! Lilin padam! Semoga semua harapan Novita Cheryl terkabul!";
+      triggerCyberConfetti();
+      showToast("🎂 Selamat Ulang Tahun Novita Cheryl! Make a wish!");
+    }
+
+    function relightCandle() {
+      candleLit = true;
+      document.getElementById("candleFlame").classList.remove("hidden");
+      document.getElementById("candleFlame").style.transform = "";
+      document.getElementById("candleHalo").classList.remove("hidden");
+      document.getElementById("candleSmoke").classList.add("hidden");
+      document.getElementById("candleHint").textContent = "Lilin menyala kembali! Silakan buat permohonan lagi.";
+    }
+
+    // =========================================================
+    // 5. CLEAN SYNTHWAVE BIRTHDAY AUDIO ENGINE
+    // =========================================================
+    let synthPlaying = false;
+    let synthCtx = null;
+    let synthTimer = null;
+
+    function toggleSynthMusic() {
+      const btnText = document.getElementById("synthBtnText");
+      if (synthPlaying) {
+        synthPlaying = false;
+        clearInterval(synthTimer);
+        if (synthCtx) {
+          synthCtx.close().catch(() => {});
+          synthCtx = null;
+        }
+        btnText.textContent = "SYNTH: OFF";
+        return;
+      }
+
+      synthPlaying = true;
+      btnText.textContent = "SYNTH: ON";
+      synthCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+      const compressor = synthCtx.createDynamicsCompressor();
+      compressor.threshold.value = -18;
+      compressor.ratio.value = 4;
+      compressor.connect(synthCtx.destination);
+
+      // Happy Birthday melody in F Major (frequencies in Hz)
+      const notes = [
+        261.63, 261.63, 293.66, 261.63, 349.23, 329.63, 0,
+        261.63, 261.63, 293.66, 261.63, 392.00, 349.23, 0,
+        261.63, 261.63, 523.25, 440.00, 349.23, 329.63, 293.66, 0,
+        466.16, 466.16, 440.00, 349.23, 392.00, 349.23, 0
+      ];
+      const bassNotes = [174.61, 130.81, 174.61, 146.83, 116.54, 130.81, 174.61];
+      let step = 0;
+
+      function playStep() {
+        if (!synthPlaying || !synthCtx) return;
+        const now = synthCtx.currentTime;
+        const freq = notes[step % notes.length];
+
+        if (freq > 0) {
+          const osc = synthCtx.createOscillator();
+          const gain = synthCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+
+          osc.connect(gain);
+          gain.connect(compressor);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        }
+
+        if (step % 4 === 0) {
+          const bFreq = bassNotes[Math.floor(step / 4) % bassNotes.length];
+          const bOsc = synthCtx.createOscillator();
+          const bGain = synthCtx.createGain();
+          bOsc.type = "sine";
+          bOsc.frequency.setValueAtTime(bFreq, now);
+
+          bGain.gain.setValueAtTime(0.001, now);
+          bGain.gain.exponentialRampToValueAtTime(0.12, now + 0.05);
+          bGain.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
+
+          bOsc.connect(bGain);
+          bGain.connect(compressor);
+          bOsc.start(now);
+          bOsc.stop(now + 0.72);
+        }
+
+        step++;
+      }
+
+      playStep();
+      synthTimer = setInterval(playStep, 360);
+    }
+
+    // =========================================================
+    // 6. CHERYL & FRIENDS: KOTA MAKASSAR (HARVEST EDITION)
+    // =========================================================
+    const GRAND_BALLROOM_NPCS = [
+      { name: "Cong", role: "husband", hair: "#1e293b", shirt: "#0ea5e9", msg: "Selamat ulang tahun sayangku Novita Cheryl! Semua orang berkumpul di sini merayakan hari spesialmu!" },
+      { name: "Katniss", role: "kid", hair: "#451a03", shirt: "#f472b6", msg: "Happy birthday Mommy Cheryl! Katniss sayang Mommy!" },
+      { name: "Ceng", role: "woman", hair: "#3f2e3e", shirt: "#a855f7", msg: "Happy birthday Cheryl! Makin bersinar, sehat selalu, dan sukses terus!" },
+      { name: "Chelsea", role: "woman", hair: "#1f2937", shirt: "#ec4899", msg: "Selamat ulang tahun Cheryl! Semoga semua impianmu tercapai tahun ini!" },
+      { name: "Tasya", role: "woman", hair: "#4a2c2a", shirt: "#f59e0b", msg: "HBD Cheryl! Panjang umur, sehat selalu, dan bahagia terus ya!" },
+      { name: "Juo", role: "man", hair: "#111827", shirt: "#10b981", msg: "Selamat ulang tahun Cheryl! God bless you abundantly!" },
+      { name: "Mama Onya", role: "mom", hair: "#334155", shirt: "#e11d48", msg: "Selamat ulang tahun Nak! Mama selalu berdoa supaya Nak Cheryl sehat dan diberkati Tuhan." },
+      { name: "Papa Steven", role: "dad", hair: "#475569", shirt: "#2563eb", msg: "Selamat ulang tahun Nak! Papa bangga sekali sama Nak Cheryl." },
+      { name: "Stella", role: "woman", hair: "#27272a", shirt: "#fb7185", msg: "Happy birthday Cece Cheryl! Sehat selalu dan makin sayang sama Stella!" },
+      { name: "Oma Bau", role: "oma", hair: "#e2e8f0", shirt: "#8b5cf6", msg: "Selamat ulang tahun cucuku sayang Cheryl, panjang umur dan sehat selalu." },
+      { name: "Grandma", role: "oma", hair: "#f1f5f9", shirt: "#06b6d4", msg: "Happy birthday sweetheart Cheryl! Tuhan memberkati setiap langkahmu." },
+      { name: "Oma Ca'", role: "oma", hair: "#cbd5e1", shirt: "#ec4899", msg: "Selamat ulang tahun Cheryl sayang, selalu dalam lindungan Tuhan." },
+      { name: "Pastor Jacob", role: "man", hair: "#334155", shirt: "#4f46e5", msg: "Selamat ulang tahun Cheryl! Kiranya kasih karunia Tuhan selalu melimpah atas hidupmu." },
+      { name: "Ci Herni", role: "woman", hair: "#3f2e3e", shirt: "#14b8a6", msg: "Happy birthday Cheryl! Sukses dan bahagia selalu bersama keluarga!" },
+      { name: "Rima", role: "woman", hair: "#1e1b4b", shirt: "#f97316", msg: "Selamat ulang tahun Cheryl! Makin cantik dan penuh sukacita!" },
+      { name: "Pa Maikel", role: "man", hair: "#1f2937", shirt: "#0284c7", msg: "Selamat ulang tahun Cheryl, sukses terus dalam segala hal!" },
+      { name: "Mama Lili", role: "mom", hair: "#3f2e3e", shirt: "#db2777", msg: "Selamat ulang tahun Nak! Doa terbaik dari Mama Lili untuk Nak Cheryl." },
+      { name: "Papa Nono", role: "dad", hair: "#334155", shirt: "#1d4ed8", msg: "Selamat ulang tahun Nak! Semoga Nak Cheryl selalu sehat dan sukacita." },
+      { name: "Nicko", role: "man", hair: "#111827", shirt: "#22c55e", msg: "Happy birthday Cece Cheryl! Traktirannya ditunggu ya Cece!" },
+      { name: "Ce Myl", role: "woman", hair: "#4a2c2a", shirt: "#c084fc", msg: "Happy birthday Cheryl sayang! Sehat-sehat dan bahagia terus!" },
+      { name: "Wici", role: "man", hair: "#1e293b", shirt: "#3b82f6", msg: "Selamat ulang tahun Cheryl! Panjang umur dan sukses selalu!" },
+      { name: "Leya", role: "kid", hair: "#3f2e3e", shirt: "#f43f5e", msg: "Happy birthday Tante Cheryl! Kue ulang tahunnya enak sekali!" },
+      { name: "Kay", role: "kid", hair: "#1f2937", shirt: "#38bdf8", msg: "Selamat ulang tahun Tante Cheryl! Semoga sehat terus!" },
+      { name: "Popo Fung", role: "oma", hair: "#e2e8f0", shirt: "#a855f7", msg: "Selamat ulang tahun Cheryl sayang, sehat dan bahagia selalu." },
+      { name: "Iko", role: "man", hair: "#111827", shirt: "#0d9488", msg: "Happy birthday Cece Cheryl! Sehat selalu dan makin sukses!" },
+      { name: "Rani", role: "woman", hair: "#3f2e3e", shirt: "#f472b6", msg: "Selamat ulang tahun Cheryl! Bahagia selalu bersama keluarga kecilmu!" },
+      { name: "Kaisan", role: "kid", hair: "#1f2937", shirt: "#facc15", msg: "Happy birthday Tante Cheryl!" },
+      { name: "Papa Simon", role: "dad", hair: "#475569", shirt: "#1e40af", msg: "Selamat ulang tahun Nak! Tuhan memberkati Nak Cheryl selalu." },
+      { name: "Mama Fanny", role: "mom", hair: "#3f2e3e", shirt: "#be185d", msg: "Selamat ulang tahun Nak Cheryl! Sehat selalu dan penuh sukacita ya Nak." },
+      { name: "Ce Pauline", role: "woman", hair: "#4a2c2a", shirt: "#e879f9", msg: "Happy birthday Cheryl! Makin diberkati dalam keluarga dan pekerjaan!" },
+      { name: "Hansen", role: "man", hair: "#1e293b", shirt: "#0284c7", msg: "Selamat ulang tahun Cheryl! Sukses dan sehat selalu!" },
+      { name: "Alicia", role: "kid", hair: "#3f2e3e", shirt: "#fb7185", msg: "Happy birthday Tante Cheryl!" },
+      { name: "Vale", role: "kid", hair: "#1f2937", shirt: "#60a5fa", msg: "Selamat ulang tahun Tante Cheryl!" },
+      { name: "Papa Iwan", role: "dad", hair: "#334155", shirt: "#0f766e", msg: "Selamat ulang tahun Nak! Semoga Nak Cheryl selalu dalam penyertaan Tuhan." },
+      { name: "Mama Muji", role: "mom", hair: "#3f2e3e", shirt: "#9333ea", msg: "Selamat ulang tahun Nak! Sehat dan bahagia terus ya Nak Cheryl." },
+      { name: "Myshel", role: "woman", hair: "#27272a", shirt: "#f43f5e", msg: "Happy birthday Cece Cheryl! Cece terbaik sedunia!" },
+      { name: "Vico", role: "man", hair: "#111827", shirt: "#2563eb", msg: "Happy birthday Cece Cheryl! Panjang umur dan sehat terus Cece!" },
+      { name: "Niko", role: "man", hair: "#1e293b", shirt: "#16a34a", msg: "Selamat ulang tahun Cece Cheryl! Sukses terus Cece!" }
+    ];
+
+    const SIM_BUILDINGS = [
+      {
+        id: "ballroom",
+        name: "🎂 GRAND BALLROOM ULTAH",
+        type: "ballroom",
+        x: 680, y: 120, w: 280, h: 130,
+        roof: "#be123c", wall: "#fff1f2",
+        outdoorNpcs: [],
+        indoorNpcs: GRAND_BALLROOM_NPCS
+      },
+      {
+        id: "home_cheryl",
+        name: "Rumah Cheryl, Cong & Katniss",
+        type: "house",
+        x: 160, y: 210, w: 170, h: 110,
+        roof: "#0d9488", wall: "#f0fdfa",
+        outdoorNpcs: [
+          { name: "Katniss", role: "kid", hair: "#451a03", shirt: "#f472b6", msg: "Mommy Cheryl! Ayo masuk ke dalam, Papa Cong sudah menunggu!" }
+        ],
+        indoorNpcs: [
+          { name: "Cong", role: "husband", hair: "#1e293b", shirt: "#0ea5e9", msg: "Selamat datang di rumah sayang! Hari ini seluruh kota Makassar merayakan ulang tahunmu." },
+          { name: "Katniss", role: "kid", hair: "#451a03", shirt: "#f472b6", msg: "Mommy Cheryl adalah Mommy paling hebat!" }
+        ]
+      },
+      {
+        id: "toko_soffrona",
+        name: "Toko Soffrona",
+        type: "shop",
+        x: 410, y: 210, w: 170, h: 110,
+        roof: "#d97706", wall: "#fffbeb",
+        outdoorNpcs: [],
+        indoorNpcs: [
+          { name: "Ci Herni", role: "woman", hair: "#3f2e3e", shirt: "#14b8a6", msg: "Halo Cheryl! Selamat datang di Toko Soffrona, semoga harimu menyenangkan!" },
+          { name: "Rima", role: "woman", hair: "#1e1b4b", shirt: "#f97316", msg: "Selamat ulang tahun Cheryl! Mampir lihat koleksi terbaru di Toko Soffrona ya!" }
+        ]
+      },
+      {
+        id: "rumah_ceng",
+        name: "Rumah Ceng, Chelsea & Tasya",
+        type: "house",
+        x: 1050, y: 210, w: 180, h: 110,
+        roof: "#9333ea", wall: "#faf5ff",
+        outdoorNpcs: [
+          { name: "Tasya", role: "woman", hair: "#4a2c2a", shirt: "#f59e0b", msg: "Hai Cheryl! Ceng dan Chelsea ada di dalam ruang tamu!" }
+        ],
+        indoorNpcs: [
+          { name: "Ceng", role: "woman", hair: "#3f2e3e", shirt: "#a855f7", msg: "Cheryl! Kita lagi siap-siap buat acara ulang tahunmu nanti malam!" },
+          { name: "Chelsea", role: "woman", hair: "#1f2937", shirt: "#ec4899", msg: "Happy birthday Cheryl! Duduk dulu yuk!" },
+          { name: "Tasya", role: "woman", hair: "#4a2c2a", shirt: "#f59e0b", msg: "Nanti kita semua kumpul di Grand Ballroom jam 00:00 WITA ya!" }
+        ]
+      },
+      {
+        id: "kantor_notaris",
+        name: "Kantor Notaris",
+        type: "office",
+        x: 1310, y: 210, w: 180, h: 110,
+        roof: "#1d4ed8", wall: "#eff6ff",
+        outdoorNpcs: [],
+        indoorNpcs: [
+          { name: "Pa Maikel", role: "man", hair: "#1f2937", shirt: "#0284c7", msg: "Selamat datang di Kantor Notaris, Cheryl! Semua berkas aman terkendali." },
+          { name: "Juo", role: "man", hair: "#111827", shirt: "#10b981", msg: "Halo Cheryl! Selamat ulang tahun ya!" }
+        ]
+      },
+      {
+        id: "gereja_ifgf",
+        name: "Gereja IFGF Makassar",
+        type: "church",
+        x: 160, y: 470, w: 190, h: 120,
+        roof: "#4f46e5", wall: "#eef2ff",
+        outdoorNpcs: [],
+        indoorNpcs: [
+          { name: "Pastor Jacob", role: "man", hair: "#334155", shirt: "#4f46e5", msg: "Tuhan memberkati Novita Cheryl di usia yang baru, menjadi terang dan berkat bagi banyak orang." }
+        ]
+      },
+      {
+        id: "rumah_papa_steven",
+        name: "Rumah Papa Steven & Mama Onya",
+        type: "house",
+        x: 420, y: 470, w: 180, h: 115,
+        roof: "#e11d48", wall: "#fff1f2",
+        outdoorNpcs: [
+          { name: "Stella", role: "woman", hair: "#27272a", shirt: "#fb7185", msg: "Cece Cheryl! Mama Onya dan Papa Steven ada di dalam!" }
+        ],
+        indoorNpcs: [
+          { name: "Mama Onya", role: "mom", hair: "#334155", shirt: "#e11d48", msg: "Selamat ulang tahun Nak! Mama selalu doakan yang terbaik untuk Nak Cheryl." },
+          { name: "Papa Steven", role: "dad", hair: "#475569", shirt: "#2563eb", msg: "Selamat ulang tahun Nak! Semoga Nak Cheryl selalu sehat dan diberkati." },
+          { name: "Stella", role: "woman", hair: "#27272a", shirt: "#fb7185", msg: "Happy birthday Cece Cheryl! Stella sayang Cece!" }
+        ]
+      },
+      {
+        id: "rumah_3_oma",
+        name: "Rumah Oma Bau, Grandma & Oma Ca'",
+        type: "house",
+        x: 680, y: 470, w: 190, h: 115,
+        roof: "#7c3aed", wall: "#f5f3ff",
+        outdoorNpcs: [],
+        indoorNpcs: [
+          { name: "Oma Bau", role: "oma", hair: "#e2e8f0", shirt: "#8b5cf6", msg: "Cucu Oma sudah datang! Selamat ulang tahun Cheryl sayang." },
+          { name: "Grandma", role: "oma", hair: "#f1f5f9", shirt: "#06b6d4", msg: "God bless you always, Cheryl!" },
+          { name: "Oma Ca'", role: "oma", hair: "#cbd5e1", shirt: "#ec4899", msg: "Sehat selalu ya cucuku Cheryl!" }
+        ]
+      },
+      {
+        id: "rumah_papa_nono",
+        name: "Rumah Papa Nono & Mama Lili",
+        type: "house",
+        x: 950, y: 470, w: 180, h: 115,
+        roof: "#059669", wall: "#ecfdf5",
+        outdoorNpcs: [
+          { name: "Nicko", role: "man", hair: "#111827", shirt: "#22c55e", msg: "Hai Cece Cheryl! Mama Lili sama Papa Nono lagi di ruang tamu." }
+        ],
+        indoorNpcs: [
+          { name: "Mama Lili", role: "mom", hair: "#3f2e3e", shirt: "#db2777", msg: "Selamat ulang tahun Nak! Panjang umur dan bahagia selalu ya Nak." },
+          { name: "Papa Nono", role: "dad", hair: "#334155", shirt: "#1d4ed8", msg: "Selamat ulang tahun Nak Cheryl! Tuhan memberkati setiap rencanamu." },
+          { name: "Nicko", role: "man", hair: "#111827", shirt: "#22c55e", msg: "Happy birthday Cece Cheryl!" }
+        ]
+      },
+      {
+        id: "rumah_papa_iwan",
+        name: "Rumah Papa Iwan & Mama Muji",
+        type: "house",
+        x: 1220, y: 470, w: 190, h: 115,
+        roof: "#0284c7", wall: "#f0f9ff",
+        outdoorNpcs: [
+          { name: "Vico", role: "man", hair: "#111827", shirt: "#2563eb", msg: "Cece Cheryl datang! Myshel sama Niko juga ada di dalam!" }
+        ],
+        indoorNpcs: [
+          { name: "Papa Iwan", role: "dad", hair: "#334155", shirt: "#0f766e", msg: "Selamat ulang tahun Nak! Sukses dan sehat selalu Nak Cheryl." },
+          { name: "Mama Muji", role: "mom", hair: "#3f2e3e", shirt: "#9333ea", msg: "Selamat ulang tahun Nak Cheryl sayang!" },
+          { name: "Myshel", role: "woman", hair: "#27272a", shirt: "#f43f5e", msg: "Happy birthday Cece Cheryl!" },
+          { name: "Vico", role: "man", hair: "#111827", shirt: "#2563eb", msg: "Selamat ulang tahun Cece!" },
+          { name: "Niko", role: "man", hair: "#1e293b", shirt: "#16a34a", msg: "HBD Cece Cheryl!" }
+        ]
+      },
+      {
+        id: "rumah_ce_myl",
+        name: "Rumah Ce Myl & Wici",
+        type: "house",
+        x: 160, y: 740, w: 180, h: 110,
+        roof: "#c026d3", wall: "#fdf4ff",
+        outdoorNpcs: [],
+        indoorNpcs: [
+          { name: "Ce Myl", role: "woman", hair: "#4a2c2a", shirt: "#c084fc", msg: "Cheryl! Selamat ulang tahun ya, ayo main sama Leya dan Kay!" },
+          { name: "Wici", role: "man", hair: "#1e293b", shirt: "#3b82f6", msg: "Selamat ulang tahun Cheryl!" },
+          { name: "Leya", role: "kid", hair: "#3f2e3e", shirt: "#f43f5e", msg: "Happy birthday Tante Cheryl!" },
+          { name: "Kay", role: "kid", hair: "#1f2937", shirt: "#38bdf8", msg: "Halo Tante Cheryl, selamat ulang tahun!" },
+          { name: "Popo Fung", role: "oma", hair: "#e2e8f0", shirt: "#a855f7", msg: "Selamat ulang tahun Cheryl sayang." }
+        ]
+      },
+      {
+        id: "rumah_iko",
+        name: "Rumah Iko & Rani",
+        type: "house",
+        x: 410, y: 740, w: 170, h: 110,
+        roof: "#0d9488", wall: "#f0fdfa",
+        outdoorNpcs: [],
+        indoorNpcs: [
+          { name: "Iko", role: "man", hair: "#111827", shirt: "#0d9488", msg: "Happy birthday Cece Cheryl! Kaisan senang sekali dikunjungi Cece." },
+          { name: "Rani", role: "woman", hair: "#3f2e3e", shirt: "#f472b6", msg: "Selamat ulang tahun Cheryl!" },
+          { name: "Kaisan", role: "kid", hair: "#1f2937", shirt: "#facc15", msg: "Happy birthday Tante Cheryl!" }
+        ]
+      },
+      {
+        id: "rumah_papa_simon",
+        name: "Rumah Papa Simon & Mama Fanny",
+        type: "house",
+        x: 650, y: 740, w: 180, h: 110,
+        roof: "#1e40af", wall: "#eff6ff",
+        outdoorNpcs: [],
+        indoorNpcs: [
+          { name: "Papa Simon", role: "dad", hair: "#475569", shirt: "#1e40af", msg: "Selamat ulang tahun Nak! Tuhan memberkati keluarga kecil Nak Cheryl selalu." },
+          { name: "Mama Fanny", role: "mom", hair: "#3f2e3e", shirt: "#be185d", msg: "Selamat ulang tahun Nak Cheryl sayang, sehat dan bahagia selalu ya Nak." }
+        ]
+      },
+      {
+        id: "rumah_ce_pauline",
+        name: "Rumah Ce Pauline & Hansen",
+        type: "house",
+        x: 900, y: 740, w: 180, h: 110,
+        roof: "#db2777", wall: "#fdf2f8",
+        outdoorNpcs: [],
+        indoorNpcs: [
+          { name: "Ce Pauline", role: "woman", hair: "#4a2c2a", shirt: "#e879f9", msg: "Happy birthday Cheryl! Alicia dan Vale sudah menunggu dari tadi!" },
+          { name: "Hansen", role: "man", hair: "#1e293b", shirt: "#0284c7", msg: "Selamat ulang tahun Cheryl!" },
+          { name: "Alicia", role: "kid", hair: "#3f2e3e", shirt: "#fb7185", msg: "Happy birthday Tante Cheryl!" },
+          { name: "Vale", role: "kid", hair: "#1f2937", shirt: "#60a5fa", msg: "Selamat ulang tahun Tante Cheryl!" }
+        ]
+      },
+      {
+        id: "mall_trans",
+        name: "Mall Trans Studio (TSM)",
+        type: "mall",
+        x: 1150, y: 720, w: 210, h: 135,
+        roof: "#0369a1", wall: "#e0f2fe",
+        outdoorNpcs: [
+          { name: "Rina", role: "woman", hair: "#1f2937", shirt: "#38bdf8", msg: "Ramai sekali pengunjung di Mall Trans Makassar hari ini!" },
+          { name: "Andi", role: "man", hair: "#111827", shirt: "#f59e0b", msg: "Selamat jalan-jalan di Trans Studio Mall Makassar!" }
+        ],
+        indoorNpcs: [
+          { name: "Siska", role: "woman", hair: "#3f2e3e", shirt: "#ec4899", msg: "Lagi antre minuman boba di atrium TSM nih!" },
+          { name: "Budi", role: "man", hair: "#1e293b", shirt: "#10b981", msg: "Wah suasana Mall Trans meriah sekali!" },
+          { name: "Dina", role: "woman", hair: "#4a2c2a", shirt: "#a855f7", msg: "Banyak promo ulang tahun di gerai fashion TSM!" },
+          { name: "Fajar", role: "man", hair: "#111827", shirt: "#ef4444", msg: "Habis main di area arcade TSM seru banget!" },
+          { name: "Ibu Maya", role: "mom", hair: "#334155", shirt: "#14b8a6", msg: "Selamat berbelanja di Trans Studio Mall Makassar!" },
+          { name: "Rafi", role: "kid", hair: "#1f2937", shirt: "#facc15", msg: "Asyik jalan-jalan ke mall!" }
+        ]
+      },
+      {
+        id: "mall_mari",
+        name: "Mall Ratu Indah (MaRI)",
+        type: "mall",
+        x: 1410, y: 720, w: 210, h: 135,
+        roof: "#047857", wall: "#d1fae5",
+        outdoorNpcs: [
+          { name: "Nadia", role: "woman", hair: "#3f2e3e", shirt: "#34d399", msg: "Mall MaRI selalu jadi tempat nongkrong favorit warga Makassar!" },
+          { name: "Reza", role: "man", hair: "#111827", shirt: "#6366f1", msg: "Halo! Selamat datang di Mall Ratu Indah!" }
+        ],
+        indoorNpcs: [
+          { name: "Putri", role: "woman", hair: "#4a2c2a", shirt: "#f472b6", msg: "Lagi ngopi santai di atrium Mall MaRI!" },
+          { name: "Hendra", role: "man", hair: "#1e293b", shirt: "#0ea5e9", msg: "Suasana Mall MaRI sore ini ramai dan nyaman." },
+          { name: "Clara", role: "woman", hair: "#27272a", shirt: "#f59e0b", msg: "Banyak pengunjung mampir ke kafe dan butik MaRI!" },
+          { name: "Dimas", role: "man", hair: "#111827", shirt: "#22c55e", msg: "Selamat berbelanja di MaRI Makassar!" },
+          { name: "Tante Melly", role: "mom", hair: "#334155", shirt: "#e11d48", msg: "Selamat ulang tahun ya kalau lagi merayakan hari spesial!" },
+          { name: "Kenzo", role: "kid", hair: "#1f2937", shirt: "#38bdf8", msg: "Es krim di MaRI enak!" }
+        ]
+      }
+    ];
+
+    // Simulation Runtime State
+    const WORLD_W = 1740;
+    const WORLD_H = 1000;
+    const ROOM_W = 900;
+    const ROOM_H = 600;
+
+    let simCanvas = null;
+    let simCtx = null;
+    let simAnimId = null;
+    let currentScene = "city"; // "city" or building id
+    let activeNpcs = [];
+    let keysDown = {};
+
+    const player = {
+      name: "Cheryl",
+      x: 245,
+      y: 350,
+      speed: 3.4,
+      dir: "down",
+      walkFrame: 0,
+      hair: "#2b1b17",
+      shirt: "#00f5d4"
+    };
+
+    const cars = [
+      { x: 100, y: 392, speed: 2.2, color: "#ef4444", dir: 1 },
+      { x: 1200, y: 416, speed: -2.5, color: "#38bdf8", dir: -1 },
+      { x: 500, y: 652, speed: 2.0, color: "#facc15", dir: 1 },
+      { x: 1400, y: 676, speed: -2.3, color: "#a855f7", dir: -1 }
+    ];
+
+    function getWitaStatus() {
+      const now = new Date();
+      const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+      const wita = new Date(utcMs + 8 * 3600000);
+      const target = new Date(Date.UTC(2026, 11, 1, 0, 0, 0)); // Dec 1, 2026 00:00 WITA (represented in shifted frame)
+      const witaShifted = new Date(Date.UTC(
+        wita.getFullYear(), wita.getMonth(), wita.getDate(),
+        wita.getHours(), wita.getMinutes(), wita.getSeconds()
+      ));
+      const diff = target.getTime() - witaShifted.getTime();
+      const isUnlocked = diff <= 0;
+      const pad = (n) => String(n).padStart(2, "0");
+      const timeStr = `${pad(wita.getHours())}:${pad(wita.getMinutes())}:${pad(wita.getSeconds())} WITA`;
+      let countdownStr = "TERBUKA SEKARANG!";
+      if (!isUnlocked) {
+        const hrs = Math.floor(diff / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+        countdownStr = `${pad(hrs)}j ${pad(mins)}m ${pad(secs)}d`;
+      }
+      return { isUnlocked, timeStr, countdownStr };
+    }
+
+    function openCityGameModal() {
+      const modal = document.getElementById("cityGameModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      simCanvas = document.getElementById("simCanvas");
+      simCtx = simCanvas.getContext("2d");
+      resizeSimCanvas();
+      buildCityNpcs();
+      renderDirectoryList();
+      if (!simAnimId) {
+        simLoop();
+      }
+    }
+
+    function closeCityGameModal() {
+      const modal = document.getElementById("cityGameModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      if (simAnimId) {
+        cancelAnimationFrame(simAnimId);
+        simAnimId = null;
+      }
+    }
+
+    function resizeSimCanvas() {
+      if (!simCanvas) return;
+      simCanvas.width = simCanvas.clientWidth || window.innerWidth;
+      simCanvas.height = simCanvas.clientHeight || (window.innerHeight - 60);
+    }
+    window.addEventListener("resize", resizeSimCanvas);
+
+    function setKey(k, state) {
+      keysDown[k] = state;
+    }
+
+    window.addEventListener("keydown", (e) => {
+      keysDown[e.key] = true;
+      if (e.key === " " && !document.getElementById("cityGameModal").classList.contains("hidden")) {
+        e.preventDefault();
+        triggerInteract();
+      }
+      if (e.key === "Escape") closeDialogue();
+    });
+    window.addEventListener("keyup", (e) => {
+      keysDown[e.key] = false;
+    });
+
+    function buildCityNpcs() {
+      activeNpcs = [];
+      SIM_BUILDINGS.forEach((b) => {
+        (b.outdoorNpcs || []).forEach((npc, idx) => {
+          activeNpcs.push({
+            ...npc,
+            x: b.x + 35 + idx * 45,
+            y: b.y + b.h + 24,
+            minX: b.x,
+            maxX: b.x + b.w,
+            minY: b.y + b.h + 10,
+            maxY: b.y + b.h + 45,
+            vx: (Math.random() - 0.5) * 0.9,
+            vy: (Math.random() - 0.5) * 0.5,
+            walkFrame: Math.random() * 10
+          });
+        });
+      });
+    }
+
+    function enterBuilding(b) {
+      if (b.id === "ballroom") {
+        const wita = getWitaStatus();
+        if (!wita.isUnlocked) {
+          openDialogue(
+            "Penjaga Grand Ballroom",
+            `Pintu Grand Ballroom Perayaan Ulang Tahun Novita Cheryl masih terkunci! Pintu akan terbuka otomatis tepat pada 01 Desember pukul 00:00 WITA (Sisa waktu: ${wita.countdownStr}).`
+          );
+          return;
+        }
+      }
+
+      currentScene = b.id;
+      player.x = ROOM_W / 2;
+      player.y = ROOM_H - 75;
+      document.getElementById("locationBadge").textContent = `🏠 ${b.name}`;
+      document.getElementById("exitBuildingBtn").classList.remove("hidden");
+
+      const list = b.indoorNpcs || [];
+      const cols = b.id === "ballroom" ? 8 : 4;
+      activeNpcs = list.map((npc, i) => {
+        const col = i % cols;
+        const row = Math.floor(i / cols);
+        const startX = b.id === "ballroom" ? 130 + col * 90 : 190 + col * 165;
+        const startY = b.id === "ballroom" ? 150 + row * 75 : 190 + row * 115;
+        return {
+          ...npc,
+          x: startX,
+          y: startY,
+          minX: 90,
+          maxX: ROOM_W - 90,
+          minY: 120,
+          maxY: ROOM_H - 110,
+          vx: (Math.random() - 0.5) * 1.1,
+          vy: (Math.random() - 0.5) * 1.1,
+          walkFrame: i * 1.3
+        };
+      });
+
+      openDialogue(b.name, `Kamu memasuki ${b.name}. Dekati warga dan tekan SAPA / MASUK untuk mengobrol!`);
+    }
+
+    function exitBuilding() {
+      const prev = SIM_BUILDINGS.find((b) => b.id === currentScene);
+      currentScene = "city";
+      if (prev) {
+        player.x = prev.x + prev.w / 2;
+        player.y = prev.y + prev.h + 38;
+      }
+      document.getElementById("locationBadge").textContent = "📍 Peta Kota Makassar";
+      document.getElementById("exitBuildingBtn").classList.add("hidden");
+      buildCityNpcs();
+      closeDialogue();
+    }
+
+    function triggerInteract() {
+      // 1. Check nearby NPC
+      for (const npc of activeNpcs) {
+        const dist = Math.hypot(player.x - npc.x, player.y - npc.y);
+        if (dist < 56) {
+          openDialogue(npc.name, npc.msg);
+          return;
+        }
+      }
+
+      // 2. If in city, check nearby building door
+      if (currentScene === "city") {
+        for (const b of SIM_BUILDINGS) {
+          const doorX = b.x + b.w / 2;
+          const doorY = b.y + b.h;
+          if (Math.hypot(player.x - doorX, player.y - doorY) < 68) {
+            enterBuilding(b);
+            return;
+          }
+        }
+      } else {
+        // 3. If inside building and near bottom exit door
+        if (Math.hypot(player.x - ROOM_W / 2, player.y - (ROOM_H - 40)) < 65) {
+          exitBuilding();
+        }
+      }
+    }
+
+    function openDialogue(speaker, text) {
+      document.getElementById("dialogueSpeaker").textContent = speaker;
+      document.getElementById("dialogueText").textContent = text;
+      document.getElementById("dialogueBox").classList.remove("hidden");
+    }
+
+    function closeDialogue() {
+      document.getElementById("dialogueBox").classList.add("hidden");
+    }
+
+    function toggleDirectoryDrawer() {
+      document.getElementById("directoryDrawer").classList.toggle("hidden");
+    }
+
+    function renderDirectoryList() {
+      const el = document.getElementById("directoryList");
+      el.innerHTML = SIM_BUILDINGS.map((b) => `
+        <button
+          onclick="teleportToBuilding('${b.id}')"
+          class="w-full rounded-xl border border-slate-800 bg-slate-900/90 px-3 py-2 text-left transition hover:border-cyber-neon"
+        >
+          <div class="font-bold text-white">${b.name}</div>
+          <div class="text-[10px] text-slate-400">${(b.indoorNpcs || []).length} warga di dalam</div>
+        </button>
+      `).join("");
+    }
+
+    function teleportToBuilding(id) {
+      const b = SIM_BUILDINGS.find((item) => item.id === id);
+      if (!b) return;
+      currentScene = "city";
+      document.getElementById("exitBuildingBtn").classList.add("hidden");
+      document.getElementById("locationBadge").textContent = "📍 Peta Kota Makassar";
+      buildCityNpcs();
+      player.x = b.x + b.w / 2;
+      player.y = b.y + b.h + 36;
+      toggleDirectoryDrawer();
+      showToast(`📍 Menuju depan ${b.name}`);
+    }
+
+    // =========================================================
+    // 7. HARVEST-STYLE 2.5D RENDERING & ANIMATION LOOP
+    // =========================================================
+    function drawHumanCharacter(ctx, c, isPlayer = false) {
+      const swing = Math.sin(c.walkFrame) * 4;
+      ctx.save();
+      ctx.translate(c.x, c.y);
+
+      // Ground Shadow
+      ctx.fillStyle = "rgba(0,0,0,0.28)";
+      ctx.beginPath();
+      ctx.ellipse(0, 14, 11, 5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Legs
+      ctx.fillStyle = "#1e293b";
+      ctx.fillRect(-6, 4 + swing * 0.5, 4.5, 10);
+      ctx.fillRect(1.5, 4 - swing * 0.5, 4.5, 10);
+
+      // Torso / Shirt
+      ctx.fillStyle = c.shirt || "#38bdf8";
+      ctx.beginPath();
+      ctx.roundRect(-8, -8, 16, 14, 4);
+      ctx.fill();
+
+      // Arms
+      ctx.fillStyle = "#fed7aa";
+      ctx.fillRect(-11, -6 - swing * 0.5, 3.5, 9);
+      ctx.fillRect(7.5, -6 + swing * 0.5, 3.5, 9);
+
+      // Head
+      ctx.fillStyle = "#ffedd5";
+      ctx.beginPath();
+      ctx.arc(0, -16, 9.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Hair & Oma Bun
+      ctx.fillStyle = c.hair || "#1e293b";
+      ctx.beginPath();
+      ctx.arc(0, -18, 10, Math.PI, 0);
+      ctx.fill();
+      if (c.role === "oma") {
+        ctx.beginPath();
+        ctx.arc(0, -28, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (c.role === "woman" || isPlayer) {
+        ctx.fillRect(-10, -18, 3.5, 11);
+        ctx.fillRect(6.5, -18, 3.5, 11);
+      }
+
+      // Eyes
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(-4, -17, 2, 2.5);
+      ctx.fillRect(2, -17, 2, 2.5);
+
+      // Name Tag Pill
+      ctx.font = "bold 10px sans-serif";
+      const tw = ctx.measureText(c.name).width;
+      ctx.fillStyle = isPlayer ? "rgba(0, 245, 212, 0.92)" : "rgba(15, 23, 42, 0.82)";
+      ctx.beginPath();
+      ctx.roundRect(-tw / 2 - 5, -42, tw + 10, 14, 5);
+      ctx.fill();
+
+      ctx.fillStyle = isPlayer ? "#020617" : "#f8fafc";
+      ctx.textAlign = "center";
+      ctx.fillText(c.name, 0, -32);
+
+      ctx.restore();
+    }
+
+    function drawBuilding25D(ctx, b, wita) {
+      ctx.save();
+      // Shadow
+      ctx.fillStyle = "rgba(0,0,0,0.22)";
+      ctx.fillRect(b.x + 8, b.y + 10, b.w, b.h);
+
+      // Wall
+      ctx.fillStyle = b.wall;
+      ctx.fillRect(b.x, b.y + 34, b.w, b.h - 34);
+      ctx.strokeStyle = "#334155";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(b.x, b.y + 34, b.w, b.h - 34);
+
+      // Pitched Roof
+      ctx.fillStyle = b.roof;
+      ctx.beginPath();
+      ctx.moveTo(b.x - 8, b.y + 38);
+      ctx.lineTo(b.x + 16, b.y);
+      ctx.lineTo(b.x + b.w - 16, b.y);
+      ctx.lineTo(b.x + b.w + 8, b.y + 38);
+      ctx.closePath();
+      ctx.fill();
+
+      // Door
+      const doorX = b.x + b.w / 2 - 16;
+      const doorY = b.y + b.h - 38;
+      ctx.fillStyle = b.id === "ballroom" && !wita.isUnlocked ? "#991b1b" : "#78350f";
+      ctx.fillRect(doorX, doorY, 32, 38);
+
+      // Windows
+      ctx.fillStyle = "#bae6fd";
+      ctx.fillRect(b.x + 22, b.y + 52, 26, 22);
+      ctx.fillRect(b.x + b.w - 48, b.y + 52, 26, 22);
+
+      // Signboard
+      ctx.fillStyle = "rgba(15, 23, 42, 0.9)";
+      ctx.beginPath();
+      ctx.roundRect(b.x + 10, b.y + 8, b.w - 20, 22, 6);
+      ctx.fill();
+
+      ctx.fillStyle = b.id === "ballroom" ? "#fde047" : "#ffffff";
+      ctx.font = "bold 11px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(b.name, b.x + b.w / 2, b.y + 23);
+
+      // Lock Badge on Grand Ballroom before 00:00 WITA
+      if (b.id === "ballroom" && !wita.isUnlocked) {
+        ctx.fillStyle = "#dc2626";
+        ctx.beginPath();
+        ctx.roundRect(b.x + b.w / 2 - 75, b.y + b.h - 22, 150, 20, 6);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 10px monospace";
+        ctx.fillText(`🔒 BUKA 00:00 (${wita.countdownStr})`, b.x + b.w / 2, b.y + b.h - 8);
+      }
+
+      ctx.restore();
+    }
+
+    function drawRoomInterior(ctx, b) {
+      // Wooden / Marble Floor
+      ctx.fillStyle = b.id === "ballroom" ? "#fdf2f8" : b.type === "mall" ? "#f1f5f9" : "#fef3c7";
+      ctx.fillRect(40, 60, ROOM_W - 80, ROOM_H - 100);
+
+      // Walls
+      ctx.fillStyle = b.roof;
+      ctx.fillRect(40, 40, ROOM_W - 80, 45);
+      ctx.strokeStyle = "#1e293b";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(40, 40, ROOM_W - 80, ROOM_H - 80);
+
+      // Props by building type
+      if (b.id === "ballroom") {
+        // Red Carpet & Birthday Stage
+        ctx.fillStyle = "#e11d48";
+        ctx.fillRect(ROOM_W / 2 - 45, 95, 90, ROOM_H - 150);
+        ctx.fillStyle = "#fde047";
+        ctx.fillRect(ROOM_W / 2 - 120, 92, 240, 36);
+        ctx.fillStyle = "#1e1b4b";
+        ctx.font = "bold 13px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("🎂 HAPPY BIRTHDAY NOVITA CHERYL 🎂", ROOM_W / 2, 115);
+      } else if (b.type === "mall") {
+        // Store booths & Fountain
+        ctx.fillStyle = "#0284c7";
+        ctx.fillRect(80, 95, 180, 45);
+        ctx.fillStyle = "#db2777";
+        ctx.fillRect(ROOM_W - 260, 95, 180, 45);
+        ctx.fillStyle = "#38bdf8";
+        ctx.beginPath();
+        ctx.arc(ROOM_W / 2, ROOM_H / 2, 42, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (b.type === "church") {
+        // Altar & Cross
+        ctx.fillStyle = "#78350f";
+        ctx.fillRect(ROOM_W / 2 - 60, 95, 120, 35);
+        ctx.fillStyle = "#facc15";
+        ctx.fillRect(ROOM_W / 2 - 4, 52, 8, 28);
+        ctx.fillRect(ROOM_W / 2 - 12, 60, 24, 7);
+      } else if (b.type === "office" || b.type === "shop") {
+        // Desks & Shelves
+        ctx.fillStyle = "#92400e";
+        ctx.fillRect(100, 105, 160, 36);
+        ctx.fillRect(ROOM_W - 260, 105, 160, 36);
+      } else {
+        // House Sofa, Carpet, Bed
+        ctx.fillStyle = "#fda4af";
+        ctx.fillRect(100, 110, 110, 55);
+        ctx.fillStyle = "#6366f1";
+        ctx.fillRect(ROOM_W - 220, 110, 120, 45);
+      }
+
+      // Exit Mat
+      ctx.fillStyle = "#f59e0b";
+      ctx.fillRect(ROOM_W / 2 - 40, ROOM_H - 52, 80, 14);
+      ctx.fillStyle = "#000000";
+      ctx.font = "bold 10px monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("PINTU KELUAR", ROOM_W / 2, ROOM_H - 42);
+    }
+
+    function simLoop() {
+      if (!simCtx || !simCanvas) return;
+      const wita = getWitaStatus();
+      document.getElementById("witaClockHud").textContent =
+        `🕒 ${wita.timeStr} • Ballroom 00:00 WITA: ${wita.countdownStr}`;
+
+      // Update Player Movement
+      let dx = 0;
+      let dy = 0;
+      if (keysDown["ArrowUp"] || keysDown["w"] || keysDown["W"]) dy -= player.speed;
+      if (keysDown["ArrowDown"] || keysDown["s"] || keysDown["S"]) dy += player.speed;
+      if (keysDown["ArrowLeft"] || keysDown["a"] || keysDown["A"]) dx -= player.speed;
+      if (keysDown["ArrowRight"] || keysDown["d"] || keysDown["D"]) dx += player.speed;
+
+      if (dx !== 0 || dy !== 0) {
+        player.x += dx;
+        player.y += dy;
+        player.walkFrame += 0.25;
+      }
+
+      const maxW = currentScene === "city" ? WORLD_W - 30 : ROOM_W - 65;
+      const minX = currentScene === "city" ? 30 : 65;
+      const maxH = currentScene === "city" ? WORLD_H - 30 : ROOM_H - 55;
+      const minY = currentScene === "city" ? 40 : 100;
+      player.x = Math.max(minX, Math.min(maxW, player.x));
+      player.y = Math.max(minY, Math.min(maxH, player.y));
+
+      // Update NPCs
+      activeNpcs.forEach((npc) => {
+        npc.x += npc.vx;
+        npc.y += npc.vy;
+        npc.walkFrame += 0.12;
+        if (npc.x < npc.minX || npc.x > npc.maxX) npc.vx *= -1;
+        if (npc.y < npc.minY || npc.y > npc.maxY) npc.vy *= -1;
+      });
+
+      // Clear Screen
+      simCtx.fillStyle = currentScene === "city" ? "#4ade80" : "#0f172a";
+      simCtx.fillRect(0, 0, simCanvas.width, simCanvas.height);
+
+      simCtx.save();
+      if (currentScene === "city") {
+        // Camera follow player
+        const camX = Math.max(0, Math.min(WORLD_W - simCanvas.width, player.x - simCanvas.width / 2));
+        const camY = Math.max(0, Math.min(WORLD_H - simCanvas.height, player.y - simCanvas.height / 2));
+        simCtx.translate(-camX, -camY);
+
+        // Grass Base
+        simCtx.fillStyle = "#65a30d";
+        simCtx.fillRect(0, 0, WORLD_W, WORLD_H);
+
+        // Asphalt Roads
+        simCtx.fillStyle = "#334155";
+        simCtx.fillRect(0, 380, WORLD_W, 56);
+        simCtx.fillRect(0, 640, WORLD_W, 56);
+        simCtx.fillRect(615, 250, 56, 700);
+        simCtx.fillRect(1085, 250, 56, 700);
+
+        // Road Markings
+        simCtx.strokeStyle = "#facc15";
+        simCtx.setLineDash([18, 14]);
+        simCtx.beginPath();
+        simCtx.moveTo(0, 408);
+        simCtx.lineTo(WORLD_W, 408);
+        simCtx.moveTo(0, 668);
+        simCtx.lineTo(WORLD_W, 668);
+        simCtx.stroke();
+        simCtx.setLineDash([]);
+
+        // Cars
+        cars.forEach((car) => {
+          car.x += car.speed;
+          if (car.x > WORLD_W + 60) car.x = -60;
+          if (car.x < -60) car.x = WORLD_W + 60;
+          simCtx.fillStyle = car.color;
+          simCtx.beginPath();
+          simCtx.roundRect(car.x, car.y, 42, 20, 5);
+          simCtx.fill();
+        });
+
+        // Buildings
+        SIM_BUILDINGS.forEach((b) => drawBuilding25D(simCtx, b, wita));
+      } else {
+        const offsetX = Math.max(0, (simCanvas.width - ROOM_W) / 2);
+        const offsetY = Math.max(0, (simCanvas.height - ROOM_H) / 2);
+        simCtx.translate(offsetX, offsetY);
+        const b = SIM_BUILDINGS.find((item) => item.id === currentScene);
+        if (b) drawRoomInterior(simCtx, b);
+      }
+
+      // Draw Y-Sorted Characters
+      const entities = [
+        ...activeNpcs.map((n) => ({ ...n, isPlayer: false })),
+        { ...player, isPlayer: true }
+      ].sort((a, b) => a.y - b.y);
+
+      entities.forEach((ent) => drawHumanCharacter(simCtx, ent, ent.isPlayer));
+      simCtx.restore();
+
+      simAnimId = requestAnimationFrame(simLoop);
+    }
+
+    // =========================================================
+    // 8. CONFETTI & TOAST HELPERS
+    // =========================================================
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(box._t);
+      box._t = setTimeout(() => box.classList.add("hidden"), 3500);
+    }
+
+    function triggerCyberConfetti() {
+      const colors = ["#00f5d4", "#ff2a85", "#fee440", "#9b5de5"];
+      for (let i = 0; i < 36; i++) {
+        const p = document.createElement("div");
+        p.style.position = "fixed";
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.top = "-12px";
+        p.style.width = "8px";
+        p.style.height = "8px";
+        p.style.borderRadius = "2px";
+        p.style.backgroundColor = colors[i % colors.length];
+        p.style.zIndex = "9999";
+        p.style.pointerEvents = "none";
+        p.style.transition = "transform 2.2s linear, opacity 2.2s ease-out";
+        document.body.appendChild(p);
+        requestAnimationFrame(() => {
+          p.style.transform = `translateY(105vh) rotate(${Math.random() * 720}deg)`;
+          p.style.opacity = "0";
+        });
+        setTimeout(() => p.remove(), 2300);
+      }
+    }
+
+    // Initialize Page
+    checkSavedVaultUnlock();
+    renderNftGrid();
+    renderVouchers();
+  </script>
+</body>
+</html>
