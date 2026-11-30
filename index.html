@@ -2,7 +2,7 @@
 <html lang="id" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Novita Cheryl • Genesis Birthday Drop #0112</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -38,6 +38,26 @@
         radial-gradient(circle at 15% 15%, rgba(155, 93, 229, 0.12), transparent 35%),
         radial-gradient(circle at 85% 80%, rgba(0, 245, 212, 0.1), transparent 35%);
       overflow-x: hidden;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
+    }
+    button, a, label {
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
+    }
+    input {
+      -webkit-user-select: text;
+      user-select: text;
+    }
+    #cityGameModal, #simCanvas, .dpad-btn, .game-action-btn {
+      touch-action: none !important;
+      -webkit-user-select: none !important;
+      user-select: none !important;
+      -webkit-touch-callout: none !important;
     }
     .holo-card {
       background: linear-gradient(135deg, rgba(25, 30, 48, 0.9), rgba(14, 17, 26, 0.95));
@@ -49,6 +69,7 @@
       transform: translateY(-4px);
       box-shadow: 0 12px 30px rgba(0, 245, 212, 0.18);
     }
+    /* Realistic Organic Candle Flame */
     @keyframes flameDance {
       0%, 100% { transform: translateX(-50%) scaleX(1) scaleY(1) rotate(-1.5deg); }
       25% { transform: translateX(-51%) scaleX(0.94) scaleY(1.07) rotate(2deg); }
@@ -403,7 +424,7 @@
   </div>
 
   <!-- FULLSCREEN MODAL: CHERYL & FRIENDS CITY SIMULATION GAME -->
-  <div id="cityGameModal" class="fixed inset-0 z-50 hidden flex-col bg-[#07090f]">
+  <div id="cityGameModal" class="fixed inset-0 z-50 hidden flex-col bg-[#07090f]" oncontextmenu="return false;">
     <!-- Top Game HUD -->
     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 bg-[#0d111c] px-4 py-2.5">
       <div class="flex items-center gap-3">
@@ -462,23 +483,59 @@
         <p id="dialogueText" class="mt-1.5 text-sm leading-relaxed text-white"></p>
       </div>
 
-      <!-- On-Screen D-Pad & Action Controls for Mobile/iPad -->
+      <!-- On-Screen D-Pad & Action Controls for Mobile/iPad (SVG Arrows + Anti-Callout/Zoom) -->
       <div class="pointer-events-none absolute bottom-4 left-4 right-4 flex items-end justify-between">
-        <div class="pointer-events-auto grid grid-cols-3 gap-1.5 rounded-2xl bg-black/50 p-2 backdrop-blur-sm">
+        <div
+          id="dpadContainer"
+          oncontextmenu="return false;"
+          class="pointer-events-auto grid grid-cols-3 gap-2 rounded-2xl border border-slate-700/70 bg-black/60 p-2.5 backdrop-blur-sm"
+        >
           <div></div>
-          <button onpointerdown="setKey('ArrowUp',true)" onpointerup="setKey('ArrowUp',false)" onpointerleave="setKey('ArrowUp',false)" class="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-800/90 text-lg active:bg-cyber-neon active:text-black">▲</button>
+          <button
+            type="button"
+            data-key="ArrowUp"
+            aria-label="Atas"
+            class="dpad-btn flex h-12 w-12 items-center justify-center rounded-xl bg-slate-800/95 text-white shadow active:bg-cyber-neon active:text-black"
+          >
+            <svg class="pointer-events-none h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5l8 12H4z"/></svg>
+          </button>
           <div></div>
-          <button onpointerdown="setKey('ArrowLeft',true)" onpointerup="setKey('ArrowLeft',false)" onpointerleave="setKey('ArrowLeft',false)" class="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-800/90 text-lg active:bg-cyber-neon active:text-black">◀</button>
-          <button onpointerdown="setKey('ArrowDown',true)" onpointerup="setKey('ArrowDown',false)" onpointerleave="setKey('ArrowDown',false)" class="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-800/90 text-lg active:bg-cyber-neon active:text-black">▼</button>
-          <button onpointerdown="setKey('ArrowRight',true)" onpointerup="setKey('ArrowRight',false)" onpointerleave="setKey('ArrowRight',false)" class="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-800/90 text-lg active:bg-cyber-neon active:text-black">▶</button>
+
+          <button
+            type="button"
+            data-key="ArrowLeft"
+            aria-label="Kiri"
+            class="dpad-btn flex h-12 w-12 items-center justify-center rounded-xl bg-slate-800/95 text-white shadow active:bg-cyber-neon active:text-black"
+          >
+            <svg class="pointer-events-none h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M5 12l12-8v16z"/></svg>
+          </button>
+          <button
+            type="button"
+            data-key="ArrowDown"
+            aria-label="Bawah"
+            class="dpad-btn flex h-12 w-12 items-center justify-center rounded-xl bg-slate-800/95 text-white shadow active:bg-cyber-neon active:text-black"
+          >
+            <svg class="pointer-events-none h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 19L4 7h16z"/></svg>
+          </button>
+          <button
+            type="button"
+            data-key="ArrowRight"
+            aria-label="Kanan"
+            class="dpad-btn flex h-12 w-12 items-center justify-center rounded-xl bg-slate-800/95 text-white shadow active:bg-cyber-neon active:text-black"
+          >
+            <svg class="pointer-events-none h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M19 12L7 4v16z"/></svg>
+          </button>
         </div>
 
         <div class="pointer-events-auto flex flex-col gap-2">
           <button
-            onclick="triggerInteract()"
-            class="rounded-2xl bg-gradient-to-r from-cyber-neon to-emerald-400 px-5 py-3.5 font-mono text-xs font-bold text-slate-950 shadow-lg active:scale-95"
+            type="button"
+            id="interactTouchBtn"
+            oncontextmenu="return false;"
+            class="game-action-btn flex items-center gap-2 rounded-2xl bg-gradient-to-r from-cyber-neon to-emerald-400 px-5 py-3.5 font-mono text-xs font-bold text-slate-950 shadow-lg active:scale-95"
           >
-            💬 SAPA / MASUK (SPACE)
+            <svg class="pointer-events-none h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+            <span class="pointer-events-none">SAPA / MASUK</span>
           </button>
         </div>
       </div>
@@ -842,7 +899,7 @@
                     : "border border-slate-700 bg-slate-900/90 text-slate-200 hover:border-lime-400 hover:text-lime-300"
                 }"
               >
-                ${isUsed ? "✓ MINTED (CLAIMED)" : "✦ MINT VOUCHER"}
+                ${isUsed ? "MINTED ✓ (CLAIMED)" : "✦ MINT VOUCHER"}
               </button>
               <p class="mt-1.5 text-center font-mono text-[10px] ${isUsed ? "text-lime-300/90" : "text-slate-500"}">
                 TX HASH: ${v.tx}
@@ -1087,8 +1144,11 @@
         roof: "#d97706", wall: "#fffbeb",
         outdoorNpcs: [],
         indoorNpcs: [
-          { name: "Ci Herni", role: "woman", hair: "#3f2e3e", shirt: "#14b8a6", msg: "Halo Cheryl! Selamat datang di Toko Soffrona, semoga harimu menyenangkan!" },
-          { name: "Rima", role: "woman", hair: "#1e1b4b", shirt: "#f97316", msg: "Selamat ulang tahun Cheryl! Mampir lihat koleksi terbaru di Toko Soffrona ya!" }
+          { name: "Staff Toko Soffrona", role: "woman", hair: "#1e293b", shirt: "#d97706", msg: "Selamat datang di Toko Soffrona, Kak Cheryl! Silakan lihat-lihat koleksi kami, ada yang bisa dibantu?" },
+          { name: "Kasir Toko Soffrona", role: "woman", hair: "#3f2e3e", shirt: "#b45309", msg: "Selamat datang di Toko Soffrona, Kak Cheryl! Silakan lihat-lihat koleksi kami." },
+          { name: "Pembeli (Lia)", role: "woman", hair: "#4a2c2a", shirt: "#38bdf8", msg: "Lagi lihat-lihat koleksi terbaru di Toko Soffrona, modelnya bagus-bagus!" },
+          { name: "Pengunjung (Rian)", role: "man", hair: "#111827", shirt: "#10b981", msg: "Wah barang di Toko Soffrona lengkap banget, bingung pilih yang mana." },
+          { name: "Pembeli (Tari)", role: "woman", hair: "#27272a", shirt: "#f472b6", msg: "Cuma lagi jalan-jalan santai sambil cuci mata di toko ini." }
         ]
       },
       {
@@ -1354,6 +1414,7 @@
       const modal = document.getElementById("cityGameModal");
       modal.classList.add("hidden");
       modal.classList.remove("flex");
+      keysDown = {};
       if (simAnimId) {
         cancelAnimationFrame(simAnimId);
         simAnimId = null;
@@ -1371,6 +1432,59 @@
       keysDown[k] = state;
     }
 
+    function clearAllKeys() {
+      keysDown = {};
+    }
+
+    // Bind robust pointer & touch listeners on D-Pad and action buttons to prevent Safari callout & zoom
+    function setupTouchControls() {
+      const dpadButtons = document.querySelectorAll(".dpad-btn");
+      dpadButtons.forEach((btn) => {
+        const keyName = btn.getAttribute("data-key");
+
+        const press = (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          setKey(keyName, true);
+        };
+        const release = (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          setKey(keyName, false);
+        };
+
+        btn.addEventListener("pointerdown", press, { passive: false });
+        btn.addEventListener("pointerup", release, { passive: false });
+        btn.addEventListener("pointercancel", release, { passive: false });
+        btn.addEventListener("pointerleave", release, { passive: false });
+
+        btn.addEventListener("touchstart", press, { passive: false });
+        btn.addEventListener("touchend", release, { passive: false });
+        btn.addEventListener("touchcancel", release, { passive: false });
+        btn.addEventListener("contextmenu", (e) => e.preventDefault());
+      });
+
+      const interactBtn = document.getElementById("interactTouchBtn");
+      if (interactBtn) {
+        const handleTap = (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          triggerInteract();
+        };
+        interactBtn.addEventListener("pointerdown", handleTap, { passive: false });
+        interactBtn.addEventListener("touchend", (e) => e.preventDefault(), { passive: false });
+        interactBtn.addEventListener("contextmenu", (e) => e.preventDefault());
+      }
+
+      const modal = document.getElementById("cityGameModal");
+      if (modal) {
+        modal.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
+        modal.addEventListener("gesturechange", (e) => e.preventDefault(), { passive: false });
+        modal.addEventListener("gestureend", (e) => e.preventDefault(), { passive: false });
+      }
+    }
+
+    window.addEventListener("blur", clearAllKeys);
     window.addEventListener("keydown", (e) => {
       keysDown[e.key] = true;
       if (e.key === " " && !document.getElementById("cityGameModal").classList.contains("hidden")) {
@@ -1816,6 +1930,7 @@
     checkSavedVaultUnlock();
     renderNftGrid();
     renderVouchers();
+    setupTouchControls();
   </script>
 </body>
 </html>
