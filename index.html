@@ -2,7 +2,7 @@
 <html lang="id" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta id="viewportMeta" name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
   <title>Novita Cheryl • Genesis Birthday Drop #0112</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -498,7 +498,7 @@
     </div>
   </div>
 
-  <!-- FULLSCREEN MODAL: CHERYL & FRIENDS CITY SIMULATION GAME -->
+  <!-- FULLSCREEN MODAL: CHERYL & FRIENDS CITY SIMULATION GAME (NO-ZOOM LOCKED) -->
   <div id="cityGameModal" class="no-callout fixed inset-0 z-50 hidden flex-col bg-[#07090f]" oncontextmenu="return false;">
     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 bg-[#0d111c] px-4 py-2.5">
       <div class="flex items-center gap-3">
@@ -1585,6 +1585,7 @@
     let currentScene = "city";
     let activeNpcs = [];
     let keysDown = {};
+    let lastGameTapTime = 0;
 
     const player = { name: "Cheryl", x: 245, y: 350, speed: 3.4, dir: "down", walkFrame: 0, hair: "#2b1b17", shirt: "#00f5d4" };
     const cars = [
@@ -1595,6 +1596,47 @@
       { x: 1300, y: 882, speed: 2.1, color: "#f97316", dir: 1 }
     ];
 
+    function setGameZoomLock(locked) {
+      const meta = document.getElementById("viewportMeta");
+      if (!meta) return;
+      if (locked) {
+        if (window.visualViewport && window.visualViewport.scale > 1) {
+          window.scrollTo(0, 0);
+        }
+        meta.setAttribute("content", "width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no");
+      } else {
+        meta.setAttribute("content", "width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes");
+      }
+    }
+
+    (function bindGameZoomGuards() {
+      const gameModal = document.getElementById("cityGameModal");
+      if (!gameModal) return;
+
+      gameModal.addEventListener("touchstart", (e) => {
+        if (e.touches.length > 1) {
+          e.preventDefault();
+        }
+        const now = Date.now();
+        if (now - lastGameTapTime < 300) {
+          e.preventDefault();
+        }
+        lastGameTapTime = now;
+      }, { passive: false });
+
+      gameModal.addEventListener("touchmove", (e) => {
+        if (e.touches.length > 1) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      ["gesturestart", "gesturechange", "gestureend"].forEach((evName) => {
+        gameModal.addEventListener(evName, (e) => {
+          e.preventDefault();
+        }, { passive: false });
+      });
+    })();
+
     function getWitaClockStr() {
       const now = new Date();
       const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
@@ -1604,6 +1646,7 @@
     }
 
     function openCityGameModal() {
+      setGameZoomLock(true);
       const modal = document.getElementById("cityGameModal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
@@ -1616,6 +1659,7 @@
     }
 
     function closeCityGameModal() {
+      setGameZoomLock(false);
       const modal = document.getElementById("cityGameModal");
       modal.classList.add("hidden");
       modal.classList.remove("flex");
