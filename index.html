@@ -42,13 +42,15 @@
         radial-gradient(circle at 85% 80%, rgba(0, 245, 212, 0.1), transparent 35%);
       overflow-x: hidden;
     }
-    .no-callout {
-      -webkit-user-select: none;
-      -moz-user-select: none;
-      -ms-user-select: none;
-      user-select: none;
-      -webkit-touch-callout: none;
-      touch-action: none;
+    .no-callout,
+    .no-callout * {
+      -webkit-user-select: none !important;
+      -moz-user-select: none !important;
+      -ms-user-select: none !important;
+      user-select: none !important;
+      -webkit-touch-callout: none !important;
+      -webkit-tap-highlight-color: transparent !important;
+      touch-action: none !important;
     }
     .holo-card {
       background: linear-gradient(135deg, rgba(25, 30, 48, 0.9), rgba(14, 17, 26, 0.95));
@@ -498,40 +500,40 @@
     </div>
   </div>
 
-  <!-- FULLSCREEN MODAL: CHERYL & FRIENDS CITY SIMULATION GAME (NO-ZOOM LOCKED) -->
-  <div id="cityGameModal" class="no-callout fixed inset-0 z-50 hidden flex-col bg-[#07090f]" oncontextmenu="return false;">
-    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 bg-[#0d111c] px-4 py-2.5">
-      <div class="flex items-center gap-3">
-        <span class="text-xl">🏡</span>
-        <div>
-          <h3 class="text-sm font-bold text-white">Cheryl & Friends: Kota Makassar</h3>
-          <p id="witaClockHud" class="font-mono text-[11px] text-cyber-neon">Memuat jam WITA...</p>
+  <!-- FULLSCREEN MODAL: CHERYL & FRIENDS CITY SIMULATION GAME (NO-ZOOM & NO-COPY LOCKED) -->
+  <div id="cityGameModal" class="no-callout fixed inset-0 z-50 hidden flex-col bg-[#07090f]" oncontextmenu="return false;" onselectstart="return false;" oncopy="return false;" oncut="return false;">
+    <div class="no-callout flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 bg-[#0d111c] px-4 py-2.5">
+      <div class="no-callout flex items-center gap-3">
+        <span class="no-callout text-xl">🏡</span>
+        <div class="no-callout">
+          <h3 class="no-callout text-sm font-bold text-white">Cheryl & Friends: Kota Makassar</h3>
+          <p id="witaClockHud" class="no-callout font-mono text-[11px] text-cyber-neon">Memuat jam WITA...</p>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
-        <span id="locationBadge" class="rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 font-mono text-xs font-bold text-emerald-300">
+      <div class="no-callout flex flex-wrap items-center gap-2">
+        <span id="locationBadge" class="no-callout rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 font-mono text-xs font-bold text-emerald-300">
           📍 Peta Kota Makassar
         </span>
         <button
           type="button"
           id="exitBuildingBtn"
           onclick="exitBuilding()"
-          class="hidden rounded-lg bg-amber-500 px-3 py-1 font-mono text-xs font-bold text-black hover:bg-amber-400"
+          class="no-callout hidden rounded-lg bg-amber-500 px-3 py-1 font-mono text-xs font-bold text-black hover:bg-amber-400"
         >
           🚪 Keluar ke Kota
         </button>
         <button
           type="button"
           onclick="toggleDirectoryDrawer()"
-          class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1 font-mono text-xs text-slate-200 hover:border-cyber-neon"
+          class="no-callout rounded-lg border border-slate-700 bg-slate-800 px-3 py-1 font-mono text-xs text-slate-200 hover:border-cyber-neon"
         >
           🗺️ Direktori
         </button>
         <button
           type="button"
           onclick="closeCityGameModal()"
-          class="rounded-lg bg-rose-600 px-3 py-1 font-mono text-xs font-bold text-white hover:bg-rose-500"
+          class="no-callout rounded-lg bg-rose-600 px-3 py-1 font-mono text-xs font-bold text-white hover:bg-rose-500"
         >
           ✕ Tutup
         </button>
@@ -541,25 +543,25 @@
     <div class="no-callout relative flex flex-1 overflow-hidden">
       <canvas id="simCanvas" class="no-callout h-full w-full block cursor-pointer"></canvas>
 
-      <div id="directoryDrawer" class="hidden absolute right-3 top-3 z-20 max-h-[75vh] w-72 overflow-y-auto rounded-2xl border border-slate-700 bg-[#0d111c]/95 p-3 shadow-2xl backdrop-blur">
-        <div class="mb-2 flex items-center justify-between border-b border-slate-800 pb-2">
-          <span class="font-mono text-xs font-bold text-cyber-neon">LOKASI MAKASSAR</span>
-          <button type="button" onclick="toggleDirectoryDrawer()" class="text-xs text-slate-400 hover:text-white">✕</button>
+      <div id="directoryDrawer" class="no-callout hidden absolute right-3 top-3 z-20 max-h-[75vh] w-72 overflow-y-auto rounded-2xl border border-slate-700 bg-[#0d111c]/95 p-3 shadow-2xl backdrop-blur">
+        <div class="no-callout mb-2 flex items-center justify-between border-b border-slate-800 pb-2">
+          <span class="no-callout font-mono text-xs font-bold text-cyber-neon">LOKASI MAKASSAR</span>
+          <button type="button" onclick="toggleDirectoryDrawer()" class="no-callout text-xs text-slate-400 hover:text-white">✕</button>
         </div>
-        <div id="directoryList" class="space-y-1.5 text-xs"></div>
+        <div id="directoryList" class="no-callout space-y-1.5 text-xs"></div>
       </div>
 
-      <div id="dialogueBox" class="hidden absolute bottom-24 left-1/2 z-20 w-[92%] max-w-xl -translate-x-1/2 rounded-2xl border-2 border-cyber-neon/60 bg-[#0b0f19]/95 p-4 shadow-2xl backdrop-blur">
-        <div class="flex items-center justify-between">
-          <span id="dialogueSpeaker" class="font-mono text-xs font-bold uppercase tracking-wider text-cyber-neon">Warga</span>
-          <button type="button" onclick="closeDialogue()" class="font-mono text-xs text-slate-400 hover:text-white">[ESC / TUTUP]</button>
+      <div id="dialogueBox" class="no-callout hidden absolute bottom-24 left-1/2 z-20 w-[92%] max-w-xl -translate-x-1/2 rounded-2xl border-2 border-cyber-neon/60 bg-[#0b0f19]/95 p-4 shadow-2xl backdrop-blur">
+        <div class="no-callout flex items-center justify-between">
+          <span id="dialogueSpeaker" class="no-callout font-mono text-xs font-bold uppercase tracking-wider text-cyber-neon">Warga</span>
+          <button type="button" onclick="closeDialogue()" class="no-callout font-mono text-xs text-slate-400 hover:text-white">[ESC / TUTUP]</button>
         </div>
-        <p id="dialogueText" class="mt-1.5 text-sm leading-relaxed text-white"></p>
+        <p id="dialogueText" class="no-callout mt-1.5 text-sm leading-relaxed text-white"></p>
       </div>
 
       <div class="no-callout pointer-events-none absolute bottom-4 left-4 right-4 flex items-end justify-between">
         <div class="no-callout pointer-events-auto grid grid-cols-3 gap-1.5 rounded-2xl bg-black/55 p-2 backdrop-blur-sm" oncontextmenu="return false;">
-          <div></div>
+          <div class="no-callout"></div>
           <button
             type="button"
             oncontextmenu="return false;"
@@ -569,9 +571,9 @@
             onpointercancel="setKey('ArrowUp',false)"
             class="no-callout flex h-12 w-12 items-center justify-center rounded-xl bg-slate-800/95 text-white active:bg-cyber-neon active:text-black"
           >
-            <svg class="pointer-events-none h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5l8 12H4z"/></svg>
+            <svg class="no-callout pointer-events-none h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5l8 12H4z"/></svg>
           </button>
-          <div></div>
+          <div class="no-callout"></div>
           <button
             type="button"
             oncontextmenu="return false;"
@@ -581,7 +583,7 @@
             onpointercancel="setKey('ArrowLeft',false)"
             class="no-callout flex h-12 w-12 items-center justify-center rounded-xl bg-slate-800/95 text-white active:bg-cyber-neon active:text-black"
           >
-            <svg class="pointer-events-none h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M5 12l12-8v16z"/></svg>
+            <svg class="no-callout pointer-events-none h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M5 12l12-8v16z"/></svg>
           </button>
           <button
             type="button"
@@ -592,7 +594,7 @@
             onpointercancel="setKey('ArrowDown',false)"
             class="no-callout flex h-12 w-12 items-center justify-center rounded-xl bg-slate-800/95 text-white active:bg-cyber-neon active:text-black"
           >
-            <svg class="pointer-events-none h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 19L4 7h16z"/></svg>
+            <svg class="no-callout pointer-events-none h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 19L4 7h16z"/></svg>
           </button>
           <button
             type="button"
@@ -603,7 +605,7 @@
             onpointercancel="setKey('ArrowRight',false)"
             class="no-callout flex h-12 w-12 items-center justify-center rounded-xl bg-slate-800/95 text-white active:bg-cyber-neon active:text-black"
           >
-            <svg class="pointer-events-none h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M19 12L7 4v16z"/></svg>
+            <svg class="no-callout pointer-events-none h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M19 12L7 4v16z"/></svg>
           </button>
         </div>
 
@@ -1596,6 +1598,16 @@
       { x: 1300, y: 882, speed: 2.1, color: "#f97316", dir: 1 }
     ];
 
+    function getDeviceGameScale() {
+      if (!simCanvas) return 1;
+      const isPortrait = simCanvas.height > simCanvas.width;
+      const isPhoneWidth = simCanvas.width < 640;
+      if (isPhoneWidth || isPortrait) {
+        return Math.max(0.72, Math.min(0.92, simCanvas.width / 460));
+      }
+      return 1;
+    }
+
     function setGameZoomLock(locked) {
       const meta = document.getElementById("viewportMeta");
       if (!meta) return;
@@ -1609,7 +1621,7 @@
       }
     }
 
-    (function bindGameZoomGuards() {
+    (function bindGameZoomAndCopyGuards() {
       const gameModal = document.getElementById("cityGameModal");
       if (!gameModal) return;
 
@@ -1630,7 +1642,7 @@
         }
       }, { passive: false });
 
-      ["gesturestart", "gesturechange", "gestureend"].forEach((evName) => {
+      ["gesturestart", "gesturechange", "gestureend", "contextmenu", "selectstart", "copy", "cut", "dragstart"].forEach((evName) => {
         gameModal.addEventListener(evName, (e) => {
           e.preventDefault();
         }, { passive: false });
@@ -2070,13 +2082,19 @@
         if (npc.y < npc.minY || npc.y > npc.maxY) npc.vy *= -1;
       });
 
+      const scale = getDeviceGameScale();
+      const viewW = simCanvas.width / scale;
+      const viewH = simCanvas.height / scale;
+
       simCtx.fillStyle = currentScene === "city" ? "#4ade80" : "#0f172a";
       simCtx.fillRect(0, 0, simCanvas.width, simCanvas.height);
 
       simCtx.save();
+      simCtx.scale(scale, scale);
+
       if (currentScene === "city") {
-        const camX = Math.max(0, Math.min(WORLD_W - simCanvas.width, player.x - simCanvas.width / 2));
-        const camY = Math.max(0, Math.min(WORLD_H - simCanvas.height, player.y - simCanvas.height / 2));
+        const camX = Math.max(0, Math.min(Math.max(0, WORLD_W - viewW), player.x - viewW / 2));
+        const camY = Math.max(0, Math.min(Math.max(0, WORLD_H - viewH), player.y - viewH / 2));
         simCtx.translate(-camX, -camY);
 
         simCtx.fillStyle = "#65a30d";
@@ -2113,9 +2131,9 @@
 
         SIM_BUILDINGS.forEach((b) => drawBuilding25D(simCtx, b));
       } else {
-        const offsetX = Math.max(0, (simCanvas.width - ROOM_W) / 2);
-        const offsetY = Math.max(0, (simCanvas.height - ROOM_H) / 2);
-        simCtx.translate(offsetX, offsetY);
+        const roomCamX = ROOM_W > viewW ? Math.max(0, Math.min(ROOM_W - viewW, player.x - viewW / 2)) : -(viewW - ROOM_W) / 2;
+        const roomCamY = ROOM_H > viewH ? Math.max(0, Math.min(ROOM_H - viewH, player.y - viewH / 2)) : -(viewH - ROOM_H) / 2;
+        simCtx.translate(-roomCamX, -roomCamY);
         const b = SIM_BUILDINGS.find((item) => item.id === currentScene);
         if (b) drawRoomInterior(simCtx, b);
       }
